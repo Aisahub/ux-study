@@ -240,7 +240,7 @@ test('the notes page exists in Korean, saying the same thing', async () => {
 
 // ------------------------------------------------------------ the way in
 
-test('the notebook is reached from My page and from the lesson, and is not a seventh navigation mark', async () => {
+test('the notebook is reached from My page and from the lesson, and is not a sixth navigation mark', async () => {
   const email = freshLearner()
   await note(email, 'visual-hierarchy', 'One.')
   await note(email, 'readability', 'Two.')
@@ -257,9 +257,9 @@ test('the notebook is reached from My page and from the lesson, and is not a sev
   ).text()
   expect(lesson).toContain('href="/en/notes"')
 
-  // Not in the shell. The bottom bar is full at six marks — what a Maintainer
-  // already carries — and a seventh puts every target on a 320px screen under
-  // the 44px this platform teaches.
+  // Not in the shell. The rail holds five marks at most — what a Maintainer
+  // already carries — and the bar was redrawn around that ceiling so that no
+  // slot on a 320px screen falls under the 44px this platform teaches.
   const shell = lesson.slice(0, lesson.indexOf('<main')).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
   expect(shell).not.toContain('href="/en/notes"')
 })

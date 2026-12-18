@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { SignOut } from './sign-out'
 import type { Language } from '@/lib/language'
 
-export type RailId = 'learn' | 'me' | 'findings' | 'learners' | 'content' | 'allowlist'
+export type RailId = 'learn' | 'glossary' | 'findings' | 'me' | 'maintain'
 
 export interface RailItem {
   id: RailId
@@ -31,36 +31,24 @@ const ICON: Record<RailId, React.ReactNode> = {
       <path d="M10 19h4M10.8 21.5h2.4" />
     </>
   ),
-  learners: (
+  glossary: (
+    // A closed book with a ribbon: a reference you look a word up in. The
+    // Learn mark is an open spread, something being read through; this one is
+    // shut and marked, something kept to hand.
     <>
-      <circle cx="9" cy="8" r="3.4" />
-      <path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M17 11.5a3 3 0 100-6M18 20c0-2.3-.7-3.8-2-4.6" />
+      <path d="M6.2 3.5H19v14H6.2A2.2 2.2 0 0 0 4 19.7V5.7a2.2 2.2 0 0 1 2.2-2.2z" />
+      <path d="M4 19.7a2.2 2.2 0 0 0 2.2 2.2H19v-4.4M10 3.5v6.2l2-1.5 2 1.5V3.5" />
     </>
   ),
-  content: <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6" />,
-  allowlist: (
+  maintain: (
+    // Sliders: the programme's settings, not a person and not a document,
+    // since this one mark now stands for all three maintain pages.
     <>
-      <circle cx="8" cy="12" r="3.2" />
-      <path d="M11.2 12H21M18 12v3M15 12v2" />
+      <path d="M4 7h9.5M18.5 7H20M4 17h1.5M10.5 17H20" />
+      <circle cx="16" cy="7" r="2.5" />
+      <circle cx="8" cy="17" r="2.5" />
     </>
   ),
-}
-
-/**
- * The mark's name, beside it on hover or keyboard focus. Replaces `title`,
- * whose browser tooltip waits about a second before it appears — long enough
- * that a reader scanning six unlabelled circles gives up on it. The parent
- * needs `group relative`. Rail only: below `sm` the bar prints its labels.
- */
-export function RailTip({ label }: { label: string }) {
-  return (
-    <span
-      aria-hidden
-      className="pointer-events-none absolute top-1/2 left-full z-50 ml-2.5 hidden -translate-y-1/2 rounded-md bg-ink px-2 py-1 text-label font-bold whitespace-nowrap text-white opacity-0 transition-opacity duration-75 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
-    >
-      {label}
-    </span>
-  )
 }
 
 /**
@@ -68,14 +56,18 @@ export function RailTip({ label }: { label: string }) {
  * path; every item it renders was decided on the server (see platform-nav).
  *
  * Two forms, one component. From `sm` up it is the vertical rail DESIGN.md
- * draws: a column of circular marks, labels in `aria-label` alone. Below `sm`
- * it becomes the bottom bar — the same marks, laid along the bottom edge,
- * where a thumb can reach them.
+ * draws: a column of circular marks, each with its word printed beneath it.
+ * Below `sm` it becomes the bottom bar — the same marks, laid along the bottom
+ * edge, where a thumb can reach them.
  *
- * The bar shows its labels. Icon-only was survivable on the rail, where a
- * tooltip and a wide screen sit behind every glyph; on a phone there is no
- * hover to recover the word from, and a platform that teaches Perceived
- * clickability may not ship six unlabelled circles as its only navigation.
+ * Both forms show their labels. The bar always did, because a phone has no
+ * hover to recover a word from. The rail did not until 2026-12-18: its words
+ * were in `aria-label` and a hover tip, which asks a sighted reader to point at
+ * every circle to learn what it is. An icon is recognised from its word, not
+ * the other way round, and the rail now prints it at every width.
+ *
+ * Five marks at most (DESIGN.md, Navigation): a Learner's four, and one for a
+ * Maintainer that stands for all three maintain pages.
  *
  * It is fixed rather than stacked below the content because the pages here are
  * long and self-paced: navigation a Learner has to scroll to the end of a Gate
@@ -84,14 +76,14 @@ export function RailTip({ label }: { label: string }) {
  *
  * From `sm` up the rail is two parts, not one: the marks at the top and
  * signing out at the foot, with the gap between them absorbing whatever height
- * the marks do not use — two for a Learner, six for a Maintainer.
+ * the marks do not use — two for a new Learner, five for a Maintainer.
  *
  * That foot has to be the foot of the *viewport*, which is why the column is
  * sticky and viewport-tall here. Left to stretch with the grid row it would be
  * as tall as the page, and on a Gate Quiz that puts signing out several
  * screens below the fold — the same defect the paragraph above refuses for the
  * bottom bar, arrived at from the other side. `min-h` rather than `h` so that
- * a viewport too short for six marks and the control grows the column and
+ * a viewport too short for five marks and the control grows the column and
  * scrolls instead of overlapping them.
  */
 export function NavRail({ items, lang }: { items: RailItem[]; lang: Language }) {
@@ -107,9 +99,11 @@ export function NavRail({ items, lang }: { items: RailItem[]; lang: Language }) 
           <Link
             key={item.id}
             href={item.href}
-            aria-label={item.label}
             aria-current={active ? 'page' : undefined}
-            className="press group relative flex min-w-0 flex-1 flex-col items-center gap-[5px] rounded-badge py-0.5 sm:flex-none sm:gap-0 sm:py-0"
+            // `sm:w-full`: on the rail the link spans the 78px column rather
+            // than shrinking to its 44px circle, so the word beneath has the
+            // column's width to sit in instead of the glyph's.
+            className="press relative flex min-w-0 flex-1 flex-col items-center gap-[5px] rounded-badge py-0.5 sm:w-full sm:flex-none sm:gap-1 sm:py-0"
           >
             <span
               className={`grid size-11 shrink-0 place-items-center rounded-full ${
@@ -124,26 +118,28 @@ export function NavRail({ items, lang }: { items: RailItem[]; lang: Language }) 
                 {ICON[item.id]}
               </svg>
             </span>
-            <RailTip label={item.label} />
-            {/* Two lines' worth of room is reserved whether or not the label
-                needs it, so the bar is the same height for a Learner with two
-                marks and a Maintainer with six — a navigation that changed
-                height as you moved through it would be the Consistency defect
-                this platform's third Competency teaches. Labels are never
-                shortened for the bar (see platform-nav).
+            {/* The link's name: printed, not hidden in `aria-label`, so what a
+                screen reader announces is what a sighted reader sees.
+                On the bar, two lines' worth of room is reserved whether or not
+                the label needs it, so the bar is the same height for a Learner
+                with two marks and a Maintainer with five — a navigation that
+                changed height as you moved through it would be the Consistency
+                defect this platform's third Competency teaches. On the rail
+                the reserve is dropped (`sm:min-h-0`): every label there is one
+                line in the 78px column, and the column's height is not fixed
+                anyway.
                 38px is two lines of the label step: it is derived from that
                 step's size and line height (13.5 × 1.4 × 2 = 37.8), not chosen,
                 so it moves when the step moves. It was 34px while the step was
                 12px, and the mismatch is invisible until a bar mixes one-line
-                and two-line labels — six marks at 320px does exactly that. */}
+                and two-line labels. */}
             <span
-              aria-hidden
               // `keep-all` so a two-word Korean label breaks at its space
               // rather than mid-word — `콘텐츠 상태` was splitting as
-              // `콘텐 / 츠 상태`. `anywhere` is the fallback for a single
+              // `콘텐 / 츠 상태` while it was a mark of its own. `anywhere` is the fallback for a single
               // long word with no space to break at (`마이페이지`), which
               // keep-all alone would let overflow the mark's width.
-              className={`line-clamp-2 min-h-[38px] w-full text-center text-label font-bold break-keep text-balance [overflow-wrap:anywhere] sm:hidden ${
+              className={`line-clamp-2 min-h-[38px] w-full text-center text-label font-bold break-keep text-balance [overflow-wrap:anywhere] sm:min-h-0 ${
                 active ? 'text-oxblood' : 'text-ink-2'
               }`}
             >
@@ -155,9 +151,9 @@ export function NavRail({ items, lang }: { items: RailItem[]; lang: Language }) 
 
       {/* `mt-auto` is what puts it at the foot: the marks keep their natural
           height at the top and this takes up the slack, so the control sits in
-          the same place whether two marks are above it or six. Hidden below
-          `sm`, where the bar has no room for a seventh mark and the top bar
-          carries it instead (see the layout). */}
+          the same place whether two marks are above it or five. Hidden below
+          `sm`: the bar holds destinations, and signing out is an action, so
+          the top bar carries it there instead (see the layout). */}
       <SignOut lang={lang} className="mt-auto hidden shrink-0 sm:block" />
     </nav>
   )

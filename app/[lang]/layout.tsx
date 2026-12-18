@@ -205,8 +205,9 @@ export default async function LanguageLayout({
                     </span>
                   </Link>
                 )}
-                {/* Below `sm` only: the bottom bar is full at six marks, so the
-                    rail's other half comes here instead of vanishing. Last in
+                {/* Below `sm` only: the bottom bar holds destinations, five at
+                    most, and signing out is an action rather than a place, so
+                    the rail's other half comes here instead of vanishing. Last in
                     the row rather than beside the switcher, so the two pieces
                     of "who you are and how you leave" stay adjacent, and the
                     account pill — the one item here that truncates — keeps the
