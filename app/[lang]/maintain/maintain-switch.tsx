@@ -39,9 +39,11 @@ export function MaintainSwitch({
   return (
     <nav
       aria-label={labels.section}
-      // Full width below `sm`, three equal segments: a phone has about 330px
-      // here, and `Content health` at the panel switch's 17px padding wrapped
-      // onto two lines inside its pill.
+      // Full width below `sm`, three equal segments with no padding of their
+      // own: a phone has about 330px here, and `Content health` at the panel
+      // switch's 17px padding wrapped onto two lines inside its pill. Equal
+      // `flex-1` widths centre each word without adding a spacing value the
+      // design system does not have.
       className="flex w-full gap-0.5 rounded-full bg-surface p-1 shadow-pill sm:w-fit sm:max-w-full"
     >
       {pages.map((page) => {
@@ -54,7 +56,7 @@ export function MaintainSwitch({
             aria-current={active ? 'page' : undefined}
             // min-h-11 on the link itself: 44px belongs to whatever answers
             // the tap, not to the strip around it.
-            className={`press flex min-h-11 flex-1 items-center justify-center rounded-full px-2.5 text-center text-label font-bold whitespace-nowrap sm:flex-none sm:px-[17px] ${
+            className={`press flex min-h-11 flex-1 items-center justify-center rounded-full px-0 text-center text-label font-bold whitespace-nowrap sm:flex-none sm:px-[17px] ${
               active ? 'bg-oxblood text-white' : 'text-ink'
             }`}
           >

@@ -45,18 +45,18 @@ export default async function Glossary({ params }: { params: Promise<{ lang: str
 
   return (
     <main className="mx-auto w-full max-w-4xl px-0.5">
-      <header className="px-1.5 pb-[26px]">
+      <header className="px-1.5 pb-card">
         <h1 className="font-serif text-display font-bold text-ink">{copy.heading}</h1>
         <p className="mt-3 max-w-measure text-body text-ink">{copy.explanation}</p>
         <p className="mt-3 text-label font-bold text-ink">{copy.count(entries.length)}</p>
       </header>
 
-      <ul className="flex flex-col gap-[14px]">
+      <ul className="flex flex-col gap-sibling">
         {entries.map((entry) => (
           <li key={entry.slug}>
             <article
               aria-labelledby={`principle-${entry.slug}`}
-              className="rounded-card bg-surface p-5 shadow-card sm:p-[26px]"
+              className="rounded-card bg-surface p-5 sm:p-card shadow-card"
             >
               <h2 id={`principle-${entry.slug}`} className="font-serif text-headline font-bold break-keep text-ink">
                 {entry.name[lang]}
@@ -65,7 +65,7 @@ export default async function Glossary({ params }: { params: Promise<{ lang: str
                 {entry.name[other]}
               </p>
 
-              <div className="mt-[22px]">
+              <div className="mt-inset">
                 <EntryBody entry={entry} lang={lang} labels={copy} />
               </div>
 

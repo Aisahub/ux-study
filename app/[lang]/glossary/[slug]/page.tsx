@@ -59,7 +59,7 @@ export default async function GlossaryEntryPage({
 
   return (
     <main className="mx-auto w-full max-w-4xl px-0.5">
-      <header className="px-1.5 pb-[26px]">
+      <header className="px-1.5 pb-card">
         <Link
           href={`/${lang}/glossary`}
           className="inline-flex min-h-11 items-center text-label font-bold text-oxblood"
@@ -73,19 +73,19 @@ export default async function GlossaryEntryPage({
         </p>
       </header>
 
-      <div className="flex flex-col gap-[14px]">
+      <div className="flex flex-col gap-sibling">
         {[lang, other].map((language) => (
           <section
             key={language}
             lang={language}
             aria-labelledby={`language-${language}`}
-            className="rounded-card bg-surface p-5 shadow-card sm:p-[26px]"
+            className="rounded-card bg-surface p-5 sm:p-card shadow-card"
           >
             <h2 id={`language-${language}`} className="text-label font-bold text-oxblood">
               {copy.languageName[language]}
             </h2>
             <p className="mt-1 font-serif text-headline font-bold break-keep text-ink">{entry.name[language]}</p>
-            <div className="mt-[22px]">
+            <div className="mt-inset">
               {/* Each card wholly in its own language, small headings
                   included: the reader this card is for is the one who got
                   the link in the other language. */}

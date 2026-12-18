@@ -32,7 +32,7 @@ export default async function MaintainLayout({
 
   return (
     <>
-      <div className="mx-auto w-full max-w-4xl px-0.5 pb-[26px]">
+      <div className="mx-auto w-full max-w-4xl px-0.5 pb-card">
         <MaintainSwitch lang={lang} labels={COPY[lang]} />
       </div>
       {children}

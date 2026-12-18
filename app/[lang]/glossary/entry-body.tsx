@@ -21,7 +21,7 @@ export function EntryBody({
   labels: (typeof COPY)[Language]
 }) {
   return (
-    <dl className="flex flex-col gap-4">
+    <dl className="flex flex-col gap-sibling">
       <div>
         <dt className="text-label font-bold text-ink-2">{labels.definition}</dt>
         <dd lang={lang} className="mt-1 max-w-measure text-body text-ink">
