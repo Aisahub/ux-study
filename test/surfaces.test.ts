@@ -120,6 +120,8 @@ test('every surface names itself in the tab, so open tabs are told apart without
     `/ko/learn/${slug}/notes`,
     '/ko/notes',
     '/ko/me',
+    '/ko/glossary',
+    '/ko/glossary/contrast',
   ]
 
   const titles: string[] = []
@@ -170,6 +172,7 @@ test('every Korean surface, as rendered, is free of the marks and constructions 
     '/ko/maintain/content',
     '/ko/maintain/content/defects',
     '/ko/maintain/allowlist',
+    '/ko/glossary',
   ]
 
   // A Planted Defect is named by quoting the practice page, and that page is
@@ -215,21 +218,75 @@ test('the Findings library is offered only after the reader has submitted', asyn
   expect(afterHtml).toContain('href="/en/findings"')
 })
 
+/** The rail's destinations, in order: the hrefs inside the shell's first `<nav>`. */
+function railOf(html: string): string[] {
+  const shell = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+  const nav = shell.slice(shell.indexOf('<nav'), shell.indexOf('</nav>'))
+  return [...nav.matchAll(/href="([^"]+)"/g)].map((match) => match[1])
+}
+
+test('the rail carries at most five marks, in a fixed order, with their words on screen', async () => {
+  const email = freshLearner()
+  await allow(email, true)
+  const learner = freshLearner()
+  const learnerCookie = await sessionCookieFor(learner)
+  const maintainerCookie = await sessionCookieFor(email)
+
+  // A new Learner: three. Findings is not there until a report is submitted.
+  const fresh = await (await fetch(`${BASE_URL}/en/learn`, { headers: { cookie: learnerCookie } })).text()
+  expect(railOf(fresh)).toEqual(['/en/learn', '/en/glossary', '/en/me'])
+
+  // Submitted: four, Findings slotted before My page rather than appended.
+  await submittedReport(learner, [practicePage.defects[0].element])
+  const unlocked = await (await fetch(`${BASE_URL}/en/learn`, { headers: { cookie: learnerCookie } })).text()
+  expect(railOf(unlocked)).toEqual(['/en/learn', '/en/glossary', '/en/findings', '/en/me'])
+
+  // A submitted Maintainer: five, the ceiling. The three maintain pages share
+  // one mark.
+  await submittedReport(email, [practicePage.defects[0].element])
+  const maintainer = await (await fetch(`${BASE_URL}/ko/learn`, { headers: { cookie: maintainerCookie } })).text()
+  expect(railOf(maintainer)).toEqual(['/ko/learn', '/ko/glossary', '/ko/findings', '/ko/me', '/ko/maintain'])
+
+  // The labels are text in the link, not only an aria-label, so a sighted
+  // reader sees the same word a screen reader announces.
+  const nav = maintainer.slice(maintainer.indexOf('<nav'), maintainer.indexOf('</nav>'))
+  expect(visibleText(nav).split(' ').filter(Boolean)).toEqual(['학습', '용어집', '발견', '마이페이지', '운영', '로그아웃'])
+})
+
 test('the maintainer surfaces are offered to a Maintainer and to nobody else', async () => {
   const learnerCookie = await sessionCookieFor(freshLearner())
   const learnerHtml = await (await fetch(`${BASE_URL}/en/learn`, { headers: { cookie: learnerCookie } })).text()
 
-  for (const path of ['/en/maintain/learners', '/en/maintain/content', '/en/maintain/allowlist']) {
-    expect(learnerHtml).not.toContain(`href="${path}"`)
-  }
+  expect(learnerHtml).not.toContain('href="/en/maintain')
+  // The section root is as invisible to a Learner as its pages.
+  expect((await fetch(`${BASE_URL}/en/maintain`, { headers: { cookie: learnerCookie }, redirect: 'manual' })).status).toBe(404)
 
   const maintainer = freshLearner()
   await allow(maintainer, true)
   const maintainerCookie = await sessionCookieFor(maintainer)
-  const maintainerHtml = await (await fetch(`${BASE_URL}/en/learn`, { headers: { cookie: maintainerCookie } })).text()
 
+  // The rail's one mark opens on the first of the three pages.
+  const root = await fetch(`${BASE_URL}/en/maintain`, { headers: { cookie: maintainerCookie }, redirect: 'manual' })
+  expect(root.status).toBeGreaterThanOrEqual(300)
+  expect(root.status).toBeLessThan(400)
+  expect(root.headers.get('location')).toMatch(/\/en\/maintain\/learners$/)
+
+  // Every maintain page carries the switch to all three, the open one marked
+  // with aria-current and the other two plain links. Old addresses still work.
   for (const path of ['/en/maintain/learners', '/en/maintain/content', '/en/maintain/allowlist']) {
-    expect(maintainerHtml).toContain(`href="${path}"`)
+    const html = await (await fetch(`${BASE_URL}${path}`, { headers: { cookie: maintainerCookie } })).text()
+    const page = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    const switcher = page.slice(page.indexOf('<nav aria-label="Maintain"'))
+    const segments = switcher.slice(0, switcher.indexOf('</nav>'))
+    for (const other of ['/en/maintain/learners', '/en/maintain/content', '/en/maintain/allowlist']) {
+      expect(segments, path).toContain(`href="${other}"`)
+    }
+    // One segment is current, and it is this page's. Attribute order is
+    // React's to choose, so the tag is found first and read second.
+    const current = segments.match(/<a\b[^>]*aria-current="page"[^>]*>/g) ?? []
+    expect(current, path).toHaveLength(1)
+    expect(current[0], path).toContain(`href="${path}"`)
+    expect(segments, path).not.toContain('role="tab"')
   }
 })
 

@@ -195,9 +195,8 @@ export default async function Me({ params }: { params: Promise<{ lang: string }>
         </section>
 
         {/* The way into the notebook, and the only one besides a lesson's own
-            notes step — the rail's bottom-bar form is full at six marks, which
-            is what a Maintainer already carries, so a seventh would put every
-            target on a 320px screen under 44px. */}
+            notes step. The rail holds five marks at most, which is what a
+            Maintainer already carries (DESIGN.md, Navigation). */}
         <section aria-labelledby="notes" className="rounded-card bg-surface p-card shadow-card">
           <div className="flex flex-wrap items-baseline justify-between gap-x-inset gap-y-1">
             <h2 id="notes" className="text-title font-bold text-ink">

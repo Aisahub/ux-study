@@ -52,9 +52,9 @@ const COPY: Record<
  * the page it came from.
  *
  * It is reached from My page and from every lesson's own notes step, and not
- * from the navigation rail. The rail's bottom-bar form is full at six marks,
- * which is exactly what a Maintainer already carries; a seventh would put
- * every target on a 320px screen under the 44px this platform teaches.
+ * from the navigation rail. The rail holds five marks at most, which is
+ * exactly what a Maintainer already carries (DESIGN.md, Navigation); a sixth
+ * would break the ceiling the rail was redrawn around on 2026-12-18.
  *
  * This Learner and nobody else, and nothing totalled across the programme:
  * the count beside a heading is that Competency's own, never a figure for the
