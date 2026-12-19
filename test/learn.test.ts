@@ -152,7 +152,8 @@ test('the progress bar offers a way to the Stage it is counting, and names no Co
   // Competencies within one are peers and it may name no next among them.
   expect(text).toContain('Stage 2 progress')
   expect(text).toContain('Go to the current stage')
-  const header = html.match(/<header[\s\S]*?<\/header>/)?.[0]
+  // The page's own header, not the site header the shell puts first (ADR-0014).
+  const header = html.slice(html.indexOf('<main')).match(/<header[\s\S]*?<\/header>/)?.[0]
   expect(header).toContain('href="#stage-2"')
   for (const slug of ALL_COMPETENCIES) {
     expect(header).not.toContain(`/learn/${slug}`)
