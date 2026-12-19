@@ -25,6 +25,7 @@ _Avoid_: rule, guideline, heuristic (reserve "heuristic" for Nielsen's ten speci
 **Principle Glossary** (원칙 용어집 / 原则术语表):
 The paired English and Korean names for every UX Principle, with its one-line definition **and a ready-to-say justification sentence** — the words a Learner can put in a pull request or a standup to propose a change. Learner-facing and usable during real work, not only while studying. It is the platform's primary authored asset, and the justification sentence exists because a team member reported feeling unable to express UI changes during development: without a named principle, a developer has only "this looks off", which carries no weight.
 _Avoid_: dictionary, term table, vocabulary list (reserve "glossary" for this specifically; `CONTEXT.md` is the *project* glossary and a different thing)
+_Exception_: the Korean navigation label and page title **용어표** ("term table"), for the page at `/<lang>/glossary` that holds the Principle Glossary's entries beside the UX Psychology terms. Chloe chose it on 2026-12-18 and her choice wins over this list (ADR-0014). It names that page only: in prose the entries are still the 원칙 용어집, and the English label is `Glossary`.
 
 **Stage** (단계 / 阶段):
 A group of Competencies sharing one level of detection difficulty. There are three — visible at a glance, visible by walking the flow, visible only to someone else — and each ends with a Self-Audit Report. See ADR-0001.

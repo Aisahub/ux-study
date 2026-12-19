@@ -19,6 +19,7 @@ export default defineConfig({
       'test/element-label.test.ts',
       'test/specimen.test.ts',
       'test/walk.test.ts',
+      'test/psychology-content.test.ts',
     ],
     testTimeout: 30_000,
   },

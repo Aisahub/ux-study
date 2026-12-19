@@ -257,9 +257,8 @@ test('the notebook is reached from My page and from the lesson, and is not a six
   ).text()
   expect(lesson).toContain('href="/en/notes"')
 
-  // Not in the shell. The rail holds five marks at most — what a Maintainer
-  // already carries — and the bar was redrawn around that ceiling so that no
-  // slot on a 320px screen falls under the 44px this platform teaches.
+  // Not in the shell. The site header's three links are the same for every
+  // reader, and the account menu holds places, not tools (ADR-0014).
   const shell = lesson.slice(0, lesson.indexOf('<main')).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
   expect(shell).not.toContain('href="/en/notes"')
 })

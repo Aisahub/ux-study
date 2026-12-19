@@ -11,7 +11,7 @@ const COPY: Record<Language, { section: string; learners: string; content: strin
 }
 
 /**
- * What the rail's one `Maintain` mark opens onto: the switch between the three
+ * What the account menu's 운영 row opens onto: the switch between the three
  * maintain pages, above whichever of them is open. A layout so that crossing
  * between them keeps the switch on screen instead of re-rendering it.
  *
