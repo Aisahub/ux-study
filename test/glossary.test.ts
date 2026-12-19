@@ -61,7 +61,8 @@ test('the term table holds every psychology term, grouped by topic, each related
   for (const group of termGroups) {
     expect(text, group.name).toContain(group.name)
     for (const entry of group.entries) {
-      if (entry.ko) expect(text, entry.ko).toContain(entry.ko)
+      // A row that is also a Principle takes the Principle's own name, checked above.
+      if (entry.ko && !entry.principle) expect(text, entry.ko).toContain(entry.ko)
       if (entry.definition && !entry.principle) expect(text, entry.ko).toContain(visibleText(entry.definition))
     }
   }
