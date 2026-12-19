@@ -78,17 +78,12 @@
   /* The bed is a brighter frost inside the board, so its edge is a top sheen. */
   --sheen-bed: inset 0 1px 0 rgb(255 255 255 / 0.55);
 
-  /* ── the bottom bar ──────────────────────────────────── */
-  /* Below `sm` the navigation rail becomes a fixed bottom bar (DESIGN.md), so
-     it is out of flow and the page has to reserve its height itself. One
-     value, read by the bar and by the layout that clears it, because the two
-     drifting apart means either a gap under the page or a mark no thumb can
-     reach. 8px bar padding + 2px + a 44px mark + 5px + two lines of label
-     (38px, see nav-rail) + 2px = 99. The label term is derived from the label
-     step, so raising that step is what moves this number; when the step went
-     12px -> 13.5px on 2026-07-29 the two-line reservation went 34 -> 38 and
-     99 still held, with the mark's own 2px of bottom padding as the tail. */
-  --bottom-bar: calc(99px + env(safe-area-inset-bottom));
+  /* ── the site header ─────────────────────────────────── */
+  /* The sticky header's height, written by header-height.tsx once the header
+     has been measured. This is only the first paint's guess: one row of 44px
+     links with 10px above and below. Everything that must clear the header
+     reads the variable, never a number of its own. */
+  --hdr: 64px;
 
   /* ── the item screen's floor ─────────────────────────── */
   /* A Gate Quiz artefact is authored HTML, and in thirteen of the thirty-two
@@ -216,6 +211,12 @@
   --shadow-warm: var(--lift-warm);
   --shadow-pill: var(--lift-pill);
   --inset-shadow-bed: var(--sheen-bed);
+}
+
+/* An anchor jump lands below the sticky header rather than under it, plus
+   the board's 14px so the target does not touch the header's edge. */
+html {
+  scroll-padding-top: calc(var(--hdr) + 14px);
 }
 
 body {
