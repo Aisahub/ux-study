@@ -25,8 +25,8 @@ const COPY: Record<
   }
 > = {
   en: {
-    practice: 'UX Practice',
-    psychology: 'UX Psychology',
+    practice: 'Practice',
+    psychology: 'Psychology',
     glossary: 'Glossary',
     site: 'Site',
     me: 'My page',
@@ -59,7 +59,9 @@ const COPY: Record<
  * chose the website-style header the two artifact pages carried.
  *
  * Three links and no more, the same for every reader: UX 실무 (the Learn
- * board), UX 심리학 (the reading course) and 용어표 (the term table). What the
+ * board), UX 심리학 (the reading course) and 용어표 (the term table). English
+ * drops the `UX` prefix (Practice, Psychology, Glossary): with it the three
+ * English words are 340px and a 320px phone has 300. What the
  * rail held beyond those is a personal place or an action, so it moved behind
  * the account pill: My page, Findings once a report is submitted (#25),
  * Maintain for a Maintainer, and signing out.

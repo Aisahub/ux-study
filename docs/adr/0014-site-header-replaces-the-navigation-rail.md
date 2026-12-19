@@ -27,12 +27,12 @@ links, the language switcher, and the account pill.
 
 | Korean | English | Address |
 | --- | --- | --- |
-| UX 실무 | UX Practice | `/<lang>/learn` |
-| UX 심리학 | UX Psychology | `/<lang>/psychology` |
+| UX 실무 | Practice | `/<lang>/learn` |
+| UX 심리학 | Psychology | `/<lang>/psychology` |
 | 용어표 | Glossary | `/<lang>/glossary` |
 
 The current link is oxblood with a 2px oxblood bar and `aria-current="page"`,
-matched by prefix so a Competency page lights UX 실무 and a Principle's own page
+English drops the `UX` prefix because the three English words with it are 340px wide and a 320px phone row has about 300. Matched by prefix so a Competency page lights UX 실무 and a Principle's own page
 lights 용어표. Links are 44px tall.
 
 **Where the other marks went.** Into a list opened from the account pill:

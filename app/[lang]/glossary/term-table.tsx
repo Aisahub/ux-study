@@ -110,12 +110,12 @@ export function TermTable({ groups, copy }: { groups: TableGroup[]; copy: TableC
               value={query}
               placeholder={copy.placeholder}
               onChange={(event) => onType(event.target.value)}
-              className="min-h-12 w-full rounded-badge bg-sunk pr-20 pl-[18px] text-body text-ink shadow-pill placeholder:text-ink-2"
+              className="min-h-12 w-full rounded-badge bg-sunk pr-14 pl-[18px] sm:pr-20 text-body text-ink shadow-pill placeholder:text-ink-2"
             />
             <output
               htmlFor="term-search"
               aria-live="polite"
-              className="pointer-events-none absolute top-1/2 right-[18px] -translate-y-1/2 text-body-sm text-ink-2"
+              className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 sm:right-[18px] text-body-sm text-ink-2"
             >
               {copy.count.replace('{n}', String(matches))}
             </output>
