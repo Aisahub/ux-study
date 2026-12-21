@@ -141,7 +141,10 @@ test('both panels carry the switch, and each says which one is current', async (
     [material, notes],
     [notes, material],
   ]) {
-    const html = await (await fetch(`${BASE_URL}${standing}`, { headers: { cookie } })).text()
+    // The page itself: UX 실무's sidebar ahead of it links the Competency too,
+    // and lights it on both panels, which is a different statement.
+    const full = await (await fetch(`${BASE_URL}${standing}`, { headers: { cookie } })).text()
+    const html = full.slice(full.indexOf('<main'))
 
     // Both destinations are offered from both panels — a switch that dropped
     // the panel you are on would be a one-way door.

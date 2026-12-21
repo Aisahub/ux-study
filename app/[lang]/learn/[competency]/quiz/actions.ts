@@ -1,6 +1,7 @@
 'use server'
 
 import { and, desc, eq, isNull } from 'drizzle-orm'
+import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
 import { db, schema } from '@/db'
@@ -72,6 +73,9 @@ export async function startAttempt(lang: Language, competency: string): Promise<
     .insert(schema.attempts)
     .values({ email: session.email, competency, language: lang, drawn })
     .returning()
+  // The sidebar in UX 실무's layout says this Competency is in progress now;
+  // a layout survives navigation, so it is told to draw again.
+  revalidatePath('/[lang]/learn', 'layout')
   redirect(`/${lang}/learn/${competency}/quiz/${attempt.id}`)
 }
 
@@ -155,6 +159,8 @@ export async function submitAttempt(
     .where(eq(schema.attempts.id, attempt.id))
 
   // The verdict is the next thing the Learner sees — nothing and nobody in
-  // between (ADR-0006).
+  // between (ADR-0006). The sidebar's status for this Competency changes with
+  // it, so UX 실무's layout is told to draw again.
+  revalidatePath('/[lang]/learn', 'layout')
   redirect(`/${lang}/learn/${attempt.competency}/quiz/${attempt.id}`)
 }

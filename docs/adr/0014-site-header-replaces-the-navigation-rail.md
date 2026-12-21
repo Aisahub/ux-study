@@ -40,7 +40,8 @@ lights 용어표. Links are 44px tall.
 - 마이페이지 / My page — always.
 - 발견 / Findings — only once the reader has submitted a report, as before (#25).
 - 운영 / Maintain — Maintainers only; it opens on Learners, and the maintain
-  switch on those pages is unchanged.
+  switch on those pages is unchanged. (Amended 2026-12-21: the switch became
+  the sidebar, ADR-0015.)
 - 로그아웃 / Sign out — the last row, still a `POST` form and never a link.
 
 Every address that existed keeps working; only where its link sits has moved.
@@ -52,7 +53,9 @@ it; below `lg` that is always the arrangement. Text never shrinks to fit.
 **Pages with their own table of contents** (UX 심리학, 용어표) keep it below the
 sticky header: a sticky left column from `wide` (1100px) up, a sticky pill with
 a 목차 button below that. The header's height is measured into `--hdr`, which
-the root's `scroll-padding-top` and every sticky offset read.
+the root's `scroll-padding-top` and every sticky offset read. (Amended
+2026-12-21: that table of contents becomes the site's one sidebar, which UX 실무
+and 운영 now carry too, ADR-0015.)
 
 ## Consequences
 
