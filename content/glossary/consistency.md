@@ -8,8 +8,8 @@ definition:
     The same thing is done the same way everywhere in the product. Two places
     that perform one action should name it, place it, and style it identically.
   ko: >-
-    제품 안에서 같은 일은 어디서나 같은 방식으로 처리한다는 것.
-    같은 동작을 하는 두 곳은 이름도, 위치도, 모양도 같아야 한다.
+    제품 안에서 같은 일은 어디서나 같은 방식으로 처리한다는 것입니다.
+    같은 동작을 하는 두 곳은 이름도, 위치도, 모양도 같아야 합니다.
 justification:
   en: >-
     [Element A] and [Element B] do the same thing but are named or styled

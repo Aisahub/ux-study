@@ -9,8 +9,8 @@ definition:
     important one. Three sizes are usually enough, and no more than two elements
     should be large.
   ko: >-
-    크기로 중요도를 알리는 것. 가장 큰 요소가 가장 중요한 것으로 읽힌다.
-    보통 세 단계면 충분하고, 큰 요소는 두 개를 넘지 않는 것이 좋다.
+    크기로 중요도를 알리는 것입니다. 가장 큰 요소가 가장 중요한 것으로 읽힙니다.
+    보통 세 단계면 충분하고, 큰 요소는 두 개를 넘지 않는 것이 좋습니다.
 justification:
   en: >-
     [Element] is the largest thing on this screen but it isn't the most

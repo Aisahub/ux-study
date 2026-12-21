@@ -10,8 +10,8 @@ definition:
     is evidence; two people agreeing after one of them spoke first is not.
   ko: >-
     평가자가 각자 혼자 인터페이스를 훑고, 다른 사람의 결과를 보기 전에 자기
-    발견을 적어 두는 것. 두 사람이 따로 같은 발견에 이르렀다면 그것은 근거가
-    되지만, 한 사람이 먼저 말한 뒤에 나온 동의는 근거가 아니다.
+    발견을 적어 두는 것입니다. 두 사람이 따로 같은 발견에 이르렀다면 그것은 근거가
+    되지만, 한 사람이 먼저 말한 뒤에 나온 동의는 근거가 아닙니다.
 justification:
   en: >-
     We went through [screen] together, so our agreeing about [what] may only be

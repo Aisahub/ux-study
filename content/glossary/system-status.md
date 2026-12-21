@@ -9,9 +9,9 @@ definition:
     acknowledgement, every wait gets a sign that something is under way, and
     every change of state is announced rather than discovered.
   ko: >-
-    인터페이스가 지금 무슨 일이 벌어지고 있는지를 그때그때 말해 주는 것. 모든
+    인터페이스가 지금 무슨 일이 벌어지고 있는지를 그때그때 말해 주는 것입니다. 모든
     동작에는 반응이 있고, 모든 대기에는 진행 중이라는 신호가 있으며, 상태가
-    바뀌면 사용자가 알아채기 전에 먼저 알려 준다.
+    바뀌면 사용자가 알아채기 전에 먼저 알려 줍니다.
 justification:
   en: >-
     After [action], nothing on screen changes for [how long], so the user cannot

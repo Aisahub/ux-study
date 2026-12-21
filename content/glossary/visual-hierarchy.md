@@ -9,7 +9,7 @@ definition:
     matches how important they actually are.
   ko: >-
     페이지의 요소들이 시선을 끄는 순서, 그리고 그 순서가 실제 중요도와
-    일치하는지를 말한다.
+    일치하는지를 말합니다.
 justification:
   en: >-
     On this screen the eye lands on [element] first, but the most important

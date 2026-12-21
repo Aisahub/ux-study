@@ -8,8 +8,8 @@ definition:
     Whether individual characters can be told apart at a glance. Stroke weight,
     letter shape, size, and contrast against the background decide it.
   ko: >-
-    개별 글자를 한눈에 구별할 수 있는지를 말한다. 획의 굵기, 글자 모양, 크기,
-    배경과의 대비가 이를 결정한다.
+    개별 글자를 한눈에 구별할 수 있는지를 말합니다. 획의 굵기, 글자 모양, 크기,
+    배경과의 대비가 이를 결정합니다.
 justification:
   en: >-
     The characters in [element] are hard to tell apart at this size against this

@@ -10,8 +10,8 @@ definition:
     follow-up question, and the reaction to a wrong turn all included.
   ko: >-
     세션 진행자가 참가자에게 무엇을 해야 할지, 무엇을 생각해야 할지
-    내비치는 말과 반응을 모두 삼가는 것. 과제의 문장, 이어 던지는 물음,
-    그리고 참가자가 길을 잘못 들었을 때의 반응까지 모두 포함한다.
+    내비치는 말과 반응을 모두 삼가는 것입니다. 과제의 문장, 이어 던지는 물음,
+    그리고 참가자가 길을 잘못 들었을 때의 반응까지 모두 포함합니다.
 justification:
   en: >-
     Asking "was that confusing?" tells the participant it was supposed to be,

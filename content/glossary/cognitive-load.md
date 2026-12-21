@@ -9,8 +9,8 @@ definition:
     option, unexplained term, and thing the reader has to hold in mind adds to
     it.
   ko: >-
-    화면을 보고 행동하기까지 필요한 정신적 노력. 선택지 하나, 설명 없는 용어 하나,
-    기억해 두어야 할 것 하나가 늘어날 때마다 함께 늘어난다.
+    화면을 보고 행동하기까지 필요한 정신적 노력입니다. 선택지 하나, 설명 없는 용어 하나,
+    기억해 두어야 할 것 하나가 늘어날 때마다 함께 늘어납니다.
 justification:
   en: >-
     [Screen] asks the reader to hold too much at once before they can act.

@@ -9,8 +9,8 @@ definition:
     a heading and its own content should be smaller than the gap between one
     group and the next.
   ko: >-
-    가까이 놓인 것들은 한 덩어리로 읽힌다. 제목과 그 내용 사이의 간격은
-    그룹과 그룹 사이의 간격보다 좁아야 한다.
+    가까이 놓인 것들은 한 덩어리로 읽힙니다. 제목과 그 내용 사이의 간격은
+    그룹과 그룹 사이의 간격보다 좁아야 합니다.
 justification:
   en: >-
     [Heading] sits as close to the block below it as to the block above it, so

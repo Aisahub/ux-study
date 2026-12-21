@@ -9,9 +9,9 @@ definition:
     uses. Plain does not mean simplified — the meaning stays whole, and only the
     vocabulary moves toward the person reading it.
   ko: >-
-    팀이 이미 쓰고 있는 말 대신, 읽는 사람이 이미 쓰고 있는 말. 쉬운 말이라고
-    해서 내용을 덜어낸다는 뜻은 아니다. 뜻은 온전히 그대로 두고, 어휘만 읽는
-    사람 쪽으로 옮기는 것이다.
+    팀이 이미 쓰고 있는 말 대신, 읽는 사람이 이미 쓰고 있는 말입니다. 쉬운 말이라고
+    해서 내용을 덜어낸다는 뜻은 아닙니다. 뜻은 온전히 그대로 두고, 어휘만 읽는
+    사람 쪽으로 옮기는 것입니다.
 justification:
   en: >-
     [Label] uses the word we say to each other, not the word [the reader] would

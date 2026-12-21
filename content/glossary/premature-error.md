@@ -10,7 +10,7 @@ definition:
     it is the interface telling someone they are failing at something they are
     still in the middle of doing.
   ko: >-
-    사용자가 입력을 다 마치기도 전에 띄우는 오류. 아직 입력 중인 칸에 벌써 틀렸다고 표시하는 것. 미리 돕는 것이 아니라, 아직 하고 있는 일을 두고 실패했다고 말하는 것이다.
+    사용자가 입력을 다 마치기도 전에 띄우는 오류입니다. 아직 입력 중인 칸에 벌써 틀렸다고 표시하는 것입니다. 미리 돕는 것이 아니라, 아직 하고 있는 일을 두고 실패했다고 말하는 것입니다.
 justification:
   en: >-
     [Field] turns red while the user is still typing into it, so it calls a

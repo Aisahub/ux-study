@@ -9,7 +9,7 @@ definition:
     field, while they are still in it — rather than collecting every problem
     into a list at the top after they submit.
   ko: >-
-    사용자가 아직 고칠 수 있는 자리에서 칸을 검사하는 것. 제출한 뒤 위쪽에 문제 목록을 모아 보여 주지 않고, 사용자가 그 칸에 머물러 있는 동안 바로 옆에 알려 준다.
+    사용자가 아직 고칠 수 있는 자리에서 칸을 검사하는 것입니다. 제출한 뒤 위쪽에 문제 목록을 모아 보여 주지 않고, 사용자가 그 칸에 머물러 있는 동안 바로 옆에 알려 줍니다.
 justification:
   en: >-
     [Field] only reports its problem after submit, at the top of the page, so
