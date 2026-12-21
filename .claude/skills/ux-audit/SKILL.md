@@ -1,210 +1,230 @@
 ---
 name: ux-audit
-description: Audit any screen or user flow for UI/UX defects against 26 named usability principles, and write findings a third person could verify. Use when asked to review, check, audit, critique, or inspect a UI, page, screen, form, or flow — "看看这个页面有什么问题", "UI 检查", "UX 审查", "review this screen", "usability audit", "why does this page feel off", "check the design". Launches the page in Chromium and measures contrast, font-size ranking, label spacing, line length, click affordances and interaction feedback, then filters out taste-based findings before reporting.
+description: 화면이나 사용자 플로우의 UI/UX 결함을 ux-study 과정의 원칙 용어집이 가르치는 26개 원칙과 스킬 보조 원리 1개에 비추어 감사하고, 제3자가 확인할 수 있는 발견 사항으로 씁니다. UI, 페이지, 화면, 폼, 플로우를 리뷰, 점검, 감사, 비평해 달라는 요청에 씁니다. 트리거 예시는 "UX 감사", "UI 점검", "이 화면 뭐가 문제야", "看看这个页面有什么问题", "UI 检查", "UX 审查", "review this screen", "usability audit", "why does this page feel off", "check the design" 입니다. Chromium 에서 페이지를 열어 대비, 글자 크기 순위, 레이블 간격, 줄 길이, 클릭 가능성 단서, 조작 반응을 측정하고, 취향에 기댄 발견을 걸러 낸 뒤 보고합니다.
 ---
 
-# UX audit
+# UX 감사
 
-Audits a running screen against **26 named principles**, using measurements instead of taste. Distilled from the twelve-competency curriculum in the `ux-study` platform (Nielsen Norman Group sources).
+실행 중인 화면을 **이름 있는 원칙 27개**에 비추어 감사합니다. 취향 대신 측정값을 씁니다. 원칙 26개는 ux-study 플랫폼의 원칙 용어집(`content/glossary/`)에서, 1개는 UX 심리학 과정에서 왔습니다. 모두 Nielsen Norman Group(NN/g) 자료에 근거합니다.
 
-The whole point is the last step: **most UI "review" output is preference wearing a principle's name.** This skill measures what can be measured, and puts every finding through a four-way filter that throws taste away.
+이 스킬의 핵심은 마지막 단계입니다. **UI 리뷰 결과물의 대부분은 원칙 이름을 쓴 선호입니다.** 이 스킬은 측정할 수 있는 것은 측정하고, 모든 발견 사항을 네 갈래로 나누어 취향을 버립니다.
 
-**Set `$UXA` to this skill's own directory before running anything.** The skill lives in two places — a per-machine install at `~/.claude/skills/ux-audit/`, and a versioned copy committed inside the `ux-study` repo at `.claude/skills/ux-audit/`. This line picks whichever exists:
+**실행 전에 `$UXA` 를 이 스킬의 폴더로 정합니다.** 스킬은 두 곳에 있습니다. 컴퓨터마다 설치하는 `~/.claude/skills/ux-audit/` 와, `ux-study` 저장소에 버전 관리되는 `.claude/skills/ux-audit/` 입니다. 아래 줄은 있는 쪽을 고릅니다.
 
 ```bash
 UXA=~/.claude/skills/ux-audit; [ -d "$UXA" ] || UXA="$(git rev-parse --show-toplevel)/.claude/skills/ux-audit"
 ```
 
-Everything below uses `$UXA`, so it works from either. The repo copy is the backup and the record of how the checklist was derived; the home copy is what makes `/ux-audit` available in *other* projects. If you change one, copy it to the other.
+아래 명령은 모두 `$UXA` 를 쓰므로 어느 쪽에서든 동작합니다. 저장소 사본은 백업이자 점검 목록을 어떻게 만들었는지의 기록이고, 홈 사본은 다른 프로젝트에서도 `/ux-audit` 을 쓸 수 있게 합니다. 한쪽을 바꾸면 다른 쪽에도 복사합니다.
 
-## Pairs with `/browser-qa`
+## 원칙의 출처
 
-Different layers — run browser-qa **first**:
+`references/checklist.md` 의 원칙 이름, 정의, 근거 문장은 원칙 용어집의 한국어 원문 그대로입니다. 원칙마다 어느 역량과 단계에서 가르치는지, NN/g 출처, 그리고 선택 항목으로 UX 심리학 과정의 어느 아티클이 그 원리를 설명하는지 적었습니다. 과정이 수치를 주지 않는 기준(줄 길이 90자 같은 것)은 스킬 측정 기준으로 따로 표시했습니다.
 
-- **`/browser-qa` asks "is it broken?"** — console errors, 4xx/5xx, dead links, Core Web Vitals, WCAG violations, visual regression.
-- **`/ux-audit` asks "is it well made?"** — hierarchy, wording, feedback timing, whether Back eats your input.
+과정에 새 원칙이나 심리학 아티클이 들어오면 점검 목록을 따라 갱신합니다. 과정에 없는 원리는 넣지 않습니다.
 
-A page that 500s or has a dead nav doesn't need a hierarchy critique yet. Fix the broken thing, then audit the design. If browser-qa reports contrast/label WCAG violations, those are the same measurements this skill's `contrast` and `legibility` entries use — don't report them twice.
+## `/browser-qa` 와 함께 쓰기
 
-**For a logged-in screen, prefer `probe.mjs --session`** (see below) — it keeps the full 26-principle pack. Reach for browser-qa's live session only when you are already mid-flow in it and don't want to lose that state: paste `references/live-probe.js` into `browser_evaluate` for the four highest-signal measurements (largest text, faintest controls, links with no signifier, labels glued to the wrong field), verified to produce numbers identical to `probe.mjs` on the same page. It is a **partial** pass — say so rather than implying all 26 were checked.
+다루는 층이 다르며, browser-qa 를 **먼저** 실행합니다.
 
-## Setup (once per machine)
+- **`/browser-qa` 는 고장 났는지 묻습니다.** 콘솔 오류, 4xx/5xx, 끊긴 링크, Core Web Vitals, WCAG 위반, 시각 회귀를 봅니다.
+- **`/ux-audit` 은 잘 만들었는지 묻습니다.** 위계, 문구, 피드백 시점, 뒤로 가기가 입력을 지우는지를 봅니다.
+
+500 오류가 나거나 내비게이션이 끊긴 페이지는 아직 위계를 비평할 단계가 아닙니다. 고장 난 것을 먼저 고친 뒤 디자인을 감사합니다. browser-qa 가 대비나 레이블 관련 WCAG 위반을 보고했다면, 이 스킬의 `contrast` 와 `legibility` 항목도 같은 측정을 쓰므로 두 번 보고하지 않습니다.
+
+**로그인이 필요한 화면은 `probe.mjs --session` 을 먼저 고려합니다** (아래 참고). 원칙 전체에 대한 근거를 모읍니다. browser-qa 의 열린 세션은 이미 플로우 중간에 있고 그 상태를 잃고 싶지 않을 때만 씁니다. 그때는 `references/live-probe.js` 를 `browser_evaluate` 에 붙여 넣어 가장 신호가 강한 네 가지(가장 큰 글자, 가장 흐린 컨트롤, signifier(시그니파이어) 없는 링크, 다른 칸에 붙은 레이블)를 측정합니다. 같은 페이지에서 `probe.mjs` 와 같은 숫자가 나오는 것을 확인했습니다. **일부만 점검하는 경로**이므로 원칙 전체를 봤다고 쓰지 않습니다.
+
+## 설치 (컴퓨터마다 한 번)
 
 ```bash
 npm install --prefix "$UXA"
 ```
 
-Installs Playwright into the skill directory. Chromium downloads on first run if it isn't cached.
+스킬 폴더에 Playwright 를 설치합니다. 캐시된 Chromium 이 없으면 처음 실행할 때 내려받습니다.
 
-## Run: static pass
+## 실행: 정적 점검
 
-For anything you can see standing still — hierarchy, contrast, type, spacing, affordances.
+위계, 대비, 글자, 간격, 시그니파이어처럼 가만히 보면 보이는 것을 점검합니다.
 
 ```bash
 node "$UXA/probe.mjs" http://localhost:3000/orders --out /tmp/uxa/orders
 ```
 
-Takes a URL, or a path to a local `.html` file. Writes into `--out`:
+URL 이나 로컬 `.html` 파일 경로를 받습니다. `--out` 폴더에 다음을 씁니다.
 
-- `evidence.json` — every measurement, keyed by principle slug (`byPrinciple.contrast`, `byPrinciple.scale`, …)
-- `desktop.png` — full-page screenshot
-- `desktop-squint.png` — **blurred**. This is the squint test: detail drops away and only the hierarchy is left. If what survives isn't what the page is for, that's finding #1. **Always look at this one.**
+- `evidence.json`: 원칙 slug 별로 정리한 측정값 (`byPrinciple.contrast`, `byPrinciple.scale` 등)
+- `desktop.png`: 전체 페이지 스크린숏
+- `desktop-squint.png`: **흐림 처리한 스크린숏.** 흐림 테스트(squint test) 결과입니다. 세부가 사라지고 위계만 남습니다. 남은 것이 이 페이지의 목적과 다르면 그것이 첫 번째 발견입니다. **이 이미지는 반드시 봅니다.**
 
-Add `--mobile` for a 390×844 pass, `--wait MS` for slow-loading pages.
+휴대폰 폭 390×844 점검은 `--mobile`, 느리게 뜨는 페이지는 `--wait MS` 를 더합니다.
 
-## Run: pages behind a login
+## 실행: 로그인 뒤의 페이지
 
-**Most real screens are behind a sign-in, and a probe that starts signed out audits the login page and reports confidently on the wrong screen.** There are three ways in. Try them in this order.
+**실제 화면은 대부분 로그인 뒤에 있습니다. 로그아웃 상태로 시작한 프로브는 로그인 페이지를 감사하고 엉뚱한 화면을 자신 있게 보고합니다.** 들어가는 길은 셋이며 이 순서로 시도합니다.
 
-### 1. Mint a session with the project's own test helper — preferred
+### 1. 프로젝트의 테스트 도우미로 세션 만들기 (우선)
 
-A project with tests almost always has a way to make a signed-in session for a throwaway identity without a password. **Go and look for it before asking anyone for anything.** Search the repo for:
+테스트가 있는 프로젝트에는 거의 언제나 비밀번호 없이 일회용 신원으로 로그인 세션을 만드는 방법이 있습니다. **누구에게 무엇을 부탁하기 전에 먼저 찾아봅니다.** 저장소에서 다음을 검색합니다.
 
-- a fixture helper — `sessionCookieFor`, `loginAs`, `authedRequest`, `createSession`
-- a seed script — `db/seed*`, `scripts/seed*`, `prisma/seed*`, a `seed` npm script
-- e2e auth setup — `*.setup.ts`, `globalSetup`, `storageState` in a Playwright config
-- the test docs — `CONTRIBUTING.md`, `docs/`, `AGENTS.md`, `CLAUDE.md`
+- 픽스처 도우미: `sessionCookieFor`, `loginAs`, `authedRequest`, `createSession`
+- 시드 스크립트: `db/seed*`, `scripts/seed*`, `prisma/seed*`, `seed` npm 스크립트
+- e2e 인증 설정: `*.setup.ts`, `globalSetup`, Playwright 설정의 `storageState`
+- 테스트 문서: `CONTRIBUTING.md`, `docs/`, `AGENTS.md`, `CLAUDE.md`
 
-In `ux-study` it is `sessionCookieFor(email)` in `test/db.ts`, which inserts a row into `sessions` on the **test** branch and returns `session=<token>`. Its own comment states the intent: the OAuth handshake is deliberately not driven by tests, and *"a session row plus its cookie stands in for it"*.
+`ux-study` 에서는 `test/db.ts` 의 `sessionCookieFor(email)` 입니다. **테스트** 브랜치의 `sessions` 테이블에 행을 넣고 `session=<token>` 을 돌려줍니다. 그 코드의 주석이 의도를 밝힙니다. OAuth 절차는 테스트가 일부러 거치지 않으며, 세션 행과 쿠키가 그 자리를 대신합니다.
 
-Run that helper, then hand the probe what it returns:
+그 도우미를 실행하고 돌려받은 값을 프로브에 넘깁니다.
 
 ```bash
 node "$UXA/probe.mjs" http://localhost:3100/en/audit/1 --out /tmp/uxa/audit --cookie "session=<token>"
 ```
 
-This is the best route on every count: **no password exists to be mishandled**, the identity is disposable, and it points at the test database rather than anyone's real one. Mint the session for an address that is obviously a probe (`ux-audit-probe@…`), never a real colleague's.
+모든 면에서 가장 좋은 길입니다. **잘못 다룰 비밀번호가 아예 없고**, 신원은 일회용이며, 누군가의 실제 데이터베이스가 아니라 테스트 데이터베이스를 가리킵니다. 세션은 프로브임이 분명한 주소(`ux-audit-probe@…`)로 만들고, 실제 동료의 주소는 쓰지 않습니다.
 
-Check the app is pointed at its **test** database first. Auditing production data is a different and much more consequential act than auditing a test row.
+먼저 앱이 **테스트** 데이터베이스를 가리키는지 확인합니다. 운영 데이터를 감사하는 것은 테스트 행을 감사하는 것과 무게가 전혀 다릅니다.
 
-### 2. Test credentials the repo itself provides
+### 2. 저장소가 제공하는 테스트 계정
 
-If the only route is the login form and the repo ships a test account for exactly that (a seeded `test@example.com` in a fixture or `.env.example`), driving the form with those is fine — they are test fixtures, not anyone's credentials. Never with a real person's login, never with credentials from a password manager, and never a value you had to ask a human to read out.
+로그인 폼 말고 길이 없고, 저장소가 바로 그 용도의 테스트 계정(픽스처나 `.env.example` 의 `test@example.com`)을 제공한다면 그 값으로 폼을 채워도 됩니다. 테스트 픽스처이지 누군가의 자격 증명이 아니기 때문입니다. 실제 사람의 로그인, 비밀번호 관리자의 값, 사람에게 읽어 달라고 해야 하는 값은 쓰지 않습니다.
 
-### 3. The person signs in themselves — for staging, production, or SSO
+### 3. 사람이 직접 로그인 (스테이징, 운영, SSO)
 
-When there is no test path — an OAuth-only app, a staging environment, a real account — do this, once per app:
+테스트 경로가 없을 때(OAuth 만 있는 앱, 스테이징 환경, 실제 계정)는 앱마다 한 번 다음을 실행합니다.
 
 ```bash
 node "$UXA/probe.mjs" http://localhost:3000/login --save-session /tmp/uxa-auth.json
 ```
 
-A **visible** browser opens. **The person at the keyboard signs in themselves** and navigates to the screen to be audited, then presses Enter in the terminal. Cookies and localStorage are saved to the file. No password is ever typed by, passed to, or visible to this script — it only carries the session that signing in produced. Never type someone's credentials on their behalf; open the window and hand it over.
+**보이는** 브라우저가 열립니다. **키보드 앞의 사람이 직접 로그인**하고 감사할 화면으로 이동한 뒤 터미널에서 Enter 를 누릅니다. 쿠키와 localStorage 가 파일에 저장됩니다. 이 스크립트는 비밀번호를 입력하지도, 전달받지도, 보지도 않습니다. 로그인으로 생긴 세션만 옮깁니다. 다른 사람의 자격 증명을 대신 입력하지 않습니다. 창을 열고 넘겨줍니다.
 
-Then every later run reuses it, with the full 26-principle pack intact:
+이후 실행은 그 파일을 다시 써서 원칙 전체를 점검합니다.
 
 ```bash
 node "$UXA/probe.mjs" http://localhost:3000/settings --out /tmp/uxa/settings --session /tmp/uxa-auth.json
 ```
 
-**Always confirm you audited the right screen** — check `evidence.json`'s `title` and look at `desktop.png`. If it says "Sign in", the session expired; re-run `--save-session`.
+**맞는 화면을 감사했는지 반드시 확인합니다.** `evidence.json` 의 `title` 과 `desktop.png` 를 봅니다. 로그인 화면이 나오면 세션이 만료된 것이므로 `--save-session` 을 다시 실행합니다.
 
-The session file is a live login. Keep it in `/tmp`, never in the repo, and delete it when the audit is done.
+세션 파일은 살아 있는 로그인입니다. `/tmp` 에 두고 저장소에는 넣지 않으며, 감사가 끝나면 지웁니다.
 
-## Run: interactive pass
+## 실행: 조작 점검
 
-Ten of the 26 principles are invisible in a screenshot — feedback, validation timing, error wording, whether Back eats your input. These need `--act`, a JSON list of steps:
+원칙 가운데 열 개는 스크린숏에 보이지 않습니다. 피드백, 검증 시점, 오류 문구, 뒤로 가기가 입력을 지우는지 같은 것입니다. 이들은 `--act` 와 JSON 단계 목록이 필요합니다.
 
 ```bash
 cat > /tmp/act.json <<'JSON'
 [
-  {"do":"click","selector":"#check","label":"Does it acknowledge the wait?","settle":2500},
-  {"do":"type","selector":"#email","value":"jr","label":"Half-typed email — premature-error probe"},
-  {"do":"click","selector":"#continue","label":"Does the flagged error block anything?"},
-  {"do":"click","selector":"#submit","label":"Submit invalid — read the rejection"},
-  {"do":"click","selector":"#back","label":"Go back — is what I typed still there?"}
+  {"do":"click","selector":"#check","label":"기다리는 동안 반응이 있는지","settle":2500},
+  {"do":"type","selector":"#email","value":"jr","label":"이메일 절반 입력, 때 이른 오류 확인"},
+  {"do":"click","selector":"#continue","label":"표시된 오류가 진행을 막는지"},
+  {"do":"click","selector":"#submit","label":"잘못된 값 제출, 거절 문구 읽기"},
+  {"do":"back","label":"뒤로 가기, 입력값이 남아 있는지"}
 ]
 JSON
 node "$UXA/probe.mjs" http://localhost:3000/book --out /tmp/uxa/book --act /tmp/act.json
 ```
 
-`do` is `click` | `fill` | `type` | `press` | `wait` | `back` | `forward`. Each step records:
+`do` 는 `click`, `fill`, `type`, `press`, `wait`, `back`, `forward` 가운데 하나입니다. 단계마다 다음을 기록합니다.
 
-- `acknowledgedWithin300ms` — **the system-status answer.** `false` plus an empty `newTextAfterSettle` means the click did nothing visible at all.
-- `newTextAt300ms` vs `newTextAfterSettle` — what it said immediately vs what it said in the end. Different questions.
-- `textDisappeared` — catches Back wiping out entered values.
-- `invalidFields` + `liveRegions` — validation state and the messages actually on screen.
+- `acknowledgedWithin300ms`: **시스템 상태의 답.** `false` 이고 `newTextAfterSettle` 도 비어 있으면 눌렀는데 아무것도 보이지 않았다는 뜻입니다.
+- `newTextAt300ms` 와 `newTextAfterSettle`: 곧바로 한 말과 마지막에 한 말. 서로 다른 질문입니다.
+- `textDisappeared`: 뒤로 가기가 입력값을 지웠는지 잡아냅니다.
+- `invalidFields` 와 `liveRegions`: 검증 상태와 실제로 화면에 보인 메시지
 
-A screenshot lands per step (`act-NN.png`) plus `after-interaction.png`.
+단계마다 스크린숏(`act-NN.png`)과 `after-interaction.png` 가 남습니다.
 
-## Report: the visual verdict leads
+## 보고: 시각 판정이 먼저
 
-**This skill exists to judge whether a screen honours the visual principles.** Structural and accessibility findings — a missing `h1`, no `<main>` — are real and worth fixing, but they change nothing anyone can see, and a report that leads with them has quietly answered a different question than the one asked.
+**이 스킬은 화면이 시각 원칙을 지키는지 판정하려고 있습니다.** `h1` 누락이나 `<main>` 부재 같은 구조, 접근성 발견도 실제 결함이고 고칠 가치가 있지만 눈에 보이는 것은 바꾸지 않습니다. 그런 발견으로 시작하는 보고서는 질문과 다른 질문에 답한 것입니다.
 
-So every report opens with the visual verdict, in this order:
+그래서 모든 보고서는 이 순서로 씁니다.
 
-1. **视觉层级 / visual hierarchy — pass or fail, with `*-squint.png` as the evidence.** State it even when it passes. "No visual defect found, and here is the blurred render that says so" is a finding; silently omitting the line and filling the report with invisible fixes is not.
-2. Then the rest of the A-group visual principles.
-3. Then B-group (interaction) findings.
-4. **Structural / accessibility findings last, labelled "not visible on screen".** Never present them as the audit's headline.
+1. **시각적 위계(Visual hierarchy) 통과 여부와 근거인 `*-squint.png`.** 통과해도 적습니다. 시각 결함을 찾지 못했다는 판정과 그 판정을 보여 주는 흐림 이미지도 발견입니다. 이 줄을 빼고 보이지 않는 수정 사항으로 보고서를 채우면 안 됩니다.
+2. A 그룹의 나머지 시각 원칙
+3. B 그룹(조작) 발견
+4. C 그룹(언어와 멘탈 모델) 발견. 앞에 읽는 사람 한 줄과 그 출처를 적습니다.
+5. **구조, 접근성 발견은 맨 끝에 화면에 보이지 않음 레이블을 붙여 적습니다.** 보고서의 머리기사로 내세우지 않습니다.
 
-If the visual pass genuinely turns up nothing, say so plainly and hand over the squint image. **Do not manufacture a visible finding to fill the space** — a preference dressed as a principle is the one thing the four-way filter below exists to stop, and inventing one to satisfy a quota is the worst version of it.
+발견마다 원칙은 `한국어 이름(English name)` 형식으로 적고 slug 를 덧붙입니다. 이름은 점검 목록의 제목 그대로 씁니다. 발견 하나씩 따로 읽혀도 두 이름이 함께 보여야 합니다. 같은 발견 안에서 두 번째부터는 한국어 이름만 씁니다. 참고 원리와 화면 요소 이름도 용어표의 `한국어 이름(English name)` 형식을 따릅니다.
 
-## Then: walk the checklist
+- 원칙: 대비(Contrast) `contrast`
+- 원칙: 시스템 상태 가시성(Visibility of system status) `system-status`
 
-Read `references/checklist.md` and go through all 26 in order. Each entry gives the definition, where its evidence sits in `evidence.json`, the fail condition, and a sentence template.
+시각 점검에서 정말 아무것도 나오지 않았다면 그대로 적고 흐림 이미지를 넘깁니다. **빈자리를 채우려고 보이는 결함을 지어내지 않습니다.** 원칙으로 포장한 선호는 아래 네 갈래 분류가 막으려는 바로 그것이고, 할당량을 채우려고 하나를 지어내는 것이 가장 나쁜 경우입니다.
 
-**Tick = checked and found nothing wrong**, not "this principle exists". Don't skip a principle because the probe reported nothing — six of them are marked `[判断]` and are yours to judge from the screenshot or the text corpus.
+## 다음: 점검 목록 따라가기
 
-## Finally: filter before reporting
+`references/checklist.md` 를 읽고 원칙 27개를 순서대로 봅니다. 항목마다 용어집의 정의, `evidence.json` 의 근거 위치, 불통과 조건, 근거 문장이 있습니다.
 
-Every finding needs four parts — **element** (named the way the screen names it, in the user's language), **principle** (a slug from the 26), **observation** (reproducible by a third party), **fix** (actionable).
+**체크 표시는 점검했고 문제를 찾지 못했다는 뜻**이지 그 원칙이 있다는 뜻이 아닙니다. 프로브가 아무것도 보고하지 않았다고 원칙을 건너뛰지 않습니다. `[판단]` 표시가 있는 여섯 원칙은 스크린숏이나 텍스트를 보고 직접 판단합니다.
 
-Then label each one and drop two of the four kinds:
+점검 목록 끝의 **참고 원리**(배너 맹시(banner blindness), 청킹(chunking), 재인(recognition)과 회상(recall) 등)는 원칙 자리에 쓰지 않습니다. 이미 찾은 결함이 왜 사용자에게 문제인지 설명할 때만 덧붙입니다.
 
-| | |
-|---|---|
-| **sound** | right, argued against the principle it names, actionable → **report** |
-| **wrong-principle** | right element, right observation, wrong principle → **re-file and report** |
-| **taste** | a preference wearing a principle's name; nothing said about what goes wrong for a reader → **discard** |
-| **not-a-defect** | ordinary arrangement read as a fault; the proposed fix would introduce the defect it claims to find → **discard** |
+## 마지막: 보고 전에 거르기
 
-The fastest taste test: **"what specifically goes wrong for the reader here?"** No answer, or "everything I've used does it differently" — that's taste.
+발견 사항에는 네 부분이 모두 있어야 합니다. **요소**(화면이 부르는 이름과 점검 목록의 화면 요소 표준 이름, 예: `저장 버튼(button)`), **원칙**(27개 가운데 하나, `한국어 이름(English name)` 과 slug), **관찰**(제3자가 재현할 수 있게), **수정**(바로 손댈 수 있게)입니다.
 
-For the three language/model principles (22–26), you must first write down **who the reader is** in one line. Whether a word is jargon is a fact about its readers, never about the word.
+근거 문장은 점검 목록의 해당 원칙 문장을 **틀로 삼아** 씁니다. 원칙의 논지와 문장 구조를 유지해야 읽는 사람이 과정의 원문을 찾아 확인할 수 있습니다. 하지만 대괄호만 채우고 나머지를 그대로 두면 관찰과 어긋난 문장이 됩니다. 아무 메시지도 없는 화면에 무엇이 잘못됐는지는 말한다고 쓰거나, 가로 스크롤 표를 클릭이 된다고 쓴 것이 실제로 나온 사례입니다. 대괄호 밖의 서술도 관찰에 맞게 고칩니다.
 
-## Gotchas
+**보고 전에 근거 문장을 한 번 더 대조합니다.** 발견마다 근거 문장을 관찰 옆에 두고 한 구절씩 읽어, 관찰에 없는 사실을 주장하는 구절을 고칩니다. 고치고 나니 원칙의 논지가 관찰과 맞지 않으면 원칙을 잘못 고른 것이므로 아래 분류에서 원칙 오류로 다룹니다. 점검 목록 끝의 근거 문장 대조가 그 절차입니다.
 
-- **Never rank `textContrast` and `fillVsSurround` against each other** — they are different quantities. Use `filledControls` (ranked by fill-vs-surround) and `flatControls` (ranked by text contrast), and compare a control only with its own peer group. On a real dashboard, one ladder put the page's loudest button 22nd of 89; sorting by the other number put it 64th of 90. Both numbers were correct and both rankings were fiction — the squint image settled it.
-- **`textContrast: "unmeasurable-image-background"`** is not a bug. A gradient or photo behind the text has no single background colour, so any ratio would be fiction. Look at the screenshot instead. An earlier version reported `1.07` for white-on-gradient text, which was wrong and would have produced a false finding.
-- **`consistency.synonymCandidates` over-reports by design.** It flags same-verb-family labels ("Export CSV" / "Download"), which catches the real defect but also pairs unrelated things ("Confirm selected orders" / "Save settings"). Confirm the two really are one job before reporting.
-- **`liveRegions` only lists *visible* regions.** Hidden `role=alert` nodes hold last week's error text; reporting those invents a message nobody was shown.
-- **`proximity` falls back to "the next control below"** when a `<label>` has no `for`. That's deliberate — it's how a reader reads it — but it means the `ownField` guess can be wrong in exotic layouts. `readsAsCaptionForFieldAbove: true` is the signal that matters.
-- **`charsPerLine` assumes ~0.5em per latin glyph.** For CJK text it under-counts; judge from the screenshot.
-- **The squint image is viewport-only, not full-page.** Full-page blur costs a lot and blurs across scroll seams. Re-run with `--wait` and scroll if you need a lower section.
-- **Use `{"do":"back"}` for way-back-and-control, never a link that points at the previous screen.** Clicking such a link is navigation, not going back: it drops whatever state the URL carried, and you will report a filter-loss defect the product does not have.
-- **Static pass alone cannot judge B-group principles.** Reporting "no status feedback" from a screenshot is guessing. Run `--act` or say the principle was not checked.
-- **browser-qa's MCP blocks the `file:` protocol** — `Access to "file:" protocol is blocked`. To audit a local HTML file through a browser-qa session, serve it first (`python3 -m http.server 8791` in its directory). `probe.mjs` has no such restriction and takes a bare path.
-- **`probe.mjs` starts a fresh browser with no cookies** unless `--session` is given. Verified on a gated fixture: without it the probe reported `largest text: "Please sign in"`; with it, `"Dashboard"` and a payout button at contrast 1.17. Always check `evidence.json`'s `title` is the screen you meant.
-- **Look for the project's test-session helper before asking a human for anything.** Route 1 above is faster, more repeatable, and involves no credential at all. Asking someone to sign in when the repo already ships `sessionCookieFor` is wasted effort.
-- **Never sign in as a real person.** Route 3 exists so the person at the keyboard types their own password into their own browser window. Don't ask for someone's credentials, don't paste them into a form, don't put them in an `--act` script, and don't read them out of a password manager or a secrets file.
-- **Confirm which database the app is pointed at** before auditing a signed-in screen. A minted session on a test branch is a throwaway row; the same trick against production is not.
-- **`evidence.json`'s `consoleMessages` is not a smoke test.** It only catches what the page logs itself. Headless Chromium doesn't even request `favicon.ico`, so browser-initiated 404s never appear — on the same page browser-qa reported 1 console error and this probe reported 0, and browser-qa was right. Don't claim a page is error-free on this field; that's browser-qa's job.
-- **`collect.js` is the single source of truth** for the measurements; `probe.mjs` reads it at runtime rather than holding its own copy. `references/live-probe.js` is a deliberately trimmed sibling for hand-pasting — if you change a formula, change it in both or the two routes will disagree.
+그다음 발견마다 레이블을 하나 붙이고, 네 가지 가운데 두 가지는 버립니다.
 
-## Troubleshooting
+- **sound (타당)**: 맞는 발견이고, 이름을 밝힌 원칙에 비추어 논증했고, 다른 사람이 그대로 행동할 수 있음. **보고합니다.**
+- **wrong-principle (원칙 오류)**: 요소와 관찰은 맞지만 원칙이 틀림. **맞는 원칙으로 바꿔 보고합니다.**
+- **taste (취향)**: 원칙 이름을 쓴 선호. 읽는 사람에게 무엇이 잘못되는지 말하지 않음. **버립니다.**
+- **not-a-defect (결함 아님)**: 평범한 배치를 결함으로 읽음. 제안한 수정이 오히려 그 결함을 만듦. **버립니다.**
 
-**`Cannot find package 'playwright'`** — the install step wasn't run. `npm install --prefix "$UXA"`.
+취향인지 가르는 가장 빠른 질문은 **여기서 읽는 사람에게 구체적으로 무엇이 잘못되는가** 입니다. 답이 없거나, 내가 써 본 제품은 다르게 한다는 답뿐이면 취향입니다. 버린 발견도 몇 개인지는 보고서에 적습니다.
 
-**`browserType.launch: Executable doesn't exist`** — browser binary missing for this Playwright version:
+언어와 멘탈 모델의 다섯 원칙(22~26)은 먼저 **읽는 사람이 누구인지** 한 줄로 적어야 합니다. 어떤 말이 전문 용어인지는 그 말을 읽는 사람에 관한 사실이지 말 자체에 관한 사실이 아닙니다. **읽는 사람은 기본 목록이 아니라 프로젝트 문서에서 가져옵니다.** `PRODUCT.md` 의 사용자 절을 먼저 읽고, 없으면 `README.md`, `CONTEXT.md` 순으로 찾습니다. 문서에 없는 역할을 덧붙이지 않고, 한 줄 끝에 출처를 적습니다.
+
+## 주의할 점
+
+- **`textContrast` 와 `fillVsSurround` 를 서로 순위 매기지 않습니다.** 서로 다른 양입니다. `filledControls`(채운 면과 주변의 차이 순)와 `flatControls`(글자 대비 순)를 쓰고, 컨트롤은 같은 그룹 안에서만 비교합니다. 실제 대시보드에서 한 줄로 세웠더니 가장 눈에 띄는 버튼이 89개 가운데 22위였고, 다른 숫자로 세웠더니 90개 가운데 64위였습니다. 두 숫자는 맞았고 두 순위는 허구였습니다. 흐림 이미지가 판정을 냈습니다.
+- **`textContrast: "unmeasurable-image-background"` 는 버그가 아닙니다.** 뒤에 그라디언트나 사진이 있으면 배경색이 하나가 아니므로 어떤 대비 값도 허구입니다. 스크린숏을 봅니다. 예전 버전은 그라디언트 위 흰 글자에 `1.07` 을 냈는데, 이는 틀린 값이었고 거짓 발견으로 이어질 뻔했습니다.
+- **`consistency.synonymCandidates` 는 일부러 넓게 잡습니다.** 같은 동사 계열의 레이블(CSV 내보내기와 다운로드)을 짝지어 실제 결함을 잡지만, 관계없는 것(주문 확인과 설정 저장)도 짝짓습니다. 두 요소가 정말 같은 일인지 확인한 뒤 보고합니다.
+- **`information-scent.sameLabelDifferentTarget` 도 넓게 잡습니다.** 목록의 카드마다 붙은 열기 링크처럼 주변 제목이 도착지를 구분해 주면 결함이 아닙니다.
+- **`information-scent.genericLinks` 는 링크라는 낱말 자체가 용어인 화면도 잡습니다.** ux-study 용어표에서는 화면 요소 용어 링크(link)를 가리키는 관련 용어 링크 네 개가 `#link` 로 잡혔습니다. `href` 가 그 낱말의 설명으로 가면 결함이 아닙니다.
+- **`liveRegions` 는 보이는 영역만 담습니다.** 숨은 `role=alert` 노드에는 지난 오류 문구가 남아 있으며, 그것을 보고하면 아무도 보지 못한 메시지를 지어내는 셈입니다.
+- **`proximity` 는 `<label>` 에 `for` 가 없으면 바로 아래 컨트롤로 대체합니다.** 읽는 사람이 읽는 방식이라 일부러 그렇게 했지만, 특이한 레이아웃에서는 `ownField` 추정이 틀릴 수 있습니다. 중요한 신호는 `readsAsCaptionForFieldAbove: true` 입니다.
+- **`charsPerLine` 은 라틴 글자 평균 폭을 0.5em 으로 가정합니다.** 한국어, 중국어, 일본어 글자는 폭이 1em 가까이 되므로 실제보다 두 배쯤 많이 셉니다. ux-study 감사에서 128로 나온 한국어 문단이 실제로는 한 줄에 60자 남짓이었습니다. 스크린숏으로 판단합니다.
+- **`expanded-acronym` 은 CSS 로 대문자 처리한 낱말도 약어로 셉니다.** `innerText` 가 `text-transform: uppercase` 를 적용한 글자를 돌려주기 때문입니다. 용어표에서 MENTAL, MODEL 같은 영어 병기 낱말 수십 개가 약어로 잡혔습니다. 원문이 소문자인지 확인한 뒤 보고합니다.
+- **흐림 이미지는 전체 페이지가 아니라 뷰포트만 찍습니다.** 전체 페이지를 흐리면 비용이 크고 스크롤 경계까지 흐려집니다. 아래쪽 구획이 필요하면 `--wait` 로 다시 실행하고 스크롤합니다.
+- **되돌아갈 길 점검에는 `{"do":"back"}` 을 씁니다.** 이전 화면을 가리키는 링크를 누르는 것은 뒤로 가기가 아니라 이동입니다. URL 이 담고 있던 상태가 사라지고, 제품에 없는 필터 소실 결함을 보고하게 됩니다.
+- **정적 점검만으로 B 그룹 원칙을 판정하지 않습니다.** 스크린숏만 보고 상태 피드백이 없다고 보고하는 것은 추측입니다. `--act` 를 실행하거나 그 원칙은 점검하지 않았다고 적습니다.
+- **browser-qa 의 MCP 는 `file:` 프로토콜을 막습니다.** 로컬 HTML 파일을 browser-qa 세션으로 감사하려면 먼저 그 폴더에서 `python3 -m http.server 8791` 로 띄웁니다. `probe.mjs` 는 이런 제한 없이 파일 경로를 그대로 받습니다.
+- **`probe.mjs` 는 `--session` 이나 `--cookie` 가 없으면 쿠키 없는 새 브라우저로 시작합니다.** 로그인이 필요한 픽스처에서 확인했습니다. 세션 없이 실행하면 가장 큰 글자가 로그인 안내 문구였고, 세션을 주면 대시보드 제목과 대비 1.17인 지급 버튼이 나왔습니다. `evidence.json` 의 `title` 이 의도한 화면인지 늘 확인합니다.
+- **사람에게 부탁하기 전에 프로젝트의 테스트 세션 도우미를 찾습니다.** 위의 1번 길이 더 빠르고, 반복할 수 있고, 자격 증명이 전혀 필요 없습니다. 저장소에 `sessionCookieFor` 가 이미 있는데 사람에게 로그인을 부탁하는 것은 헛수고입니다.
+- **실제 사람으로 로그인하지 않습니다.** 3번 길은 키보드 앞의 사람이 자기 브라우저 창에 자기 비밀번호를 입력하라고 있는 것입니다. 남의 자격 증명을 묻지 않고, 폼에 붙여 넣지 않고, `--act` 스크립트에 넣지 않고, 비밀번호 관리자나 비밀 파일에서 읽어 오지 않습니다.
+- **로그인 화면을 감사하기 전에 앱이 어느 데이터베이스를 가리키는지 확인합니다.** 테스트 브랜치의 세션은 버려도 되는 행이지만, 같은 방법을 운영에 쓰면 그렇지 않습니다.
+- **`evidence.json` 의 `consoleMessages` 는 스모크 테스트가 아닙니다.** 페이지가 직접 남긴 로그만 잡습니다. 헤드리스 Chromium 은 `favicon.ico` 도 요청하지 않으므로 브라우저가 일으킨 404 는 나타나지 않습니다. 같은 페이지에서 browser-qa 는 콘솔 오류 1건을, 이 프로브는 0건을 보고했고 browser-qa 가 맞았습니다. 이 값으로 오류 없는 페이지라고 주장하지 않습니다. 그건 browser-qa 가 할 일입니다.
+- **측정 공식의 원본은 `collect.js` 하나입니다.** `probe.mjs` 는 사본을 두지 않고 실행할 때 이 파일을 읽습니다. `references/live-probe.js` 는 손으로 붙여 넣으려고 일부러 줄인 사본입니다. 공식을 바꾸면 두 파일을 함께 바꿔야 두 경로의 숫자가 같습니다. 정보 향기처럼 `live-probe.js` 에 없는 측정은 새로 넣지 않아도 됩니다.
+
+## 문제 해결
+
+**`Cannot find package 'playwright'`**: 설치 단계를 건너뛰었습니다. `npm install --prefix "$UXA"` 를 실행합니다.
+
+**`browserType.launch: Executable doesn't exist`**: 이 Playwright 버전에 맞는 브라우저가 없습니다.
 ```bash
 npx --prefix "$UXA" playwright install chromium
 ```
 
-**`page.goto: net::ERR_CONNECTION_REFUSED`** — the dev server isn't up. Start it first; this skill does not launch app servers.
+**`page.goto: net::ERR_CONNECTION_REFUSED`**: 개발 서버가 떠 있지 않습니다. 먼저 띄웁니다. 이 스킬은 앱 서버를 띄우지 않습니다.
 
-**`--act` step reports `error: ...Timeout 5000ms exceeded`** — the selector didn't match. The step is recorded with the error and the run continues, so read `evidence.json` and fix the selector rather than assuming the app broke.
+**`--act` 단계에 `error: ...Timeout 5000ms exceeded` 가 기록됨**: 선택자가 맞지 않았습니다. 오류를 기록하고 다음 단계로 넘어가므로, 앱이 고장 났다고 보지 말고 `evidence.json` 을 읽고 선택자를 고칩니다.
 
-**Every contrast reads as pure black on white** — the page hadn't painted yet. Raise `--wait`.
+**모든 대비가 흰 바탕 검은 글자로 나옴**: 페이지가 아직 그려지지 않았습니다. `--wait` 를 늘립니다.
 
-## Validation
+## 검증
 
-The driver was built against the `ux-study` practice pages, which carry manifests of deliberately planted defects. It surfaces **6/6** of the Stage 1 planted defects (contrast, scale, proximity, readability, consistency, signifier) and the Stage 2 interaction defects (appropriate-feedback, premature-error, inline-validation, error-recovery, undo) via `--act`.
+이 프로브는 `ux-study` 의 연습 페이지에 맞춰 만들었습니다. 연습 페이지에는 일부러 심은 결함의 목록(manifest)이 있습니다. 1단계 연습 페이지의 심은 결함 **6/6**(대비, 스케일, 근접성, 가독성, 일관성, 시그니파이어)과, `--act` 로 2단계 조작 결함(알맞은 피드백, 때 이른 오류, 인라인 검증, 오류 복구, 실행 취소)을 모두 드러냅니다.
 
 ```bash
 node "$UXA/probe.mjs" \
   <ux-study>/content/practice-page/stage-1/en.html --out /tmp/uxa/stage1
 ```
-Expected: `largest text on page: "09:12" @ 40px` and `faintest control: "Confirm selected orders" @ contrast 2.19` — both planted.
 
-The browser-qa route was cross-checked against the same page (served over HTTP, since `file:` is blocked there) and returned identical figures — contrast `2.19`, `09:12` @ 40px, `tax-invoice-link` with no signifier, and the two labels with `gapAbove: 4` against `gapOwn: 16`.
+예상 결과는 `가장 큰 글자: "09:12" @ 40px` 와 `가장 흐린 컨트롤: "Confirm selected orders" @ 대비 2.19` 이며, 둘 다 심은 결함입니다.
+
+browser-qa 경로도 같은 페이지에서 확인했습니다(`file:` 이 막혀 있어 HTTP 로 띄움). 대비 `2.19`, `09:12` @ 40px, 시그니파이어 없는 `tax-invoice-link`, `gapOwn: 16` 에 비해 `gapAbove: 4` 인 레이블 두 개로 같은 숫자가 나왔습니다.

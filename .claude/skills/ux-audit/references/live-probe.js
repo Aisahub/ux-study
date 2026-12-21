@@ -1,9 +1,12 @@
-// Paste into browser_evaluate (browser-qa / Playwright MCP) when a live session
-// is ALREADY open — logged in, or mid-flow — and launching a second browser
-// would lose that state. Returns the four highest-signal measurements.
-//
-// Verified to return numbers identical to probe.mjs on the same page.
-// For the full 26-principle evidence pack, use probe.mjs instead.
+/*
+  이미 열린 세션(로그인했거나 플로우 중간)이 있고 브라우저를 하나 더 띄우면 그 상태를 잃을 때,
+  browser_evaluate (browser-qa, Playwright MCP) 에 붙여 넣습니다. 가장 신호가 강한 측정 네 가지만
+  돌려줍니다.
+
+  같은 페이지에서 probe.mjs 와 같은 숫자를 낸다는 것을 확인했습니다. 일부만 점검하는 경로이므로,
+  27개 원칙의 근거 전체가 필요하면 probe.mjs 를 씁니다. 정보 향기(information-scent) 측정은
+  일부러 넣지 않았습니다.
+*/
 () => {
   const px = v => parseFloat(v) || 0;
   const vis = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el);
@@ -16,8 +19,7 @@
   const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v/12.92 : ((v+0.055)/1.055) ** 2.4; };
     return 0.2126*f(c.r) + 0.7152*f(c.g) + 0.0722*f(c.b); };
   const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return +((x+0.05)/(y+0.05)).toFixed(2); };
-  // A gradient or photo behind the text has no single background colour, so any
-  // ratio would be fiction. Say so instead of inventing a number.
+  // 뒤에 그라디언트나 사진이 있으면 배경색이 하나가 아니므로 숫자 대신 측정 불가 표시
   const gradient = el => { let n = el; while (n) { const s = getComputedStyle(n);
       if (s.backgroundImage && s.backgroundImage !== 'none') return true;
       const c = parse(s.backgroundColor); if (c && c.a >= 0.999) return false; n = n.parentElement; } return false; };

@@ -1,17 +1,18 @@
 #!/usr/bin/env node
-// UX audit evidence probe.
-//
-// Loads a screen in Chromium and returns the *measurements* an auditor would
-// otherwise have to eyeball: contrast ratios, the font-size ranking, label
-// gaps, line lengths, link affordances, control inventories. It does NOT
-// decide what is a defect — it hands back numbers a reader can argue with.
-//
-//   node probe.mjs <url> [--out DIR] [--mobile] [--act FILE] [--wait MS]
-//   node probe.mjs <url> --save-session auth.json   # sign in yourself, once
-//   node probe.mjs <url> --session auth.json        # then audit signed in
-//
-// Every measurement is tagged with the Principle slug it feeds, so the agent
-// reading evidence.json can walk the checklist in order.
+/*
+  UX 감사 근거 수집 프로브입니다.
+
+  Chromium 에서 화면을 열고, 평가자가 눈대중으로 볼 것을 숫자로 돌려줍니다. 대비 값, 글자 크기 순위,
+  레이블 간격, 줄 길이, 링크의 시그니파이어, 컨트롤 목록입니다. 무엇이 결함인지는 정하지 않습니다.
+  읽는 사람이 반박할 수 있는 숫자를 건넬 뿐입니다.
+
+    node probe.mjs <url> [--out DIR] [--mobile] [--act FILE] [--wait MS]
+    node probe.mjs <url> --save-session auth.json   # 한 번, 직접 로그인
+    node probe.mjs <url> --session auth.json        # 이후 로그인 상태로 감사
+
+  측정값마다 그 값을 쓰는 원칙 slug 를 붙여 두었으므로, evidence.json 을 읽는 에이전트가
+  점검 목록을 순서대로 따라갈 수 있습니다.
+*/
 
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
@@ -20,14 +21,14 @@ import { resolve, join } from 'node:path';
 const argv = process.argv.slice(2);
 if (!argv.length || argv[0].startsWith('-')) {
   console.error([
-    'usage: node probe.mjs <url|file> [options]',
-    '  --out DIR            where evidence.json and screenshots go',
-    '  --mobile             390x844 pass instead of 1280x900',
-    '  --wait MS            settle time after load (default 600)',
-    '  --act FILE           JSON step list for the interactive pass',
-    '  --save-session FILE  open a visible browser, you sign in, save the session',
-    '  --session FILE       reuse a saved session so the audit runs signed in',
-    '  --cookie "a=1; b=2"   inject a session cookie the project minted for testing',
+    '사용법: node probe.mjs <url|파일> [옵션]',
+    '  --out DIR            evidence.json 과 스크린숏을 저장할 폴더',
+    '  --mobile             1280x900 대신 390x844 로 실행',
+    '  --wait MS            로드 후 대기 시간 (기본 600)',
+    '  --act FILE           조작 점검용 JSON 단계 목록',
+    '  --save-session FILE  보이는 브라우저를 열어 직접 로그인한 뒤 세션 저장',
+    '  --session FILE       저장한 세션을 다시 써서 로그인 상태로 감사',
+    '  --cookie "a=1; b=2"   프로젝트가 테스트용으로 만든 세션 쿠키 주입',
   ].join('\n'));
   process.exit(2);
 }
@@ -41,19 +42,20 @@ const settle = Number(flag('--wait', 600));
 const viewport = has('--mobile') ? { width: 390, height: 844 } : { width: 1280, height: 900 };
 mkdirSync(outDir, { recursive: true });
 
-// ---------------------------------------------------------------- in-page ---
-// Runs inside the document. Everything here is measurement, not judgement.
+// ---------------------------------------------------------------- 페이지 안 ---
+// 문서 안에서 실행, 측정만 하고 판정 없음
 const COLLECT_SRC = readFileSync(new URL('./collect.js', import.meta.url), 'utf8');
 
-// ------------------------------------------------------------------ drive ---
-// Most real screens sit behind a login, so a probe that always starts signed
-// out audits the login page and reports confidently on the wrong screen.
-//
-// --save-session opens a VISIBLE browser and waits: the person signs in
-// themselves, presses Enter, and the resulting cookies and localStorage are
-// written to a file. Nobody's password is ever typed by, passed to, or visible
-// to this script — it only carries the session that signing in produced.
-// --session then replays that file, so every later run starts signed in.
+// ------------------------------------------------------------------ 구동 ---
+/*
+  실제 화면은 대부분 로그인 뒤에 있습니다. 언제나 로그아웃 상태로 시작하는 프로브는 로그인 페이지를
+  감사하고 엉뚱한 화면을 자신 있게 보고합니다.
+
+  --save-session 은 보이는 브라우저를 열고 기다립니다. 사람이 직접 로그인하고 Enter 를 누르면
+  쿠키와 localStorage 를 파일에 씁니다. 이 스크립트는 누구의 비밀번호도 입력하거나 전달받거나 보지
+  않습니다. 로그인으로 생긴 세션만 옮깁니다. --session 은 그 파일을 다시 읽어 이후 실행을 로그인
+  상태로 시작합니다.
+*/
 const sessionFile = flag('--session', null);
 const saveSession = flag('--save-session', null);
 
@@ -62,18 +64,19 @@ const ctx = await browser.newContext({
   viewport, deviceScaleFactor: 2, reducedMotion: 'no-preference',
   ...(sessionFile && existsSync(resolve(sessionFile)) ? { storageState: resolve(sessionFile) } : {}),
 });
-// A project's own test suite almost always has a way to mint a signed-in
-// session for a throwaway identity — a seed script, a fixture helper, a
-// `sessionCookieFor(email)`. That is the cheapest and safest way in: it needs
-// no password, invents no account, and points at the test database rather than
-// anyone's real one. --cookie takes what that helper returns, in Cookie-header
-// form ("session=abc" or "a=1; b=2").
+/*
+  프로젝트의 테스트 코드에는 거의 언제나 일회용 신원으로 로그인 세션을 만드는 방법이 있습니다.
+  시드 스크립트, 픽스처 도우미, `sessionCookieFor(email)` 같은 것입니다. 가장 싸고 안전한 길입니다.
+  비밀번호가 필요 없고, 계정을 새로 만들지 않으며, 누군가의 실제 데이터베이스가 아니라 테스트
+  데이터베이스를 가리킵니다. --cookie 는 그 도우미가 돌려준 값을 Cookie 헤더 형식으로 받습니다
+  ("session=abc" 또는 "a=1; b=2").
+*/
 const cookieArg = flag('--cookie', null);
 if (cookieArg) {
   const origin = new URL(target).origin;
   await ctx.addCookies(cookieArg.split(';').map((pair) => {
     const i = pair.indexOf('=');
-    if (i === -1) throw new Error(`--cookie needs name=value, got: ${pair.trim()}`);
+    if (i === -1) throw new Error(`--cookie 값은 name=value 형식이어야 합니다. 받은 값: ${pair.trim()}`);
     return { name: pair.slice(0, i).trim(), value: pair.slice(i + 1).trim(), url: origin };
   }));
 }
@@ -82,14 +85,14 @@ const page = await ctx.newPage();
 
 if (saveSession) {
   await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 45000 });
-  console.error(`\n  A browser window is open at ${target}`);
-  console.error('  Sign in there yourself, navigate to the screen you want audited,');
-  console.error('  then press Enter here to save the session.\n');
+  console.error(`\n  브라우저 창을 열었습니다: ${target}`);
+  console.error('  그 창에서 직접 로그인하고 감사할 화면으로 이동해 주세요.');
+  console.error('  이동했으면 여기서 Enter 를 눌러 세션을 저장합니다.\n');
   await new Promise((r) => { process.stdin.resume(); process.stdin.once('data', r); });
   await ctx.storageState({ path: resolve(saveSession) });
-  console.error(`saved session -> ${resolve(saveSession)}`);
-  console.error('Re-run with --session <file> to audit signed in. This file holds a live');
-  console.error('login: keep it out of the repo and delete it when the audit is done.');
+  console.error(`세션을 저장했습니다: ${resolve(saveSession)}`);
+  console.error('--session <파일> 로 다시 실행하면 로그인 상태로 감사합니다. 이 파일은 살아 있는');
+  console.error('로그인입니다. 저장소에 넣지 말고 감사가 끝나면 지워 주세요.');
   await browser.close();
   process.exit(0);
 }
@@ -110,15 +113,14 @@ evidence.capturedAs = has('--mobile') ? 'mobile' : 'desktop';
 const shot = join(outDir, `${evidence.capturedAs}.png`);
 await page.screenshot({ path: shot, fullPage: true });
 
-// The squint test, from the visual-hierarchy course: blur the detail away and
-// see what survives. If it isn't what the page is for, that's the first fix.
+// 흐림 테스트 (시각적 위계 역량): 세부를 흐리고 남는 것이 페이지의 목적과 같은지 확인
 await page.addStyleTag({ content: 'html{filter:blur(4px)!important}' });
 const squint = join(outDir, `${evidence.capturedAs}-squint.png`);
 await page.screenshot({ path: squint, fullPage: false });
 await page.addStyleTag({ content: 'html{filter:none!important}' });
 
-// --- interactive pass: the Stage 2 principles you cannot see standing still ---
-// --act takes [{"do":"click|fill|press","selector":"...","value":"...","label":"..."}]
+// --- 조작 점검: 가만히 보면 보이지 않는 2단계 원칙 ---
+// --act 형식: [{"do":"click|fill|type|press|wait|back|forward","selector":"...","value":"...","label":"..."}]
 evidence.interactions = [];
 const actFile = flag('--act', null);
 if (actFile) {
@@ -133,15 +135,12 @@ if (actFile) {
       else if (s.do === 'type') await page.type(s.selector, s.value ?? '', { delay: 60, timeout: 5000 });
       else if (s.do === 'press') await page.press(s.selector, s.value ?? 'Enter', { timeout: 5000 });
       else if (s.do === 'wait') await page.waitForTimeout(Number(s.value ?? 500));
-      // The browser's own Back is the only honest way to test way-back-and-control:
-      // clicking a link that happens to point at the previous screen is navigation,
-      // not going back, and it silently drops whatever state the URL was carrying.
+      // 되돌아갈 길 점검은 브라우저 자체 뒤로 가기만 사용 (이전 화면 링크 클릭은 이동이라 URL 상태가 사라짐)
       else if (s.do === 'back') await page.goBack({ waitUntil: 'domcontentloaded' });
       else if (s.do === 'forward') await page.goForward({ waitUntil: 'domcontentloaded' });
     } catch (e) { error = String(e).split('\n')[0].slice(0, 200); }
 
-    // What the interface said in the first 300ms is the system-status answer;
-    // what it said by the end is the outcome. They are different questions.
+    // 300ms 안의 반응은 시스템 상태의 답, 대기 후 결과는 별개의 질문
     await page.waitForTimeout(300);
     const at300 = await page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
     await page.waitForTimeout(Math.max(0, (s.settle ?? 1200) - 300));
@@ -159,9 +158,7 @@ if (actFile) {
       newTextAfterSettle: diff(before, after),
       textDisappeared: diff(after, before),
       screenshot: shotPath,
-      // Only regions the user can actually see right now. A hidden node still
-      // holds last week's error text, and reporting it as "the interface said
-      // this" invents a message nobody was shown.
+      // 지금 보이는 영역만 수집 (숨은 노드의 지난 오류 문구는 아무도 보지 못한 메시지)
       liveRegions: await page.evaluate(() => [...document.querySelectorAll('[aria-live],[role=status],[role=alert]')]
         .filter((el) => {
           const r = el.getBoundingClientRect(), s = getComputedStyle(el);
@@ -181,9 +178,9 @@ writeFileSync(join(outDir, 'evidence.json'), JSON.stringify(evidence, null, 2));
 await browser.close();
 
 const p = evidence.byPrinciple;
-console.log(`probed  ${evidence.url}`);
-console.log(`out     ${outDir}`);
-console.log(`shots   ${shot}\n        ${squint}${evidence.finalScreenshot ? '\n        ' + evidence.finalScreenshot : ''}`);
-console.log(`counts  ${p['cognitive-load'].interactiveCount} interactive · ${p['smart-defaults'].length} fields · ${p.readability.length} text blocks · ${p['cognitive-load'].distinctFontSizes.length} font sizes`);
-console.log(`largest text on page: "${(p.scale[0] || {}).text}" @ ${(p.scale[0] || {}).fontSize}px`);
-console.log(`faintest control:     "${(p.contrast[0] || {}).text}" @ contrast ${(p.contrast[0] || {}).textContrast}`);
+console.log(`점검 대상  ${evidence.url}`);
+console.log(`저장 위치  ${outDir}`);
+console.log(`스크린숏   ${shot}\n           ${squint}${evidence.finalScreenshot ? '\n           ' + evidence.finalScreenshot : ''}`);
+console.log(`개수       조작 요소 ${p['cognitive-load'].interactiveCount}, 입력 칸 ${p['smart-defaults'].length}, 글 덩어리 ${p.readability.length}, 글자 크기 ${p['cognitive-load'].distinctFontSizes.length}단계`);
+console.log(`가장 큰 글자:       "${(p.scale[0] || {}).text}" @ ${(p.scale[0] || {}).fontSize}px`);
+console.log(`가장 흐린 컨트롤:   "${(p.contrast[0] || {}).text}" @ 대비 ${(p.contrast[0] || {}).textContrast}`);
