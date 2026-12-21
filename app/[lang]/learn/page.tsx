@@ -24,7 +24,8 @@ const COPY: Record<
   Language,
   {
     heading: string
-    intro: string
+    /** The first sentence says what UX Practice is for; the second how it ends. */
+    intro: [string, string]
     /**
      * Named for the Stage it counts. With three Stages open it is no longer
      * always Stage 1's, and a bar labelled "Stage 1 progress" above somebody's
@@ -82,7 +83,10 @@ const COPY: Record<
 > = {
   en: {
     heading: 'Learn',
-    intro: 'Choose any Competency and train the observation skill you need now.',
+    intro: [
+      'Build the ability to find usability defects in real screens and explain each one by the name of a Principle.',
+      "Start with any Competency. You reach Completion by passing every Competency's Gate Quiz and submitting a Self-Audit Report for each Stage.",
+    ],
     stageProgress: (stage) => `Stage ${stage} progress`,
     goToStage: (stage) => `Go to Stage ${stage} in the contents`,
     goToCurrentStage: 'Go to the current stage',
@@ -121,7 +125,10 @@ const COPY: Record<
   },
   ko: {
     heading: '학습',
-    intro: '원하는 역량부터 골라 지금 필요한 관찰력을 길러 보세요.',
+    intro: [
+      '실제 화면에서 사용성 결함을 찾고, 그 결함을 원칙 이름으로 설명하는 능력을 기릅니다.',
+      '원하는 역량부터 시작할 수 있습니다. 역량마다 퀴즈를 통과하고 단계마다 자가 점검 리포트를 제출하면 수료합니다.',
+    ],
     stageProgress: (stage) => `${stage}단계 진도`,
     goToStage: (stage) => `${stage}단계 목차로 이동`,
     goToCurrentStage: '현재 단계로 이동',
@@ -366,7 +373,8 @@ export default async function Learn({
       <header className="grid gap-inset px-1.5 pb-card sm:grid-cols-[minmax(0,1fr)_240px] sm:items-end">
         <div>
           <h1 className="font-serif text-display font-bold text-ink">{copy.heading}</h1>
-          <p className="mt-3 max-w-measure text-body text-ink">{copy.intro}</p>
+          <p className="mt-3 max-w-measure text-body text-ink">{copy.intro[0]}</p>
+          <p className="mt-2 max-w-measure text-body text-ink">{copy.intro[1]}</p>
         </div>
         <div>
           <div className="flex items-center justify-between gap-sibling text-label font-bold">

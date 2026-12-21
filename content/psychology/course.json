@@ -3,6 +3,9 @@
     {
       "id": 0,
       "name": "입문",
+      "competencies": [
+        "mental-model-mismatch"
+      ],
       "articles": [
         {
           "n": 1,
@@ -83,6 +86,9 @@
     {
       "id": 1,
       "name": "신뢰와 첫인상 (B2B)",
+      "competencies": [
+        "visual-hierarchy"
+      ],
       "articles": [
         {
           "n": 3,
@@ -274,6 +280,10 @@
     {
       "id": 2,
       "name": "지각 (게슈탈트 원리)",
+      "competencies": [
+        "visual-hierarchy",
+        "perceived-clickability"
+      ],
       "articles": [
         {
           "n": 8,
@@ -422,22 +432,64 @@
               "evidence": "Ensure that Segmented Elements Communicate the Whole"
             }
           ]
+        },
+        {
+          "n": 12,
+          "title": "Flat UI Elements Attract Less Attention and Cause Uncertainty",
+          "url": "https://www.nngroup.com/articles/flat-ui-less-attention-cause-uncertainty/",
+          "minutes": 11,
+          "summary": "클릭 단서가 약한 플랫 디자인과 강한 디자인을 아이트래킹으로 비교합니다. 단서가 약하면 사용자가 더 오래, 더 넓게 페이지를 둘러보며 클릭을 망설인다는 결과와 플랫 디자인이 그나마 통하는 조건을 설명합니다.",
+          "questions": [
+            {
+              "id": "q12-0",
+              "kind": "concept",
+              "stem": "이 연구에서 클릭 가능성 단서가 약한 페이지를 본 참가자에게 나타난 결과로 가장 알맞은 것은 무엇입니까?",
+              "options": [
+                "단서가 강한 페이지보다 짧아진 과제 수행 시간과 줄어든 시선 고정",
+                "단서가 강한 페이지와 같은 과제 수행 시간과 같은 시선 분포",
+                "단서가 강한 페이지보다 길어진 열람 시간과 더 넓게 흩어진 시선",
+                "처음부터 더 빨리 목표를 찾아 오류 감소"
+              ],
+              "answer": 2,
+              "explanation": "아티클은 단서가 약한 버전에서 참가자가 평균 22% 더 오래 페이지를 보았고 시선 고정도 25% 더 많았다고 보고합니다. 히트맵에서도 시선이 페이지 곳곳으로 흩어졌습니다.",
+              "evidence": "Number of Fixations and Time on Page"
+            },
+            {
+              "id": "q12-1",
+              "kind": "application",
+              "stem": "사내 관리 도구를 플랫 디자인로 바꾸면서 표 안의 링크를 일반 글자와 같은 색, 밑줄 없음으로 만들었습니다. 화면은 정보가 빽빽하고 레이아웃도 새로 짰습니다. 아티클에 비추어 가장 알맞은 판단은 무엇입니까?",
+              "options": [
+                "정보가 빽빽하고 배치가 낯설어 약한 단서의 손해가 커질 수 있는 상황",
+                "플랫 디자인이라 어떤 조건에서도 사용성에 영향이 없는 상황",
+                "링크가 눈에 띄지 않을수록 화면이 정돈되어 더 나아진 상황",
+                "히트맵만 보면 단서 강도와 상관없이 판단할 수 있는 상황"
+              ],
+              "answer": 0,
+              "explanation": "아티클은 정보 밀도가 낮고, 배치가 관례를 따르며, 목표 요소가 대비로 두드러질 때에만 플랫 디자인의 손해가 줄어든다고 봅니다. 세 조건을 모두 갖추라고 권하며, 내용이 많거나 낯선 배치라면 조심하라고 말합니다.",
+              "evidence": "When Flat Designs Can Work"
+            }
+          ]
         }
       ]
     },
     {
       "id": 3,
       "name": "주의",
+      "competencies": [
+        "visual-hierarchy",
+        "readability",
+        "system-status"
+      ],
       "articles": [
         {
-          "n": 12,
+          "n": 13,
           "title": "Tunnel Vision and Selective Attention",
           "url": "https://www.nngroup.com/articles/tunnel-vision-and-selective-attention/",
           "minutes": 2,
           "summary": "사용자가 작업 중인 화면 영역에만 집중해 바로 앞의 정보도 놓치는 현상과, 관련 정보를 가까이 배치하는 해결책을 설명합니다.",
           "questions": [
             {
-              "id": "q12-0",
+              "id": "q13-0",
               "kind": "concept",
               "stem": "아티클이 터널 시야(tunnel vision) 문제의 해결책으로 제시하는 것은 무엇입니까?",
               "options": [
@@ -451,7 +503,7 @@
               "evidence": "Put Related Items Next to Each Other"
             },
             {
-              "id": "q12-1",
+              "id": "q13-1",
               "kind": "application",
               "stem": "설계 팀은 운영 콘솔의 알림 팝업에서 발생 시각이 잘 보인다고 확신하지만, 실제 사용자가 이를 알아차리는지는 확인하지 않았습니다. 아티클이 권하는 다음 단계는 무엇입니까?",
               "options": [
@@ -467,14 +519,14 @@
           ]
         },
         {
-          "n": 13,
+          "n": 14,
           "title": "Change Blindness in UX: Definition",
           "url": "https://www.nngroup.com/articles/change-blindness-definition/",
           "minutes": 6,
           "summary": "화면의 변화가 주의 밖에서 일어날 때 사용자가 이를 알아차리지 못하는 변화맹의 원인과 인터페이스에서 이를 막는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q13-0",
+              "id": "q14-0",
               "kind": "concept",
               "stem": "원문에 따르면 사용자가 화면 변화를 놓치는 change blindness(변화맹)가 일어나는 근본 원인은 무엇입니까?",
               "options": [
@@ -488,7 +540,7 @@
               "evidence": "Why Does Change Blindness Happen?"
             },
             {
-              "id": "q13-1",
+              "id": "q14-1",
               "kind": "application",
               "stem": "사내 재고 관리 콘솔에서 필터 버튼을 누르면 표 내용이 바뀌는 동시에 화면 오른쪽 위에 경고 배지가 새로 나타납니다. 사용성 테스트에서 대부분이 배지를 보지 못했다면, 아티클의 권고에 가장 맞는 개선안은 어느 것입니까?",
               "options": [
@@ -504,14 +556,14 @@
           ]
         },
         {
-          "n": 14,
+          "n": 15,
           "title": "Banner Blindness Revisited: Users Dodge Ads on Mobile and Desktop",
           "url": "https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/",
           "minutes": 7,
           "summary": "사용자가 광고와 광고처럼 보이는 콘텐츠를 위치, 모양, 근접성 때문에 무시하는 현상과 중요한 콘텐츠를 지키는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q14-0",
+              "id": "q15-0",
               "kind": "concept",
               "stem": "원문이 설명하는 광고의 근접성 효과에 따르면, 사용자가 광고 옆에 놓인 콘텐츠를 대하는 방식은 무엇입니까?",
               "options": [
@@ -525,7 +577,7 @@
               "evidence": "Proximity to Ads: Ads Poison Adjacent Items"
             },
             {
-              "id": "q14-1",
+              "id": "q15-1",
               "kind": "application",
               "stem": "B2B SaaS 대시보드 팀이 요금 정책 변경 공지를 사용자가 꼭 보게 하려고 합니다. 아티클의 권고에 가장 맞는 방법은 어느 것입니까?",
               "options": [
@@ -541,14 +593,14 @@
           ]
         },
         {
-          "n": 15,
+          "n": 16,
           "title": "Designing for Serial Task Switching",
           "url": "https://www.nngroup.com/articles/serial-task-switching/",
           "minutes": 7,
           "summary": "웹의 멀티태스킹이 실제로는 작업 사이를 빠르게 오가는 행동이라는 점과 이를 돕는 인터페이스 패턴 및 지침을 설명합니다.",
           "questions": [
             {
-              "id": "q15-0",
+              "id": "q16-0",
               "kind": "concept",
               "stem": "원문에 따르면 사용자가 웹에서 여러 작업을 동시에 하는 것처럼 보일 때 실제로 일어나는 일은 무엇입니까?",
               "options": [
@@ -562,7 +614,7 @@
               "evidence": "Multitasking on the Web Is a Myth"
             },
             {
-              "id": "q15-1",
+              "id": "q16-1",
               "kind": "application",
               "stem": "고객 지원 담당자들이 사내 CRM에서 티켓을 처리하다가 전화를 받고 돌아오면 어느 화면의 어느 단계에 있었는지 자주 헷갈립니다. 아티클의 지침에 가장 맞는 개선안은 어느 것입니까?",
               "options": [
@@ -576,22 +628,99 @@
               "evidence": "Keep Users Oriented"
             }
           ]
+        },
+        {
+          "n": 17,
+          "title": "F-Shaped Pattern of Reading on the Web: Misunderstood, But Still Relevant (Even on Mobile)",
+          "url": "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/",
+          "minutes": 8,
+          "summary": "서식 없는 글 앞에서 사용자가 위쪽과 왼쪽만 훑는 F자형 패턴이 생기는 조건을 설명합니다. 이 패턴이 사용자와 사업 모두에 손해인 이유와, 제목과 굵은 글씨 같은 서식으로 시선을 이끄는 방법도 함께 다룹니다.",
+          "questions": [
+            {
+              "id": "q17-0",
+              "kind": "concept",
+              "stem": "아티클에 따르면 사용자가 F자형으로 훑게 되는 조건으로 가장 알맞은 것은 무엇입니까?",
+              "options": [
+                "제목과 글머리 기호를 잘 갖춘 짧은 글",
+                "서식 없는 글, 효율을 원하는 사용자, 모든 낱말을 읽을 만큼 크지 않은 관심",
+                "내용에 깊이 몰입해 끝까지 읽으려는 사용자",
+                "모바일 화면에서만 나타나는 좁은 폭의 글"
+              ],
+              "answer": 1,
+              "explanation": "아티클은 서식이 거의 없는 글, 가장 효율적으로 보려는 사용자, 모든 낱말을 읽을 만큼 몰입하지 않은 상태가 함께 있을 때 F자형 훑기가 생긴다고 설명합니다. 이 패턴은 데스크톱과 모바일 모두에서 관찰됐습니다.",
+              "evidence": "Why People Scan in an F-Shaped Pattern"
+            },
+            {
+              "id": "q17-1",
+              "kind": "application",
+              "stem": "배포 공지 페이지에 변경 사항이 긴 문단 세 개로 적혀 있고, 가장 중요한 호환성 경고가 둘째 문단 끝에 있습니다. 아티클의 권고에 가장 가까운 개선은 무엇입니까?",
+              "options": [
+                "문단은 그대로 두고 글자 크기만 확대",
+                "경고를 셋째 문단 끝으로 옮겨 마지막에 배치",
+                "모든 문장을 굵게 만들어 고르게 강조",
+                "경고를 첫머리에 두고 정보를 담은 소제목과 글머리 기호로 분리"
+              ],
+              "answer": 3,
+              "explanation": "아티클은 가장 중요한 내용을 처음 두 문단에 두고, 핵심 낱말을 앞에 둔 소제목을 달고, 목록은 글머리 기호로 나누라고 권합니다. 모든 문장을 굵게 하면 어느 것도 두드러지지 않습니다.",
+              "evidence": "The Best Antidotes to the F-Shaped Pattern"
+            }
+          ]
+        },
+        {
+          "n": 18,
+          "title": "Text Scanning Patterns: Eyetracking Evidence",
+          "url": "https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/",
+          "minutes": 4,
+          "summary": "아이트래킹으로 확인한 네 가지 글 훑기 방식인 F자형, 스팟, 레이어 케이크, 정독 패턴을 효과가 낮은 순서로 소개합니다. 글을 어떻게 짜느냐에 따라 어느 패턴이 나오는지가 달라진다고 설명합니다.",
+          "questions": [
+            {
+              "id": "q18-0",
+              "kind": "concept",
+              "stem": "거의 모든 낱말을 읽는 정독을 빼면, 아티클이 가장 효과적이라고 꼽는 훑기 방식은 무엇입니까?",
+              "options": [
+                "F자형 패턴",
+                "스팟 패턴",
+                "지그재그 패턴",
+                "레이어 케이크 패턴"
+              ],
+              "answer": 3,
+              "explanation": "레이어 케이크 패턴은 제목과 소제목 위주로 시선을 옮기다가 관심 있는 제목을 찾으면 그 아래 본문을 읽는 방식입니다. 아티클은 정독을 빼면 이 방식이 가장 효과적이라고 봅니다.",
+              "evidence": "Layer-Cake Scanning Pattern"
+            },
+            {
+              "id": "q18-1",
+              "kind": "application",
+              "stem": "운영 매뉴얼을 쓰는 사용자를 관찰해 보니, 특정 오류 코드를 찾으러 들어와 숫자만 골라 보며 내려갔습니다. 이 행동에 해당하는 패턴과 그에 맞는 대응으로 가장 알맞은 것은 무엇입니까?",
+              "options": [
+                "스팟 패턴, 오류 코드를 눈에 띄게 서식 처리",
+                "정독 패턴, 설명 문장을 더 길게 보강",
+                "F자형 패턴, 모든 서식을 걷어내 글을 단순화",
+                "레이어 케이크 패턴, 소제목을 모두 삭제"
+              ],
+              "answer": 0,
+              "explanation": "스팟 패턴은 찾는 것과 모양이 비슷한 글자, 예를 들어 숫자나 주소처럼 생긴 글자를 골라 보는 방식입니다. 찾는 대상을 다른 글자와 구별되게 서식을 주면 이 패턴이 더 잘 작동합니다.",
+              "evidence": "Spotted Pattern"
+            }
+          ]
         }
       ]
     },
     {
       "id": 4,
       "name": "기억과 인지 부하",
+      "competencies": [
+        "form-burden"
+      ],
       "articles": [
         {
-          "n": 16,
+          "n": 19,
           "title": "Minimize Cognitive Load to Maximize Usability",
           "url": "https://www.nngroup.com/articles/minimize-cognitive-load/",
           "minutes": 3,
           "summary": "인터페이스가 요구하는 정신적 노력을 내재적 부하와 외재적 부하로 나누고 불필요한 부하를 줄이는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q16-0",
+              "id": "q19-0",
               "kind": "concept",
               "stem": "원문에 따르면 디자이너가 줄이려고 애써야 하는 인지 부하는 어느 것입니까?",
               "options": [
@@ -605,7 +734,7 @@
               "evidence": "Intrinsic vs. Extraneous Cognitive Load"
             },
             {
-              "id": "q16-1",
+              "id": "q19-1",
               "kind": "application",
               "stem": "사내 경비 정산 도구에서 직원이 매번 부서 코드와 결재자를 직접 기억해 입력해야 합니다. 아티클의 권고에 따라 인지 부하를 줄이는 방법으로 가장 알맞은 것은 무엇입니까?",
               "options": [
@@ -621,14 +750,14 @@
           ]
         },
         {
-          "n": 17,
+          "n": 20,
           "title": "Working Memory and External Memory",
           "url": "https://www.nngroup.com/articles/working-memory-external-memory/",
           "minutes": 5,
           "summary": "작업 기억의 한계가 사용자 경험에 주는 영향과 외부 기억 역할을 하는 UI 기능으로 그 부담을 덜어 주는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q17-0",
+              "id": "q20-0",
               "kind": "concept",
               "stem": "원문에 따르면 디자인 팀이 사용자의 과제가 얼마나 어려운지 잘못 판단하기 쉬운 이유는 무엇입니까?",
               "options": [
@@ -642,7 +771,7 @@
               "evidence": "Working Memory and User Experience"
             },
             {
-              "id": "q17-1",
+              "id": "q20-1",
               "kind": "application",
               "stem": "구매 담당자가 사내 조달 시스템에서 공급업체 다섯 곳의 단가, 납기, 보증 조건을 비교해야 합니다. 아티클의 관점에서 작업 기억 부담을 줄이는 기능으로 가장 알맞은 것은 무엇입니까?",
               "options": [
@@ -658,14 +787,14 @@
           ]
         },
         {
-          "n": 18,
+          "n": 21,
           "title": "Memory Recognition and Recall in User Interfaces",
           "url": "https://www.nngroup.com/articles/recognition-and-recall/",
           "minutes": 8,
           "summary": "재인과 회상의 차이를 기억 활성화 관점에서 설명하고 재인을 돕는 인터페이스 설계 방법을 소개합니다.",
           "questions": [
             {
-              "id": "q18-0",
+              "id": "q21-0",
               "kind": "concept",
               "stem": "원문에 따르면 recognition(재인)이 recall(회상)보다 쉬운 핵심 이유는 무엇입니까?",
               "options": [
@@ -679,7 +808,7 @@
               "evidence": "Recognition vs. Recall"
             },
             {
-              "id": "q18-1",
+              "id": "q21-1",
               "kind": "application",
               "stem": "사내 티켓 관리 도구의 상담원들은 며칠 전에 열어 본 티켓을 다시 찾으려고 티켓 번호를 기억해 검색창에 입력합니다. 아티클의 권고에 가장 맞는 개선안은 어느 것입니까?",
               "options": [
@@ -695,14 +824,14 @@
           ]
         },
         {
-          "n": 19,
+          "n": 22,
           "title": "How Chunking Helps Content Processing",
           "url": "https://www.nngroup.com/articles/chunking/",
           "minutes": 6,
           "summary": "긴 텍스트와 멀티미디어 콘텐츠를 의미 있는 작은 단위로 나누어 사용자가 쉽게 훑어보고 이해하고 기억하게 만드는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q19-0",
+              "id": "q22-0",
               "kind": "concept",
               "stem": "아티클은 밀러의 매직 넘버 7 연구에서 UX 실무자가 얻어야 할 핵심 교훈을 무엇이라고 설명합니까?",
               "options": [
@@ -716,7 +845,7 @@
               "evidence": "The Mythical Number Seven"
             },
             {
-              "id": "q19-1",
+              "id": "q22-1",
               "kind": "application",
               "stem": "B2B SaaS 관리 콘솔에 25자리 라이선스 키를 입력하는 칸을 만들려고 합니다. 아티클의 권고에 가장 맞는 설계는 무엇입니까?",
               "options": [
@@ -736,16 +865,19 @@
     {
       "id": 5,
       "name": "학습과 숙련",
+      "competencies": [
+        "consistency"
+      ],
       "articles": [
         {
-          "n": 20,
+          "n": 23,
           "title": "The Power Law of Learning: Consistency vs. Innovation in User Interfaces",
           "url": "https://www.nngroup.com/articles/power-law-learning/",
           "minutes": 11,
           "summary": "과제를 반복할수록 수행 시간이 거듭제곱 법칙 형태로 줄어드는 학습 원리와, 이 원리가 일관성과 혁신 사이의 디자인 판단에 주는 의미를 설명합니다.",
           "questions": [
             {
-              "id": "q20-0",
+              "id": "q23-0",
               "kind": "concept",
               "stem": "아티클에 따르면 steep learning curve(가파른 학습 곡선)라는 표현은 실제로 어떤 학습을 뜻합니까?",
               "options": [
@@ -759,7 +891,7 @@
               "evidence": "Analyzing a Learning Curve"
             },
             {
-              "id": "q20-1",
+              "id": "q23-1",
               "kind": "application",
               "stem": "사내 직원 디렉터리 화면을 두 안 가운데 고르려고 합니다. A안은 네 번쯤 쓰면 익숙해지고 숙달 후 작업 시간이 2초이며, B안은 열한 번쯤 써야 익숙해지지만 숙달 후 1초입니다. 대부분 직원이 하루 한 번 쓴다면 아티클의 분석에 맞는 선택은 무엇입니까?",
               "options": [
@@ -775,14 +907,14 @@
           ]
         },
         {
-          "n": 21,
+          "n": 24,
           "title": "Variations on Practiced Patterns Cause Mistakes",
           "url": "https://www.nngroup.com/articles/practiced-patterns-mistakes/",
           "minutes": 6,
           "summary": "익숙한 패턴과 조금 다른 디자인 앞에서 사용자가 기존 기대대로 움직이다가 기능을 놓치거나 같은 실수를 되풀이하는 이유를 설명합니다.",
           "questions": [
             {
-              "id": "q21-0",
+              "id": "q24-0",
               "kind": "concept",
               "stem": "아티클은 익숙한 패턴에서 살짝 벗어난 디자인이 일으키는 가장 큰 위험을 무엇이라고 봅니까?",
               "options": [
@@ -796,7 +928,7 @@
               "evidence": "Conclusion"
             },
             {
-              "id": "q21-1",
+              "id": "q24-1",
               "kind": "application",
               "stem": "사내 재고 관리 도구에서 검색창 바로 오른쪽에 필터 버튼을 두었는데, 모양이 흔한 검색 실행 버튼과 비슷합니다. 아티클의 설명에 비추어 가장 예상되는 결과는 무엇입니까?",
               "options": [
@@ -812,14 +944,14 @@
           ]
         },
         {
-          "n": 22,
+          "n": 25,
           "title": "User Expertise Stagnates at Low Levels",
           "url": "https://www.nngroup.com/articles/stagnating-expertise/",
           "minutes": 7,
           "summary": "사용자가 기본 기능만 익힌 뒤 오랫동안 숙련도가 오르지 않는 이유와 이를 완화하는 디자인 전략을 설명합니다.",
           "questions": [
             {
-              "id": "q22-0",
+              "id": "q25-0",
               "kind": "concept",
               "stem": "아티클은 사용자가 유용한 기능을 더 배우지 않고 낮은 숙련도에 머무는 원인을 무엇으로 설명합니까?",
               "options": [
@@ -833,13 +965,13 @@
               "evidence": "Why Expertise Stagnates"
             },
             {
-              "id": "q22-1",
+              "id": "q25-1",
               "kind": "application",
               "stem": "B2B SaaS 리포트 도구의 고객들이 몇 년째 제공 중인 일괄 내보내기 기능을 새 기능으로 요청하고 있습니다. 아티클이 제안하는 대응으로 가장 알맞은 것은 무엇입니까?",
               "options": [
                 "자세한 사용 설명서를 써서 도움말 센터에 게시",
                 "요청에 맞춰 새 기능을 더 추가해 선택지 확대",
-                "모든 버튼을 같은 모양으로 맞춘 평면 디자인",
+                "모든 버튼을 같은 모양으로 맞춘 플랫 디자인",
                 "필요한 순간 화면 안에 짧은 팁으로 기능 안내"
               ],
               "answer": 3,
@@ -849,14 +981,14 @@
           ]
         },
         {
-          "n": 23,
+          "n": 26,
           "title": "The Distribution of Users’ Computer Skills: Worse Than You Think",
           "url": "https://www.nngroup.com/articles/computer-skill-levels/",
           "minutes": 8,
           "summary": "OECD 대규모 조사를 바탕으로 일반 사용자의 컴퓨터 활용 능력이 디자이너의 예상보다 훨씬 낮다는 점과 그에 맞춘 설계 기준을 설명합니다.",
           "questions": [
             {
-              "id": "q23-0",
+              "id": "q26-0",
               "kind": "concept",
               "stem": "OECD 조사 결과를 바탕으로 아티클이 내린 결론으로 맞는 것은 무엇입니까?",
               "options": [
@@ -870,7 +1002,7 @@
               "evidence": "You = Top 5%–8%"
             },
             {
-              "id": "q23-1",
+              "id": "q26-1",
               "kind": "application",
               "stem": "소상공인 수만 명이 쓰는 B2B SaaS 세금계산서 발행 서비스의 기본 작업 흐름을 설계하고 있습니다. 아티클의 권고를 따른다면 어떤 흐름을 기준으로 삼아야 합니까?",
               "options": [
@@ -890,16 +1022,20 @@
     {
       "id": 6,
       "name": "정보 탐색과 의사 결정",
+      "competencies": [
+        "form-burden",
+        "way-back-and-control"
+      ],
       "articles": [
         {
-          "n": 24,
+          "n": 27,
           "title": "Information Scent: How Users Decide Where to Go Next",
           "url": "https://www.nngroup.com/articles/information-scent/",
           "minutes": 12,
           "summary": "사용자가 링크 문구, 함께 놓인 요약과 이미지, 주변 맥락, 사전 지식을 근거로 다음에 갈 페이지를 고르는 정보 향기 개념을 설명합니다.",
           "questions": [
             {
-              "id": "q24-0",
+              "id": "q27-0",
               "kind": "concept",
               "stem": "아티클에서 information scent(정보 향기)는 무엇으로 정의됩니까?",
               "options": [
@@ -913,7 +1049,7 @@
               "evidence": "What Is Information Scent?"
             },
             {
-              "id": "q24-1",
+              "id": "q27-1",
               "kind": "application",
               "stem": "B2B SaaS 관리 콘솔의 대시보드 카드마다 링크 문구가 '자세히 보기'로 되어 있어 사용자가 원하는 설정 화면을 잘 찾지 못합니다. 아티클의 권고에 가장 맞는 개선안은 무엇입니까?",
               "options": [
@@ -929,14 +1065,14 @@
           ]
         },
         {
-          "n": 25,
+          "n": 28,
           "title": "Satisficing: Quickly Meet Users’ Main Needs",
           "url": "https://www.nngroup.com/articles/satisficing/",
           "minutes": 4,
           "summary": "사용자가 최선 대신 충분히 괜찮은 선택에 만족한다는 전제에서 글쓰기와 정렬 기능을 설계하는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q25-0",
+              "id": "q28-0",
               "kind": "concept",
               "stem": "이 아티클에서 말하는 만족화(satisficing)는 어떤 행동입니까?",
               "options": [
@@ -950,7 +1086,7 @@
               "evidence": "Satisficing"
             },
             {
-              "id": "q25-1",
+              "id": "q28-1",
               "kind": "application",
               "stem": "B2B 영업 관리 도구에서 사용자가 수백 건의 거래 목록 가운데 지금 처리할 건을 빨리 골라야 합니다. 아티클의 권고에 비추어 가장 알맞은 설계는 무엇입니까?",
               "options": [
@@ -966,14 +1102,14 @@
           ]
         },
         {
-          "n": 26,
+          "n": 29,
           "title": "Prospect Theory and Loss Aversion: How Users Make Decisions",
           "url": "https://www.nngroup.com/articles/prospect-theory/",
           "minutes": 6,
           "summary": "확실성 효과, 고립 효과, 손실 회피처럼 전망 이론이 설명하는 의사결정 편향을 UX 설계에 활용하는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q26-0",
+              "id": "q29-0",
               "kind": "concept",
               "stem": "이 아티클이 설명하는 손실 회피(loss aversion)의 핵심은 무엇입니까?",
               "options": [
@@ -987,7 +1123,7 @@
               "evidence": "Loss Aversion"
             },
             {
-              "id": "q26-1",
+              "id": "q29-1",
               "kind": "application",
               "stem": "B2B 협업 도구 회사가 고객사 사용자에게 제품 리뷰 작성을 요청하려 합니다. 아티클이 설명한 확실성 효과에 비추어 더 효과적인 보상은 무엇입니까?",
               "options": [
@@ -1003,14 +1139,14 @@
           ]
         },
         {
-          "n": 27,
+          "n": 30,
           "title": "The Anchoring Principle",
           "url": "https://www.nngroup.com/articles/anchoring-principle/",
           "minutes": 6,
           "summary": "처음 접한 정보에 판단이 끌려가는 앵커링 효과를 소개하고, 기본값과 소요 시간 안내, 원래 가격 표시로 이를 UX에 활용하는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q27-0",
+              "id": "q30-0",
               "kind": "concept",
               "stem": "아티클이 소개한 곱셈 추정 실험에서 숫자를 큰 것부터 나열했을 때 추정값이 훨씬 커진 이유는 무엇입니까?",
               "options": [
@@ -1024,7 +1160,7 @@
               "evidence": "Past Studies about Anchoring"
             },
             {
-              "id": "q27-1",
+              "id": "q30-1",
               "kind": "application",
               "stem": "인사 관리 시스템에 작성 시간이 꽤 걸리는 연간 성과 평가 양식이 있습니다. 시작 화면에 예상 소요 시간을 안내하려 할 때 아티클의 권고에 맞는 방식은 무엇입니까?",
               "options": [
@@ -1038,22 +1174,62 @@
               "evidence": "Set Accurate Expectations at the Beginning of a Workflow or Process"
             }
           ]
+        },
+        {
+          "n": 31,
+          "title": "Simplicity Wins over Abundance of Choice",
+          "url": "https://www.nngroup.com/articles/simplicity-vs-choice/",
+          "minutes": 4,
+          "summary": "선택지와 기능이 지나치게 많으면 사람이 비교에 지치고, 결정한 뒤에도 덜 만족하며, 아예 포기하기도 한다는 점을 설명합니다. 기능을 계속 덧붙인 제품의 사례와 사람의 제한된 정보 처리 능력을 근거로 듭니다.",
+          "questions": [
+            {
+              "id": "q31-0",
+              "kind": "concept",
+              "stem": "아티클에 따르면 기능과 선택지가 늘어날 때 사용자에게 생기는 일로 가장 알맞은 것은 무엇입니까?",
+              "options": [
+                "늘어난 고려 사항과 설명, 커진 잘못 고를 위험",
+                "빨라진 결정과 높아진 만족도",
+                "기능 탐색으로 사라진 학습 비용",
+                "붐비는 화면과 그대로인 탐색 시간"
+              ],
+              "answer": 0,
+              "explanation": "아티클은 기능이 늘수록 따져 볼 것과 도움말이 늘고, 잘못 고를 위험이 커지며, 기능끼리 얽혀 시스템의 멘탈 모델을 세우기도 어려워진다고 설명합니다.",
+              "evidence": "Simplicity Usually Wins"
+            },
+            {
+              "id": "q31-1",
+              "kind": "application",
+              "stem": "영업팀 요청에 따라 견적 요청 폼에 거의 쓰이지 않을 선택 항목 열두 개를 더할 예정입니다. 아티클에 비추어 가장 알맞은 대응은 무엇입니까?",
+              "options": [
+                "모든 항목을 한 화면에 펼쳐 한 번에 선택",
+                "대부분에게 필요한 항목만 남기고 나머지는 빼거나 뒤로 미루기",
+                "항목마다 긴 도움말을 붙여 선택 지원",
+                "항목 순서를 무작위로 바꿔 고르게 노출"
+              ],
+              "answer": 1,
+              "explanation": "아티클은 대부분에게 쓸모가 적은 기능을 덧붙이면 정보를 모으고 처리하는 사람의 능력을 깎아 먹는다고 봅니다. 선택지 수를 적정하게 유지해야 사용자가 쉽게 결정하고 과제를 끝까지 마친다고 정리합니다.",
+              "evidence": "Summary"
+            }
+          ]
         }
       ]
     },
     {
       "id": 7,
       "name": "감정과 동기",
+      "competencies": [
+        "way-back-and-control"
+      ],
       "articles": [
         {
-          "n": 28,
+          "n": 32,
           "title": "Three Pillars of User Delight",
           "url": "https://www.nngroup.com/articles/pillars-user-delight/",
           "minutes": 7,
           "summary": "본능적, 행동적, 성찰적 차원이라는 세 기둥으로 사용자 즐거움을 설명하고, 오래가는 즐거움을 장기적 관점에서 설계하고 평가하는 방법을 다룹니다.",
           "questions": [
             {
-              "id": "q28-0",
+              "id": "q32-0",
               "kind": "concept",
               "stem": "이 아티클이 즐거움을 세 다리 의자에 비유하며 강조하는 점은 무엇입니까?",
               "options": [
@@ -1067,7 +1243,7 @@
               "evidence": "Delight Is a Three-Legged Stool"
             },
             {
-              "id": "q28-1",
+              "id": "q32-1",
               "kind": "application",
               "stem": "기업용 장애 신고 시스템의 사용자는 대개 서비스 중단으로 다급한 상태에서 신고서를 작성합니다. 아티클의 관점에서 가장 알맞은 설계는 무엇입니까?",
               "options": [
@@ -1083,14 +1259,14 @@
           ]
         },
         {
-          "n": 29,
+          "n": 33,
           "title": "The Aesthetic-Usability Effect",
           "url": "https://www.nngroup.com/articles/aesthetic-usability-effect/",
           "minutes": 6,
           "summary": "보기 좋은 디자인을 더 쓰기 쉽다고 느끼는 심미적 사용성 효과의 영향과 한계, 그리고 사용성 테스트에서 이를 가려내는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q29-0",
+              "id": "q33-0",
               "kind": "concept",
               "stem": "이 아티클이 설명하는 심미적 사용성 효과의 한계는 무엇입니까?",
               "options": [
@@ -1104,7 +1280,7 @@
               "evidence": "Limitations of the Aesthetic-Usability Effect"
             },
             {
-              "id": "q29-1",
+              "id": "q33-1",
               "kind": "application",
               "stem": "사내 재무 대시보드 사용성 테스트에서 참가자가 보고서 찾기에 여러 번 실패했는데, 마지막에는 색감이 예쁘고 쓰기 편했다고 말했습니다. 아티클의 권고에 맞는 대응은 무엇입니까?",
               "options": [
@@ -1120,14 +1296,14 @@
           ]
         },
         {
-          "n": 30,
+          "n": 34,
           "title": "The Peak–End Rule: How Impressions Become Memories",
           "url": "https://www.nngroup.com/articles/peak-end-rule/",
           "minutes": 7,
           "summary": "사람들이 경험 전체가 아니라 가장 강렬한 순간과 마지막 순간을 중심으로 기억한다는 피크엔드 법칙과 이를 UX에 적용하는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q30-0",
+              "id": "q34-0",
               "kind": "concept",
               "stem": "아티클이 소개한 찬물 실험에서 참가자 대부분이 더 긴 시도를 다시 하겠다고 고른 이유는 무엇입니까?",
               "options": [
@@ -1141,7 +1317,7 @@
               "evidence": "Psychological Foundations"
             },
             {
-              "id": "q30-1",
+              "id": "q34-1",
               "kind": "application",
               "stem": "B2B 정산 도구에서 월말 정산 절차가 끝나는 마지막 화면을 새로 설계하려 합니다. 아티클의 권고에 가장 맞는 것은 무엇입니까?",
               "options": [
@@ -1157,14 +1333,14 @@
           ]
         },
         {
-          "n": 31,
+          "n": 35,
           "title": "Autonomy, Relatedness, and Competence in UX Design",
           "url": "https://www.nngroup.com/articles/autonomy-relatedness-competence/",
           "minutes": 6,
           "summary": "자기결정이론의 세 가지 기본 욕구인 자율성, 관계성, 유능감을 디자인에서 채우면 사용자가 스스로 원해서 제품을 쓰게 된다는 점을 설명합니다.",
           "questions": [
             {
-              "id": "q31-0",
+              "id": "q35-0",
               "kind": "concept",
               "stem": "원문은 단계별로 입력을 안내하는 wizard(마법사) 화면이 세 가지 욕구 사이에서 충돌을 일으킬 수 있다고 봅니다. 그 충돌을 가장 정확하게 나타낸 것은 무엇입니까?",
               "options": [
@@ -1178,7 +1354,7 @@
               "evidence": "The Three Needs Can Conflict on Occasion"
             },
             {
-              "id": "q31-1",
+              "id": "q35-1",
               "kind": "application",
               "stem": "B2B 관리자 콘솔에 새 보고서 편집 기능이 추가되었습니다. 원문의 유능감 관련 권고를 따른다면 이 기능의 사용법은 어떻게 알려 주는 것이 가장 알맞습니까?",
               "options": [
@@ -1192,22 +1368,65 @@
               "evidence": "Competence"
             }
           ]
+        },
+        {
+          "n": 36,
+          "title": "Three Methods to Increase User Autonomy in UX Design",
+          "url": "https://www.nngroup.com/articles/increase-user-autonomy/",
+          "minutes": 7,
+          "summary": "사용자가 자기 방식과 순서대로 제품을 쓸 수 있게 하는 자율성을 정의합니다. 의미 있는 몇 가지 맞춤 설정, 훑어보기 쉬운 글, 언제 무엇부터 할지 고를 수 있는 흐름이라는 세 가지 방법과 선택지를 너무 늘리지 않는 요령을 설명합니다.",
+          "questions": [
+            {
+              "id": "q36-0",
+              "kind": "concept",
+              "stem": "아티클이 자율성을 지나치게 밀어붙일 때의 위험으로 드는 것은 무엇입니까?",
+              "options": [
+                "맞춤 설정이 없으면 제품을 전혀 쓰지 못하는 사용자",
+                "너무 많은 선택지와 시작 전 설정 강요로 지치는 사용자",
+                "기본값 제공으로 완전히 사라지는 자율성",
+                "훑어보기 쉬운 글 때문에 내용을 덜 믿는 사용자"
+              ],
+              "answer": 1,
+              "explanation": "아티클은 선택지가 아예 없으면 자율성이 줄고, 의미 있는 몇 가지는 통제감을 주지만, 너무 많으면 부담이 된다고 말합니다. 시작하기 전에 모든 것을 설정하게 하지 말고 의미 있는 기본값을 주라고 권합니다.",
+              "evidence": "Two Helpful Tips"
+            },
+            {
+              "id": "q36-1",
+              "kind": "application",
+              "stem": "새 SaaS 관리 콘솔이 첫 로그인 때 7단계 튜토리얼을 건너뛸 수 없게 강제합니다. 아티클의 관점에서 가장 알맞은 개선은 무엇입니까?",
+              "options": [
+                "튜토리얼을 10단계로 늘려 더 자세히 안내",
+                "튜토리얼을 끝내야 메뉴가 열리는 방식 유지",
+                "튜토리얼을 나중에 보거나 건너뛸 수 있게 하고 바로 시작할 길 제공",
+                "튜토리얼 대신 모든 설정을 첫 화면에서 입력"
+              ],
+              "answer": 2,
+              "explanation": "아티클은 사용자가 언제, 어떤 순서로 콘텐츠를 다룰지 고를 수 있어야 한다고 봅니다. 튜토리얼 같은 온보딩을 강제해도 과제 수행이 대개 빨라지지 않고 오히려 과제가 어렵게 느껴진다는 연구 결과도 함께 듭니다.",
+              "evidence": "Timing and Sequences"
+            }
+          ]
         }
       ]
     },
     {
       "id": 8,
       "name": "디자이너 자신의 편향",
+      "competencies": [
+        "jargon",
+        "mental-model-mismatch",
+        "heuristic-evaluation",
+        "testing-with-real-users"
+      ],
       "articles": [
         {
-          "n": 32,
+          "n": 37,
           "title": "You Are Not the User: The False-Consensus Effect",
           "url": "https://www.nngroup.com/articles/false-consensus/",
           "minutes": 4,
           "summary": "자신의 생각과 선택을 남들도 공유한다고 믿는 허위 합의 효과가 설계를 어떻게 흐리는지와 실제 사용자 테스트가 필요한 이유를 설명합니다.",
           "questions": [
             {
-              "id": "q32-0",
+              "id": "q37-0",
               "kind": "concept",
               "stem": "원문이 정의하는 허위 합의 효과(false-consensus effect)에 가장 가까운 것은 무엇입니까?",
               "options": [
@@ -1221,7 +1440,7 @@
               "evidence": "The False-Consensus Effect"
             },
             {
-              "id": "q32-1",
+              "id": "q37-1",
               "kind": "application",
               "stem": "사내 경비 정산 툴을 만든 팀이 개발자 동료들에게 써 보게 했더니 모두 쉽다고 답했습니다. 원문의 권고에 따르면 출시 전에 팀이 해야 할 일은 무엇입니까?",
               "options": [
@@ -1237,14 +1456,14 @@
           ]
         },
         {
-          "n": 33,
+          "n": 38,
           "title": "Confirmation Bias in UX",
           "url": "https://www.nngroup.com/articles/confirmation-bias-ux/",
           "minutes": 5,
           "summary": "기존 믿음에 맞는 정보만 받아들이는 확증 편향이 UX 리서치와 디자인 판단을 왜곡하는 방식과 이를 줄이는 실천 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q33-0",
+              "id": "q38-0",
               "kind": "concept",
               "stem": "원문이 확증 편향을 줄이기 위해 제시하는 리서치의 목적은 무엇입니까?",
               "options": [
@@ -1258,7 +1477,7 @@
               "evidence": "Tips for Preventing Confirmation Bias in UX Research"
             },
             {
-              "id": "q33-1",
+              "id": "q38-1",
               "kind": "application",
               "stem": "B2B 분석 대시보드 팀은 새 보고서 내보내기 버튼이 찾기 어렵다고 의심하고 있습니다. 원문의 권고에 가장 맞는 설문 문항은 어느 것입니까?",
               "options": [
@@ -1274,14 +1493,14 @@
           ]
         },
         {
-          "n": 34,
+          "n": 39,
           "title": "Common-Knowledge Effect: A Harmful Bias in Team Decision Making",
           "url": "https://www.nngroup.com/articles/common-knowledge-effect/",
           "minutes": 8,
           "summary": "팀이 모두 아는 정보만 되풀이해 논의하고 일부만 아는 정보를 놓쳐 개인보다 나쁜 결정을 내리는 공통 지식 효과와 그 대응법을 설명합니다.",
           "questions": [
             {
-              "id": "q34-0",
+              "id": "q39-0",
               "kind": "concept",
               "stem": "원문이 설명하는 공통 지식 효과(common-knowledge effect)에 가장 가까운 것은 무엇입니까?",
               "options": [
@@ -1295,7 +1514,7 @@
               "evidence": "The Common-Knowledge Effect"
             },
             {
-              "id": "q34-1",
+              "id": "q39-1",
               "kind": "application",
               "stem": "영업, 개발, UX 담당자가 모여 관리자 콘솔의 다음 분기 개선 과제를 정하는 회의를 엽니다. 원문의 권고에 가장 맞는 진행 방식은 무엇입니까?",
               "options": [
@@ -1311,14 +1530,14 @@
           ]
         },
         {
-          "n": 35,
+          "n": 40,
           "title": "Groupthink in UX Work",
           "url": "https://www.nngroup.com/articles/groupthink-in-ux/",
           "minutes": 6,
           "summary": "다수 의견을 따르려는 집단사고가 UX 아이디에이션, 워크숍, 포커스 그룹, 원격 회의에서 나타나는 증상과 이를 막는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q35-0",
+              "id": "q40-0",
               "kind": "concept",
               "stem": "원문이 꼽은 집단사고의 증상 가운데 만장일치의 착각(illusion of unanimity)을 가장 잘 설명한 것은 무엇입니까?",
               "options": [
@@ -1332,7 +1551,7 @@
               "evidence": "Common Symptoms of Groupthink"
             },
             {
-              "id": "q35-1",
+              "id": "q40-1",
               "kind": "application",
               "stem": "사내 인사 관리 툴의 개선 아이디어를 모으는 회의에서 숙련된 디자이너가 진행을 맡았습니다. 원문의 권고에 따라 집단사고를 줄이려면 어떻게 진행해야 합니까?",
               "options": [
@@ -1348,14 +1567,14 @@
           ]
         },
         {
-          "n": 36,
+          "n": 41,
           "title": "Decision Frames: How Cognitive Biases Affect UX Practitioners",
           "url": "https://www.nngroup.com/articles/decision-framing-cognitive-bias-ux-pros/",
           "minutes": 5,
           "summary": "같은 데이터라도 어떤 틀로 제시하느냐에 따라 UX 실무자의 설계 판단이 달라지는 프레이밍 편향과 이를 견제하는 방법을 설명합니다.",
           "questions": [
             {
-              "id": "q36-0",
+              "id": "q41-0",
               "kind": "concept",
               "stem": "원문의 퀴즈에서 같은 사용성 테스트 결과를 성공률 대신 실패율로 보여 주었을 때 UX 실무자의 반응은 어떻게 달라졌습니까?",
               "options": [
@@ -1369,7 +1588,7 @@
               "evidence": "How Framing Affects Design Choices"
             },
             {
-              "id": "q36-1",
+              "id": "q41-1",
               "kind": "application",
               "stem": "구독 결제 관리 콘솔의 사용성 테스트 보고서에 결제 수단 변경 과제의 성공률이 90%라고 적혀 있습니다. 원문의 권고에 따라 이 결과를 판단하기 전에 해 볼 일은 무엇입니까?",
               "options": [
@@ -1381,6 +1600,322 @@
               "answer": 0,
               "explanation": "원문은 질문을 반대 방향이나 다른 관점으로 바꿔 보며 프레임을 실험해야 한쪽 틀에 판단이 끌려가지 않는다고 권합니다.",
               "evidence": "3. Experiment with Different Frames"
+            }
+          ]
+        },
+        {
+          "n": 42,
+          "title": "Dogfooding vs. QA vs. User Research",
+          "url": "https://www.nngroup.com/articles/dogfooding/",
+          "minutes": 6,
+          "summary": "제품을 만드는 팀이 직접 써 보는 도그푸딩이 QA 테스트, 사용자 조사와 어떻게 다른지 비교합니다. 직원은 업계 용어와 데이터 구조를 이미 알고 있어 처음 쓰는 사용자를 대신할 수 없다는 한계를 짚습니다.",
+          "questions": [
+            {
+              "id": "q42-0",
+              "kind": "concept",
+              "stem": "아티클에 따르면 도그푸딩이 사용자 조사를 대신할 수 없는 가장 큰 이유는 무엇입니까?",
+              "options": [
+                "제품을 너무 적게 써서 버그를 찾지 못하는 직원",
+                "신뢰성을 전혀 확인하지 못하는 도그푸딩",
+                "제품을 평가할 자격이 있는 QA 전문가",
+                "용어와 데이터 구조를 이미 알아 처음 쓰는 사람의 경험을 재현하지 못하는 직원"
+              ],
+              "answer": 3,
+              "explanation": "아티클은 직원이 업계 용어와 데이터 모델을 최종 사용자보다 잘 알기 때문에, 사용자의 멘탈 모델이 직원과 같다는 가정은 대개 틀린다고 지적합니다. 그래서 직원의 사용성 의견이 사용자 조사 결과와 어긋날 수 있습니다.",
+              "evidence": "Dogfooding Is Not QA or User Research"
+            },
+            {
+              "id": "q42-1",
+              "kind": "application",
+              "stem": "사내 직원 열 명이 새 정산 화면을 써 보고 모두 쉽다고 답했습니다. 팀장이 이 결과로 사용성 테스트를 생략하자고 합니다. 아티클에 비추어 가장 알맞은 판단은 무엇입니까?",
+              "options": [
+                "내부 의견일 뿐이라 처음 쓰는 실제 사용자에게 확인해야 하는 상황",
+                "열 명이면 충분한 표본이라 테스트를 생략해도 되는 상황",
+                "직원이 쉽다고 했으니 실제 사용자는 더 쉽게 느낄 상황",
+                "QA 테스트만 더하면 사용성까지 확인되는 상황"
+              ],
+              "answer": 0,
+              "explanation": "아티클은 팀 말고는 의견을 들은 곳이 없다면 사용자 조사가 아니라 내부 의견일 뿐이라고 말합니다. 도그푸딩은 팀이 제품을 어떻게 보는지 알려 주고, 조사는 사용자가 실제로 무엇을 겪는지 알려 준다고 정리합니다.",
+              "evidence": "Should You Dogfood?"
+            }
+          ]
+        },
+        {
+          "n": 43,
+          "title": "The Theory Behind Heuristic Evaluations",
+          "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/theory-heuristic-evaluations/",
+          "minutes": 12,
+          "summary": "휴리스틱 평가를 한 사람이 하면 문제를 다 찾지 못하는 이유를 설명합니다. 사람마다 찾는 문제가 다르므로 여러 평가자가 각자 따로 평가한 뒤 결과를 모아야 하며, 평가자 수는 비용과 효과를 견주어 정한다고 말합니다.",
+          "questions": [
+            {
+              "id": "q43-0",
+              "kind": "concept",
+              "stem": "아티클에 따르면 평가자들이 결과를 모으기 전에 각자 혼자 평가해야 하는 이유로 가장 알맞은 것은 무엇입니까?",
+              "options": [
+                "절반으로 줄어드는 평가 시간",
+                "서로 영향을 받지 않는 독립적이고 치우치지 않은 평가",
+                "평가자끼리 같은 문제를 찾도록 맞추기",
+                "관찰자가 평가자의 질문에 답하지 않아도 되는 진행"
+              ],
+              "answer": 1,
+              "explanation": "아티클은 모든 평가가 끝난 뒤에야 평가자들이 소통하고 결과를 합치게 하며, 그래야 각 평가가 독립적이고 치우치지 않는다고 설명합니다.",
+              "evidence": "도입부"
+            },
+            {
+              "id": "q43-1",
+              "kind": "application",
+              "stem": "다음 릴리스 전에 휴리스틱 평가를 하려는데, 팀에서 가장 경험 많은 디자이너 한 명에게만 맡기자는 의견이 나왔습니다. 아티클에 비추어 가장 알맞은 판단은 무엇입니까?",
+              "options": [
+                "가장 뛰어난 평가자 한 명으로 대부분의 문제를 찾을 수 있는 상황",
+                "평가자를 늘릴수록 효과가 끝없이 커져 최대한 많이 모아야 하는 상황",
+                "한 사람은 일부만 찾으므로 세 명에서 다섯 명이 따로 평가한 결과를 모아야 하는 상황",
+                "평가자 수가 결과와 무관해 일정에 맞춰 정하면 되는 상황"
+              ],
+              "answer": 2,
+              "explanation": "아티클은 여섯 개 프로젝트 평균으로 평가자 한 명이 사용성 문제의 35%만 찾았다고 밝힙니다. 사람마다 찾는 문제가 다르므로 여럿을 모아야 하고, 비용과 효과를 견주면 대개 세 명에서 다섯 명이 알맞다고 봅니다.",
+              "evidence": "Determining the Number of Evaluators"
+            }
+          ]
+        },
+        {
+          "n": 44,
+          "title": "The Hawthorne Effect or Observer Bias in User Research",
+          "url": "https://www.nngroup.com/articles/hawthorne-effect-observer-bias-user-research/",
+          "minutes": 11,
+          "summary": "사람은 관찰당한다는 것을 알면 평소와 다르게 행동한다는 호손 효과의 유래를 소개합니다. 현장 조사, 사용성 테스트, 설문, 다이어리 연구에서 이 효과를 줄이는 방법을 설명합니다.",
+          "questions": [
+            {
+              "id": "q44-0",
+              "kind": "concept",
+              "stem": "아티클이 사용성 테스트에서 호손 효과를 줄이는 방법으로 권하는 것은 무엇입니까?",
+              "options": [
+                "참가자의 실력을 평가한다는 사전 안내",
+                "진행자의 아주 친근한 태도와 잦은 칭찬",
+                "낯설고 새로운 과제로 집중 유도",
+                "참가자가 아니라 디자인을 시험한다는 설명"
+              ],
+              "answer": 3,
+              "explanation": "아티클은 참가자가 모른다며 사과하거나 실수할 때를, 시험하는 대상이 참가자가 아니라 디자인이라고 알려 줄 기회로 봅니다. 지나치게 친근한 태도는 오해를 부를 수 있고, 과제는 익숙한 상황이어야 한다고 권합니다.",
+              "evidence": "User Testing"
+            },
+            {
+              "id": "q44-1",
+              "kind": "application",
+              "stem": "고객사 사무실에서 실무자가 ERP를 쓰는 모습을 관찰하는데, 실무자가 평소보다 메뉴를 신중하게 고르고 매뉴얼을 펼쳐 보는 듯합니다. 아티클에 비추어 가장 알맞은 대응은 무엇입니까?",
+              "options": [
+                "평가받는 느낌을 덜어 주고 세션을 길게 잡아 신뢰 쌓기",
+                "관찰 사실을 숨기고 몰래 하는 녹화",
+                "관찰 결과를 그대로 실제 사용 방식으로 확정",
+                "실무자의 상사를 함께 참석시켜 긴장 유지"
+              ],
+              "answer": 0,
+              "explanation": "아티클은 현장 조사에서 참가자가 평가받는다고 느끼지 않게 하라고 하고, 신뢰가 쌓이도록 세션을 길게 잡는 방법을 권합니다.",
+              "evidence": "Field Studies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "조작 비용과 응답 시간",
+      "competencies": [
+        "perceived-clickability",
+        "system-status"
+      ],
+      "articles": [
+        {
+          "n": 45,
+          "title": "Fitts’s Law and Its Applications in UX",
+          "url": "https://www.nngroup.com/articles/fitts-law/",
+          "minutes": 8,
+          "summary": "목표를 누르는 데 걸리는 시간이 목표까지의 거리와 크기로 정해진다는 피츠의 법칙을 소개합니다. 목표를 크게, 가깝게, 서로 너무 붙지 않게 두는 방법과 메뉴 배치에 주는 시사점을 설명합니다.",
+          "questions": [
+            {
+              "id": "q45-0",
+              "kind": "concept",
+              "stem": "피츠의 법칙이 말하는 내용으로 가장 알맞은 것은 무엇입니까?",
+              "options": [
+                "목표가 가깝고 클수록 짧아지는 이동 시간",
+                "선택지가 많을수록 늘어나는 고르는 시간",
+                "거리가 두 배가 되면 정확히 두 배가 되는 이동 시간",
+                "터치 화면에서 가장 빨리 눌리는 화면 가장자리 버튼"
+              ],
+              "answer": 0,
+              "explanation": "피츠의 법칙은 목표가 멀수록, 작을수록 이동 시간이 길어진다고 말합니다. 식에 로그가 있어 거리가 두 배가 되어도 시간은 두 배까지 늘지 않습니다. 화면 가장자리의 이점은 마우스 환경에만 해당하고, 터치 화면에서는 오히려 느려질 수 있습니다.",
+              "evidence": "Fitts’s Law"
+            },
+            {
+              "id": "q45-1",
+              "kind": "application",
+              "stem": "모바일 주문 앱의 결제 폼에서 제출 버튼이 맨 위 헤더 오른쪽 구석에 작은 아이콘으로만 있습니다. 아티클에 비추어 가장 알맞은 개선은 무엇입니까?",
+              "options": [
+                "아이콘을 더 작게 줄여 헤더 정돈",
+                "제출 버튼을 마지막 입력 칸 바로 아래에 레이블과 함께 크게 배치",
+                "버튼 둘레에 보이지 않는 여백만 확대",
+                "제출 버튼을 다른 아이콘과 촘촘히 붙여 한 줄로 정리"
+              ],
+              "answer": 1,
+              "explanation": "아티클은 차례로 누를 컨트롤을 가까이 두라고 하며, 제출 버튼을 마지막 칸 옆에 두는 예를 듭니다. 아이콘에 레이블을 더하면 목표도 커집니다. 보이지 않는 여백은 사용자가 알아채지 못하므로, 사용자는 여전히 조심스럽게 속도를 늦춘다고 지적합니다.",
+              "evidence": "Place Related Targets Close to Each Other"
+            }
+          ]
+        },
+        {
+          "n": 46,
+          "title": "Interaction Cost",
+          "url": "https://www.nngroup.com/articles/interaction-cost-definition/",
+          "minutes": 6,
+          "summary": "사용자가 목표를 이루기까지 들이는 정신적, 신체적 노력의 합인 상호작용 비용을 정의합니다. 읽기, 스크롤, 기다림, 기억 부담 같은 구성 요소와, 사용자가 기대 효용을 따져 행동을 고른다는 점을 설명합니다.",
+          "questions": [
+            {
+              "id": "q46-0",
+              "kind": "concept",
+              "stem": "아티클이 말하는 기대 효용으로 가장 알맞은 것은 무엇입니까?",
+              "options": [
+                "제품이 제공하는 기능의 개수",
+                "사용자가 실제로 들인 시간의 합",
+                "기대 이익에서 기대 상호작용 비용을 뺀 값",
+                "마케팅으로 높인 브랜드 인지도"
+              ],
+              "answer": 2,
+              "explanation": "아티클은 기대 효용을 기대 이익에서 기대 상호작용 비용을 뺀 값으로 정의합니다. 사용자는 행동마다 이익과 비용을 견주어 균형이 가장 좋은 쪽을 고르며, 이익이 비슷하면 비용이 적어 보이는 쪽을 택합니다.",
+              "evidence": "Expected Utility"
+            },
+            {
+              "id": "q46-1",
+              "kind": "application",
+              "stem": "두 시안 중 어느 쪽이 쓰기 쉬운지 사용성 테스트 전에 빠르게 비교해야 합니다. 아티클의 개념을 쓰는 방법으로 가장 알맞은 것은 무엇입니까?",
+              "options": [
+                "더 화려한 시안 선택",
+                "기능이 더 많은 시안 선택",
+                "두 시안의 색상 수 비교",
+                "목표까지의 클릭, 읽기, 기다림, 기억할 것을 단계별로 세어 비교"
+              ],
+              "answer": 3,
+              "explanation": "아티클은 상호작용 비용을 빠르게 따져 보면 인터페이스가 얼마나 어려울지 가늠할 수 있고, 시안끼리 비교하는 도구로도 쓸 수 있다고 말합니다.",
+              "evidence": "Why You Should Care About Interaction Cost"
+            }
+          ]
+        },
+        {
+          "n": 47,
+          "title": "Response Times: The 3 Important Limits",
+          "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+          "minutes": 5,
+          "summary": "0.1초, 1초, 10초라는 세 가지 응답 시간 한계를 설명합니다. 각각 즉각 반응한다고 느끼는 한계, 생각의 흐름이 끊기지 않는 한계, 주의를 붙잡아 둘 수 있는 한계입니다. 응답이 늦어질 때 어떤 피드백을 줘야 하는지도 다룹니다.",
+          "questions": [
+            {
+              "id": "q47-0",
+              "kind": "concept",
+              "stem": "아티클에 따르면 사용자가 시스템이 즉시 반응한다고 느끼는 한계는 어느 정도입니까?",
+              "options": [
+                "약 0.1초",
+                "약 1초",
+                "약 10초",
+                "약 30초"
+              ],
+              "answer": 0,
+              "explanation": "아티클은 0.1초 안이면 결과만 보여 줘도 즉각 반응으로 느끼고, 1초까지는 지연을 알아채도 생각의 흐름이 끊기지 않으며, 10초를 넘으면 주의를 붙잡아 두기 어렵다고 설명합니다.",
+              "evidence": "도입부"
+            },
+            {
+              "id": "q47-1",
+              "kind": "application",
+              "stem": "보고서 내보내기가 보통 20초 넘게 걸리는데, 그동안 화면에 아무 변화가 없습니다. 아티클의 권고에 가장 가까운 개선은 무엇입니까?",
+              "options": [
+                "아무 표시 없이 완료 화면만 표시",
+                "진행률 표시와 취소 버튼 추가",
+                "1초마다 화면 전체를 깜빡여 작동 중임을 표시",
+                "작업이 끝날 때까지 다른 화면으로 이동 차단"
+              ],
+              "answer": 1,
+              "explanation": "아티클은 10초보다 오래 걸리는 작업에는 진행률 표시와 함께 사용자가 작업을 중단할 수 있는 분명한 방법을 주라고 권합니다. 사용자는 기다리는 동안 다른 일을 하려 하므로 언제 끝날지 알려 줘야 합니다.",
+              "evidence": "Web-Based Application Response Time"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "실수와 착오",
+      "competencies": [
+        "error-handling",
+        "mental-model-mismatch"
+      ],
+      "articles": [
+        {
+          "n": 48,
+          "title": "Preventing User Errors: Avoiding Unconscious Slips",
+          "url": "https://www.nngroup.com/articles/slips/",
+          "minutes": 6,
+          "summary": "사용자 오류를 실수와 착오로 나누고, 익숙한 일을 하다 손이 엇나가는 실수를 막는 방법으로 입력 제약, 입력 제안, 좋은 기본값, 유연한 입력 형식을 설명합니다. 오류의 책임은 사용자가 아니라 설계에 있다는 관점도 짚습니다.",
+          "questions": [
+            {
+              "id": "q48-0",
+              "kind": "concept",
+              "stem": "아티클이 구분하는 실수(slip)에 가장 가까운 예는 무엇입니까?",
+              "options": [
+                "기능의 목적을 잘못 이해하고 고른 엉뚱한 메뉴",
+                "인터페이스를 처음 봐서 무엇을 할지 모르는 상태",
+                "의도는 맞았지만 무심코 누른 비슷한 옆 버튼",
+                "잘못 세운 목표를 정확한 절차로 실행"
+              ],
+              "answer": 2,
+              "explanation": "실수는 하려던 행동과 비슷하지만 다른 행동을 하게 되는 오류입니다. 목표 자체가 상황에 맞지 않게 세워진 경우는 착오에 해당합니다.",
+              "evidence": "Two Types of User Errors"
+            },
+            {
+              "id": "q48-1",
+              "kind": "application",
+              "stem": "출장 신청 폼에서 귀국일을 출국일보다 앞선 날짜로 잘못 넣는 일이 자주 생깁니다. 아티클의 권고에 가장 가까운 개선은 무엇입니까?",
+              "options": [
+                "제출 뒤 페이지 맨 위에 오류 목록 표시",
+                "출국일보다 앞선 날짜는 귀국일로 고를 수 없게 제한",
+                "날짜 칸을 자유 입력 칸으로 변경",
+                "날짜를 정확히 넣으라는 굵은 안내문 추가"
+              ],
+              "answer": 1,
+              "explanation": "아티클은 받아들일 수 있는 값이 규칙으로 분명할 때 입력을 제한하라고 권하며, 항공권 예약에서 귀국편이 출발편보다 앞설 수 없는 예를 듭니다.",
+              "evidence": "Include Helpful Constraints"
+            }
+          ]
+        },
+        {
+          "n": 49,
+          "title": "Preventing User Errors: Avoiding Conscious Mistakes",
+          "url": "https://www.nngroup.com/articles/user-mistakes/",
+          "minutes": 7,
+          "summary": "사용자가 인터페이스를 잘못 이해해 세운 멘탈 모델에서 생기는 착오를 실행의 간극과 평가의 간극으로 설명합니다. 착오를 막는 방법으로 사용자 데이터 수집, 디자인 관례 따르기, 결과 미리 보기를 듭니다. 실수와 착오를 모두 줄이는 확인 창, 실행 취소, 사전 경고도 다룹니다.",
+          "questions": [
+            {
+              "id": "q49-0",
+              "kind": "concept",
+              "stem": "아티클에 따르면 착오(mistake)가 생기는 주된 원인은 무엇입니까?",
+              "options": [
+                "익숙한 절차를 자동으로 하다 엇나간 손",
+                "너무 작아 옆을 누르게 되는 버튼",
+                "빠른 타이핑에서 생긴 철자 오류",
+                "잘못된 멘탈 모델로 세운, 상황에 맞지 않는 목표"
+              ],
+              "answer": 3,
+              "explanation": "아티클은 착오는 사용자가 인터페이스를 잘못 이해해 멘탈 모델을 세우고, 그에 따라 상황에 맞지 않는 목표를 정할 때 생긴다고 설명합니다. 자동으로 하다 엇나가는 것은 실수입니다.",
+              "evidence": "도입부"
+            },
+            {
+              "id": "q49-1",
+              "kind": "application",
+              "stem": "일괄 삭제 기능에 매번 확인 창을 띄우자, 사용자들이 내용을 읽지 않고 습관처럼 확인을 누른다는 보고가 들어왔습니다. 아티클에 비추어 가장 알맞은 판단은 무엇입니까?",
+              "options": [
+                "확인 창을 두 번 연속으로 띄워 신중함 유도",
+                "확인 창을 모든 동작으로 확대",
+                "확인 창은 되돌릴 수 없는 동작에만 쓰고 실행 취소로 안전망 마련",
+                "삭제 기능을 숨겨 아무도 쓰지 못하게 차단"
+              ],
+              "answer": 2,
+              "explanation": "아티클은 확인 창이 흐름을 끊고 속도를 늦추므로 아껴 써야 하며, 모든 결정마다 물으면 사용자가 습관처럼 넘긴다고 지적합니다. 오류는 언젠가 생긴다고 인정하고 실행 취소로 그 비용을 낮추라고 권합니다.",
+              "evidence": "Confirm Before Destructive Actions"
             }
           ]
         }

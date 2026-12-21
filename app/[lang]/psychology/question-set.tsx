@@ -2,6 +2,10 @@
 
 import { useState } from 'react'
 
+import type { Language } from '@/lib/language'
+
+import { ExternalLink } from '../external-link'
+
 export interface ShownQuestion {
   /** Unique on the page: a review block shows the same question under another key. */
   key: string
@@ -13,8 +17,10 @@ export interface ShownQuestion {
   right: number
   explanation: string
   evidence: string
-  /** For a review question: the article it comes from. */
-  from?: string
+  /** The article's address, pointed at the evidence section where that stays short. */
+  evidenceHref: string
+  /** For a review question: the article it comes from, and its card on this page. */
+  from?: { text: string; href: string }
 }
 
 export interface QuestionLabels {
@@ -46,10 +52,12 @@ export function QuestionSet({
   toggle,
   questions,
   labels,
+  lang,
 }: {
   toggle: string
   questions: ShownQuestion[]
   labels: QuestionLabels
+  lang: Language
 }) {
   const [picked, setPicked] = useState<Record<string, number>>({})
   const done = questions.filter((question) => question.key in picked).length
@@ -86,7 +94,10 @@ export function QuestionSet({
             <p className="text-label font-bold text-ink-2">
               {question.from ? (
                 <>
-                  {labels.reviewFrom}, <span lang="ko">{question.from}</span>
+                  {labels.reviewFrom},{' '}
+                  <a href={question.from.href} lang="ko" className="text-oxblood">
+                    {question.from.text}
+                  </a>
                 </>
               ) : question.kind === 'concept' ? (
                 labels.concept
@@ -144,7 +155,11 @@ export function QuestionSet({
                     </span>
                   </p>
                   <p className="mt-2.5 text-body-sm text-ink-2">
-                    {labels.evidence.replace('{section}', question.evidence)}
+                    {labels.evidence.split('{section}')[0]}
+                    <ExternalLink href={question.evidenceHref} lang={lang} className="font-bold text-oxblood">
+                      <span lang="en">{question.evidence}</span>
+                    </ExternalLink>
+                    {labels.evidence.split('{section}')[1]}
                   </p>
                 </div>
               </div>
