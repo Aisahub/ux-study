@@ -54,7 +54,6 @@ export const TABLE: Record<
   {
     title: string
     heading: string
-    intro: string
     toc: string
     tocLabel: string
     search: string
@@ -74,8 +73,6 @@ export const TABLE: Record<
   ko: {
     title: '용어표',
     heading: '심리학과 UX 용어표',
-    intro:
-      'UX 심리학 과정의 9개 섹션에 나오는 핵심 용어와 원칙 용어집의 UX 원칙 31개를 주제별로 한곳에 모았습니다. 앞의 9개 주제는 UX 심리학 섹션과 같고, 뒤의 3개 주제는 과정에 없는 UX 원칙을 묶었습니다. UX 원칙은 이름을 누르면 근거 문장이 있는 원칙 페이지가 열리며, 그 주소를 PR에 링크로 붙일 수 있습니다.',
     toc: '목차',
     tocLabel: '주제 목차',
     search: '용어 검색 (한국어 또는 영어)',
@@ -98,8 +95,6 @@ export const TABLE: Record<
   en: {
     title: 'Glossary',
     heading: 'Psychology and UX glossary',
-    intro:
-      'The key terms from the nine sections of the UX Psychology course and the 31 UX Principles of the Principle Glossary, gathered by topic. The first nine topics are the course sections; the last three hold Principles the course does not cover. A Principle\'s name opens its own page, with its justification sentence and an address you can link from a pull request. The psychology terms and the topic names are in Korean only for now.',
     toc: 'Contents',
     tocLabel: 'Topics',
     search: 'Search terms (English or Korean)',

@@ -46,9 +46,9 @@ const body = localFont({
  * fixed in an outer layout.
  *
  * Glass, outermost first: a soft colour field, a frosted board filling the
- * viewport with the site header sticky along its top, a brighter frosted bed
- * on it, and the opaque cards each page puts on that. Depth comes from translucency and shadow — see DESIGN.md, which
- * forbids solving a soft edge with a border.
+ * viewport with the site header sticky along its top, and the opaque cards
+ * each page puts directly on the board. Depth comes from translucency and
+ * shadow — see DESIGN.md, which forbids solving a soft edge with a border.
  */
 
 const DESCRIPTION: Record<Language, string> = {
@@ -110,12 +110,12 @@ export default async function LanguageLayout({
 
         <SiteHeader lang={lang} />
 
-        {/* The content bed: a brighter frost sitting on the board, holding the
-            page. The board's 14px shows around it on three sides; above it the
-            header is the board's own top edge. */}
-        <div className="px-sibling pt-1.5 pb-sibling">
-          <div className="rounded-card bg-bed p-4 inset-shadow-bed sm:p-inset">{children}</div>
-        </div>
+        {/* The page sits on the board itself, in the same centred column and
+            with the same side margin as the header's row, so the wordmark, a
+            page's title and its cards share one left edge. Until 2026-12-21 a
+            brighter frosted bed held the page, inset 14px off the board; under
+            the website-style header it read as a strip, a gap and a slab. */}
+        <div className="mx-auto max-w-[1240px] px-4 pt-1.5 pb-card sm:px-inset">{children}</div>
       </body>
     </html>
   )

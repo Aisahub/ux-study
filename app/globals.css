@@ -49,7 +49,6 @@
      blue-grey the world used to paint flat now lives in the field behind the
      glass — see body{} and DESIGN.md. */
   --ground: #eef2f5;         /* the base under the colour field */
-  --ground-bed: rgb(255 255 255 / 0.5);   /* the frosted content panel on the board */
   --surface: #ffffff;        /* every reading surface */
   --surface-sunk: #f4f8f9;   /* inset chips inside a card */
   --sand: #e1d0b3;           /* the one warm field: the next action */
@@ -75,8 +74,6 @@
   --lift-pill:
     0 1px 2px rgb(28 44 52 / 0.12),
     0 3px 6px rgb(28 44 52 / 0.06);
-  /* The bed is a brighter frost inside the board, so its edge is a top sheen. */
-  --sheen-bed: inset 0 1px 0 rgb(255 255 255 / 0.55);
 
   /* ── the site header ─────────────────────────────────── */
   /* The sticky header's height, written by header-height.tsx once the header
@@ -122,7 +119,6 @@
   --breakpoint-wide: 1100px;
 
   --color-ground: var(--ground);
-  --color-bed: var(--ground-bed);
   --color-surface: var(--surface);
   --color-sunk: var(--surface-sunk);
   --color-sand: var(--sand);
@@ -210,7 +206,6 @@
   --shadow-card: var(--lift-card);
   --shadow-warm: var(--lift-warm);
   --shadow-pill: var(--lift-pill);
-  --inset-shadow-bed: var(--sheen-bed);
 }
 
 /* An anchor jump lands below the sticky header rather than under it, plus

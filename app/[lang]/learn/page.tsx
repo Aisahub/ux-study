@@ -458,9 +458,9 @@ export default async function Learn({
           return (
           <div key={entry.stage} className="mt-card first:mt-sibling">
             {/* The landing point for the Stage's card and for the progress
-                bar's way here. `scroll-mt` clears the board and bed insets the
-                fragment jump knows nothing about, so the heading arrives below
-                the frosted edge rather than flush against it; `tabIndex={-1}`
+                bar's way here. `scroll-mt` adds room the fragment jump knows
+                nothing about, so the heading arrives with space below the
+                header's edge rather than flush against it; `tabIndex={-1}`
                 is what carries the keyboard and the screen reader to the same
                 place the scroll took the eye, since a heading is not focusable
                 on its own and the browser would otherwise move focus nowhere. */}
@@ -640,7 +640,7 @@ export default async function Learn({
           the smallest type and the longest line on a page whose second
           Competency teaches that those two are how text stops being readable.
           A notice about who can see you may not be the fine print. Full ink,
-          not faded: this sits on the bed rather than on a white card, and the
+          not faded: this sits on the board rather than on a white card, and the
           fade is allowed only on white. */}
       <p className="mt-sibling max-w-measure px-1.5 text-body-sm">{copy.visibility}</p>
     </main>

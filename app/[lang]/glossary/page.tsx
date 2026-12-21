@@ -108,7 +108,6 @@ export default async function Glossary({ params }: { params: Promise<{ lang: str
       groups={groups}
       copy={{
         heading: copy.heading,
-        intro: copy.intro,
         toc: copy.toc,
         tocLabel: copy.tocLabel,
         search: copy.search,
