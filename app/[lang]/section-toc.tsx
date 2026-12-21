@@ -8,6 +8,8 @@ export interface TocItem {
   /** The section's number, printed before its name; empty for an unnumbered group. */
   num: string
   name: string
+  /** 1 for a second-level entry, set under its parent and indented. */
+  depth?: 1
 }
 
 /**
@@ -52,7 +54,9 @@ function TocList({ items, current, hiddenIds }: { items: TocItem[]; current: str
             <a
               href={`#${item.id}`}
               aria-current={current === item.id ? 'location' : undefined}
-              className={`grid min-h-11 grid-cols-[22px_minmax(0,1fr)] items-center rounded-full px-3.5 py-2 text-body leading-[1.35] ${
+              className={`grid min-h-11 grid-cols-[22px_minmax(0,1fr)] items-center rounded-full py-2 pr-3.5 leading-[1.35] ${
+                item.depth ? 'pl-9 text-body-sm' : 'pl-3.5 text-body'
+              } ${
                 current === item.id
                   ? 'bg-surface font-bold text-ink shadow-pill'
                   : 'text-ink-2 hover:bg-white/60'

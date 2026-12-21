@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { expect, test } from 'vitest'
 
 import { loadContent } from '../lib/content'
-import { termGroups } from '../lib/psychology'
+import { termCategories, termEntries } from '../lib/psychology'
 import { BASE_URL } from './config'
 import { sessionCookieFor } from './db'
 import { visibleText } from './html'
@@ -28,9 +28,7 @@ test('the term table shows every Principle with both names, its definition and i
   // Five Principles are also taught by the course and share its row; on a
   // Korean page that row carries the course's Korean definition (ADR-0013).
   const courseDefinition = new Map(
-    termGroups.flatMap((group) =>
-      group.entries.filter((entry) => entry.principle && entry.definition).map((entry) => [entry.principle!, entry.definition!]),
-    ),
+    termEntries.filter((entry) => entry.principle && entry.definition).map((entry) => [entry.principle!, entry.definition!]),
   )
 
   for (const lang of ['en', 'ko'] as const) {
@@ -45,6 +43,9 @@ test('the term table shows every Principle with both names, its definition and i
       expect(text, `${lang} ${entry.slug}`).toContain(visibleText(entry.name[lang]))
       expect(text, `${lang} ${entry.slug}`).toContain(visibleText(entry.name[other]))
       expect(text, `${lang} ${entry.slug}`).toContain(visibleText(definition))
+      // The sentence a Learner says in a review is on the table, not only on
+      // the entry's own page.
+      expect(text, `${lang} ${entry.slug}`).toContain(visibleText(entry.justification[lang]))
       // The address is printed, not only linked, so it survives being copied
       // out as text.
       expect(text, `${lang} ${entry.slug}`).toContain(entry.source)
@@ -53,32 +54,48 @@ test('the term table shows every Principle with both names, its definition and i
   }
 })
 
-test('the term table holds every psychology term, grouped by topic, each related section linking into the course', async () => {
+test('the term table holds every psychology and UI element term under its class, each linked to where it is taught', async () => {
   const cookie = await sessionCookieFor(freshLearner())
   const html = await (await fetch(`${BASE_URL}/ko/glossary`, { headers: { cookie } })).text()
   const text = visibleText(html)
 
-  for (const group of termGroups) {
-    expect(text, group.name).toContain(group.name)
-    for (const entry of group.entries) {
-      // A row that is also a Principle takes the Principle's own name, checked above.
-      if (entry.ko && !entry.principle) expect(text, entry.ko).toContain(entry.ko)
-      if (entry.definition && !entry.principle) expect(text, entry.ko).toContain(visibleText(entry.definition))
+  for (const category of termCategories) {
+    expect(text, category.id).toContain(category.name.ko)
+    for (const group of category.groups) {
+      if (category.groups.length > 1) expect(text, group.id).toContain(group.name.ko)
+      for (const entry of group.entries) {
+        // A row that is also a Principle takes the Principle's own name, checked above.
+        if (entry.ko && !entry.principle) expect(text, entry.ko).toContain(entry.ko)
+        if (entry.definition && !entry.principle) expect(text, entry.ko).toContain(visibleText(entry.definition))
+        expect(html, entry.slug ?? entry.principle).toContain(`id="${entry.slug ?? entry.principle}"`)
+      }
     }
   }
-  expect(html).toContain('href="/ko/psychology#s4"')
+  // 배우는 곳: the exact course article and a Competency, both links.
+  expect(html).toMatch(/href="\/ko\/psychology#a\d+"/)
+  expect(html).toContain('href="/ko/learn/form-burden"')
+  // 관련 용어: a link to another row's address on the same table.
+  expect(html).toContain('href="#checkbox"')
+  // The UI elements cite NN/g's glossary, printed.
+  expect(text).toContain('https://www.nngroup.com/articles/ui-elements-glossary/')
+  // The type filter offers every type.
+  for (const word of ['전체', '원칙', '현상', '편향', '방법', '요소']) expect(html).toMatch(new RegExp(`aria-pressed="(true|false)"[^>]*>${word}<`))
   // Every row is in the page before any script runs: the search hides rows,
   // it does not fetch them.
   const rows = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').match(/<tr\b/g) ?? []
-  const groupsWithHeaders = termGroups.length
-  expect(rows.length - groupsWithHeaders).toBe(termGroups.reduce((n, group) => n + group.entries.length, 0))
+  const groups = termCategories.reduce((n, category) => n + category.groups.length, 0)
+  expect(rows.length - groups).toBe(termEntries.length)
 })
 
-test('the Korean-only topic names on the English term table are marked Korean, so a screen reader voices them in Korean', async () => {
+test('the English term table names its classes in English and says which rows are Korean only', async () => {
   const cookie = await sessionCookieFor(freshLearner())
   const html = await (await fetch(`${BASE_URL}/en/glossary`, { headers: { cookie } })).text()
+  const text = visibleText(html)
 
-  expect(html).toMatch(/<h2[^>]*lang="ko"/)
+  for (const category of termCategories) expect(text, category.id).toContain(category.name.en)
+  expect(text).toContain('The psychology terms and the UI element terms are in Korean only for now')
+  // Korean definitions keep their language, so a screen reader voices them in Korean.
+  expect(html).toMatch(/<p lang="ko"[^>]*>/)
 })
 
 test("an entry's own address shows it in both languages, so a link pasted in either one reaches the other's reader", async () => {

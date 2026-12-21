@@ -34,8 +34,18 @@ test('the course page shows every section, article and question, each article li
       }
     }
   }
-  // Eight review blocks, one per section from 1 on.
-  expect(text.match(/복습 문항 3개/g)).toHaveLength(8)
+  // One review block per section from 1 on.
+  expect(text.match(/복습 문항 3개/g)).toHaveLength(psychologyCourse.length - 1)
+  // The intro opens on what the course is for, and counts what it holds.
+  const articles = psychologyCourse.reduce((n, section) => n + section.articles.length, 0)
+  expect(text).toContain('UX 원칙이 왜 통하는지')
+  expect(text).toContain(`NN/g 아티클 ${articles}편을 ${psychologyCourse.length}개 섹션으로`)
+  // Under each heading, the Stage it supports and its Competencies, linked.
+  expect(text).toContain('UX 실무 1단계')
+  expect(text).toContain('UX 실무 3단계')
+  for (const section of psychologyCourse) {
+    for (const slug of section.competencies) expect(html, `${section.id} ${slug}`).toContain(`href="/ko/learn/${slug}"`)
+  }
 })
 
 test('the explanation is not in the page until a question is answered', async () => {

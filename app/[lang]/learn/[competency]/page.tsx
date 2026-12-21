@@ -3,10 +3,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { ExternalLink } from '@/app/[lang]/external-link'
 import { LinkPending } from '@/app/[lang]/pending'
 import { db, schema } from '@/db'
 import { isLanguage, type Language } from '@/lib/language'
 import { notesFor } from '@/lib/notes'
+import { psychologyCourse } from '@/lib/psychology'
 import { content } from '@/lib/server-content'
 
 import { CompetencyShell, loadCompetency } from './shell'
@@ -23,6 +25,8 @@ const COPY: Record<
     questionsExplanation: string
     articleTitle: string
     article: string
+    /** Leads the links to the UX Psychology sections behind this Competency. */
+    psychology: string
     quizPassed: string
     /** The way back into a passed attempt, named as the section it lands on. */
     reviewAnswers: string
@@ -45,6 +49,7 @@ const COPY: Record<
     questionsExplanation: 'Read with a hypothesis rather than skimming — decide what you expect before the article answers.',
     articleTitle: 'The source article',
     article: 'Read the source article',
+    psychology: 'Background in UX Psychology',
     quizPassed: 'Gate Quiz passed',
     reviewAnswers: 'The answers',
     quizStart: (attempts) => (attempts > 0 ? 'Retry the Gate Quiz' : 'Take the Gate Quiz'),
@@ -67,6 +72,7 @@ const COPY: Record<
     questionsExplanation: '훑어보지 말고, 기사에서 답을 찾기 전에 무엇이 나올지 먼저 예상한 뒤 읽어 보세요.',
     articleTitle: '원문 기사',
     article: '원문 기사 읽기',
+    psychology: '바탕이 되는 UX 심리학',
     quizPassed: '퀴즈 통과',
     reviewAnswers: '문항별 정답과 해설',
     quizStart: (attempts) => (attempts > 0 ? '퀴즈 다시 도전' : '퀴즈 시작'),
@@ -180,6 +186,9 @@ export default async function CompetencyPage({
   // with anywhere in the application.
   const noteCount = (await notesFor(session.email, slug)).length
   const { drawSize, passThreshold } = content.config
+  // The UX Psychology sections that explain this Competency, as the sections
+  // themselves declare it; the section headings link back here.
+  const psychology = psychologyCourse.filter((section) => section.competencies.includes(slug))
 
   // The passed attempt this card links back into — the latest one, since any
   // passed attempt shows every answer and the newest is the set this Learner
@@ -297,15 +306,25 @@ export default async function CompetencyPage({
             </p>
           )}
 
-          <a
-            href={competency.source.url}
-            className="mt-5.5 inline-flex text-title font-bold text-oxblood"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <ExternalLink href={competency.source.url} lang={lang} className="mt-5.5 inline-flex text-title font-bold text-oxblood">
             {copy.article}
-            <span aria-hidden> ↗</span>
-          </a>
+          </ExternalLink>
+
+          {/* One line, beside the source article rather than a step of its
+              own: reading the psychology is optional and gates nothing. */}
+          {psychology.length > 0 && (
+            <p className="mt-4.5 max-w-measure text-body-sm">
+              <span className="font-bold text-ink-2">{copy.psychology}</span>{' '}
+              {psychology.map((section, i) => (
+                <span key={section.id}>
+                  {i > 0 && ', '}
+                  <Link href={`/${lang}/psychology#s${section.id}`} lang="ko" className="font-bold text-oxblood">
+                    {section.id}. {section.name}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
         </section>
 
         {/* ── 04 · the gate the three steps above lead to ── */}

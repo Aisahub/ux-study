@@ -81,7 +81,7 @@ test('the programme contents shows the whole route without inventing a next Comp
   const text = visibleText(html)
 
   expect(text).toContain('Programme contents')
-  expect(text).toContain('Choose any Competency')
+  expect(text).toContain('Start with any Competency')
   expect(html).toContain('role="progressbar"')
   expect(html).toContain('aria-label="Stage 1 progress"')
   // The region is named by its own heading rather than by a duplicate
@@ -271,7 +271,7 @@ test('both languages present the same Competency set', async () => {
 
   expect(en).toContain('Visual hierarchy')
   expect(ko).toContain('시각적 위계')
-  expect(en).toContain('Choose any Competency')
+  expect(en).toContain('Start with any Competency')
   expect(ko).toContain('원하는 역량부터')
   // Counted against each other rather than against a number, which is what
   // "the same set" means and what a hard-coded 4 stopped saying the moment the
@@ -383,6 +383,17 @@ test('the Competency page shows objective, role hint, questions and the article 
   expect(text).toContain('Where to point it')
   expect(text).toContain('Carry these questions into the article')
   expect(html).toContain('nngroup.com')
+})
+
+test('the Competency page links to the UX Psychology sections behind it, in both languages', async () => {
+  const cookie = await sessionCookieFor(freshLearner())
+
+  for (const lang of ['en', 'ko'] as const) {
+    const html = await (await fetch(`${BASE_URL}/${lang}/learn/visual-hierarchy`, { headers: { cookie } })).text()
+    expect(visibleText(html)).toContain(lang === 'en' ? 'Background in UX Psychology' : '바탕이 되는 UX 심리학')
+    // Sections 1 to 3 declare visual hierarchy; each is one link to its anchor.
+    for (const id of [1, 2, 3]) expect(html, `${lang} s${id}`).toContain(`href="/${lang}/psychology#s${id}"`)
+  }
 })
 
 test('the browser-translation notice appears for Korean-language Learners and never for English', async () => {

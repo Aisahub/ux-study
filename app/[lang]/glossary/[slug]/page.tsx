@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { requireSession } from '@/lib/auth'
 import { isLanguage, type Language } from '@/lib/language'
+import { relatedTerms, termEntries, termSlug } from '@/lib/psychology'
 import { content } from '@/lib/server-content'
 
 import { COPY } from '../copy'
@@ -56,6 +57,14 @@ export default async function GlossaryEntryPage({
   if (!entry) notFound()
   const copy = COPY[lang]
   const other: Language = lang === 'ko' ? 'en' : 'ko'
+  // The term table's related terms for this Principle: another Principle opens
+  // its own page, any other term its row on the table.
+  const related = (relatedTerms().get(entry.slug) ?? []).map((target) => {
+    const principle = entryOf(target)
+    if (principle) return { href: `/${lang}/glossary/${target}`, text: principle.name[lang], lang }
+    const term = termEntries.find((candidate) => termSlug(candidate) === target)!
+    return { href: `/${lang}/glossary#${target}`, text: term.ko!, lang: 'ko' as Language }
+  })
 
   return (
     <main className="mx-auto w-full max-w-4xl px-0.5">
@@ -95,7 +104,20 @@ export default async function GlossaryEntryPage({
         ))}
 
         <div className="px-1.5">
-          <EntrySource entry={entry} label={copy.source} />
+          {related.length > 0 && (
+            <p className="mb-2 text-body-sm text-ink-2">
+              <span className="font-bold">{copy.related}</span>{' '}
+              {related.map((item, i) => (
+                <span key={item.href}>
+                  {i > 0 && ', '}
+                  <Link href={item.href} lang={item.lang} className="font-bold text-oxblood">
+                    {item.text}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
+          <EntrySource entry={entry} label={copy.source} lang={lang} />
         </div>
       </div>
     </main>

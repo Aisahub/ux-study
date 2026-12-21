@@ -1,6 +1,7 @@
 import type { GlossaryEntry } from '@/lib/content'
 import type { Language } from '@/lib/language'
 
+import { ExternalLink } from '../external-link'
 import { COPY } from './copy'
 
 /**
@@ -42,13 +43,13 @@ export function EntryBody({
 }
 
 /** The source article, its address printed so it survives being copied as text. */
-export function EntrySource({ entry, label }: { entry: GlossaryEntry; label: string }) {
+export function EntrySource({ entry, label, lang }: { entry: GlossaryEntry; label: string; lang: Language }) {
   return (
     <p className="text-body-sm text-ink-2">
       <span className="font-bold">{label}</span>{' '}
-      <a href={entry.source} target="_blank" rel="noreferrer" className="break-all text-oxblood">
+      <ExternalLink href={entry.source} lang={lang} arrow={false} className="break-all text-oxblood">
         {entry.source}
-      </a>
+      </ExternalLink>
     </p>
   )
 }

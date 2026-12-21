@@ -60,3 +60,29 @@ same thing at the same difficulty, does not reach it.
 - When an English version is written, it goes into the same files as an `en`
   field beside each Korean one, this record is superseded, and the English
   notice is removed.
+
+## Amendment, 2026-12-21: the UI element terms, and a term table in five classes
+
+The term table gained a second kind of non-Principle row and was regrouped. The
+exception above now reads as follows.
+
+- **The UI element terms are covered by the same exception.** 33 interface
+  element names (체크박스, 콤보 상자, 모달 대화 상자 and the rest), each defined in
+  our own words and citing NN/g's UI elements glossary, ship in Korean only like
+  the psychology terms. Each keeps its English name as part of the row, since
+  the English name is what a developer searches for.
+- **The table is grouped in five classes, not by topic.** 사람의 인지, 설계 원칙,
+  인지 편향, 평가와 연구 방법 and 화면 요소, each split into groups. The class and
+  group names exist in both languages and render in the reader's language, so
+  `/en/glossary` has English headings over Korean psychology and UI rows. The
+  31 Principle rows stay bilingual, wherever they sit.
+- **`/en/glossary` states it in one sentence** under the introduction: the
+  psychology terms and the UI element terms are in Korean only for now, the
+  Principles in both languages.
+- **The course grew to 49 articles in 11 sections** and the psychology terms to
+  71. The decision is unchanged for the new articles: Korean summaries and
+  questions, beside the programme, assessing nothing.
+
+When the English version is written, the UI element rows take an `en`
+definition the same way the psychology rows do, and this amendment is
+superseded with the rest of the record.

@@ -1,12 +1,22 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { ExternalLink } from '../external-link'
 import { TocAside, TocBar, type TocItem } from '../section-toc'
 import { COPY } from './copy'
 import { QuestionSet, type QuestionLabels, type ShownQuestion } from './question-set'
 import { requireSession } from '@/lib/auth'
+import { stageOf } from '@/lib/content'
 import { isLanguage } from '@/lib/language'
-import { drawReview, psychologyCourse, type PsychologyArticle, type PsychologyQuestion } from '@/lib/psychology'
+import {
+  drawReview,
+  psychologyCourse,
+  sectionStages,
+  type PsychologyArticle,
+  type PsychologyQuestion,
+} from '@/lib/psychology'
+import { content } from '@/lib/server-content'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,9 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 }
 
 /**
- * UX 심리학: a self-study reading course over 36 NN/g articles in nine
- * sections, two questions per article and three review questions per section
- * from section 1 on. Moved here on 2026-12-20 from the artifact page Chloe
+ * UX 심리학: a self-study reading course over NN/g articles in sections,
+ * two questions per article and three review questions per section from
+ * section 1 on. Each section says under its heading which UX Practice Stage
+ * and Competencies it explains the psychology behind, and each of those
+ * Competency pages links back here. Moved here on 2026-12-20 from the artifact page Chloe
  * had built (ADR-0013, ADR-0014).
  *
  * It is beside the programme, not part of it: no score, no stored answer, no
@@ -43,6 +55,8 @@ export default async function Psychology({ params }: { params: Promise<{ lang: s
     }
   }
   const review = drawReview()
+  const articleCount = psychologyCourse.reduce((n, section) => n + section.articles.length, 0)
+  const competencyName = new Map(content.competencies.map((competency) => [competency.slug, competency.name[lang]]))
 
   const labels: QuestionLabels = {
     concept: copy.concept,
@@ -57,7 +71,21 @@ export default async function Psychology({ params }: { params: Promise<{ lang: s
     allAnswered: copy.allAnswered,
   }
 
-  const shown = (key: string, question: PsychologyQuestion, order = [0, 1, 2, 3], from?: string): ShownQuestion => ({
+  // The evidence links to the article, at the section the answer rests on: a
+  // text fragment of that section's heading, only the heading's own words and
+  // only while it is short. A long heading, or the introduction (written in
+  // Korean, so not in the article), links the article itself. A browser that
+  // cannot find a fragment opens the article at the top.
+  const evidenceHref = (url: string, heading: string) =>
+    /^[\x20-\x7e]{1,40}$/.test(heading) ? `${url}#:~:text=${encodeURIComponent(heading)}` : url
+
+  const shown = (
+    key: string,
+    question: PsychologyQuestion,
+    url: string,
+    order = [0, 1, 2, 3],
+    from?: ShownQuestion['from'],
+  ): ShownQuestion => ({
     key,
     kind: question.kind,
     stem: question.stem,
@@ -65,6 +93,7 @@ export default async function Psychology({ params }: { params: Promise<{ lang: s
     right: order.indexOf(question.answer),
     explanation: question.explanation,
     evidence: question.evidence,
+    evidenceHref: evidenceHref(url, question.evidence),
     from,
   })
 
@@ -82,7 +111,7 @@ export default async function Psychology({ params }: { params: Promise<{ lang: s
         <h1 className="px-1.5 pt-1 font-serif text-headline-lg font-bold text-ink sm:text-display">{copy.heading}</h1>
 
         <div className="mt-inset rounded-card bg-surface p-5 shadow-card sm:p-card">
-          {copy.intro.map((paragraph, i) => (
+          {copy.intro(articleCount, psychologyCourse.length).map((paragraph, i) => (
             <p key={i} className={`max-w-measure text-body text-ink ${i > 0 ? 'mt-sibling' : ''}`}>
               {paragraph}
             </p>
@@ -106,11 +135,37 @@ export default async function Psychology({ params }: { params: Promise<{ lang: s
                 <span className="sr-only">{copy.sectionPrefix(section.id)}</span>
                 {section.name}
               </h2>
+              {/* The Stages this section supports, and under each the
+                  Competencies, linked: the way back from the psychology to
+                  the practice it explains. */}
+              <div className="col-start-2 mt-1.5 grid gap-0.5 text-body-sm">
+                {sectionStages(section, (slug) => stageOf(content.config, slug)).map((stage) => (
+                  <p key={stage}>
+                    <Link href={`/${lang}/learn#stage-${stage}`} className="font-bold text-oxblood">
+                      {copy.supports(stage)}
+                    </Link>{' '}
+                    {section.competencies
+                      .filter((slug) => stageOf(content.config, slug) === stage)
+                      .map((slug, i) => (
+                        <span key={slug}>
+                          {i > 0 && ', '}
+                          <Link href={`/${lang}/learn/${slug}`} className="font-bold text-oxblood">
+                            {competencyName.get(slug) ?? slug}
+                          </Link>
+                        </span>
+                      ))}
+                  </p>
+                ))}
+              </div>
             </header>
 
             <div className="flex flex-col gap-sibling">
               {section.articles.map((article) => (
-                <article key={article.n} className="rounded-card bg-surface p-5 shadow-card sm:p-card">
+                <article
+                  key={article.n}
+                  id={`a${article.n}`}
+                  className="scroll-mt-16 rounded-card bg-surface p-5 shadow-card sm:p-card wide:scroll-mt-0"
+                >
                   <div className="mb-2.5 flex flex-wrap items-center gap-2.5">
                     <span className="chip-sunk">
                       {copy.article} <b className="text-oxblood">{article.n}</b>
@@ -122,26 +177,26 @@ export default async function Psychology({ params }: { params: Promise<{ lang: s
                     </span>
                   </div>
                   <h3 className="font-serif text-headline font-bold">
-                    <a
+                    <ExternalLink
                       href={article.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      lang="en"
+                      lang={lang}
+                      arrow={false}
                       className="text-ink underline decoration-khaki decoration-1 underline-offset-[5px]"
                     >
-                      {article.title}{' '}
+                      <span lang="en">{article.title}</span>{' '}
                       <span aria-hidden className="font-sans text-body text-oxblood">
                         ↗
                       </span>
-                    </a>
+                    </ExternalLink>
                   </h3>
                   <p lang="ko" className="mt-sibling max-w-measure text-body text-ink">
                     {article.summary}
                   </p>
                   <QuestionSet
                     toggle={copy.checks(article.questions.length)}
-                    questions={article.questions.map((question) => shown(question.id, question))}
+                    questions={article.questions.map((question) => shown(question.id, question, article.url))}
                     labels={labels}
+                    lang={lang}
                   />
                 </article>
               ))}
@@ -154,9 +209,13 @@ export default async function Psychology({ params }: { params: Promise<{ lang: s
                     toggle={copy.reviewToggle(review[section.id].length)}
                     questions={review[section.id].map((pick, i) => {
                       const { question, article } = byId.get(pick.id)!
-                      return shown(`r${section.id}-${i}`, question, pick.order, `${article.n}. ${article.title}`)
+                      return shown(`r${section.id}-${i}`, question, article.url, pick.order, {
+                        text: `${article.n}. ${article.title}`,
+                        href: `#a${article.n}`,
+                      })
                     })}
                     labels={labels}
+                    lang={lang}
                   />
                 </div>
               )}
@@ -167,14 +226,9 @@ export default async function Psychology({ params }: { params: Promise<{ lang: s
         <div className="mt-12 rounded-card bg-surface p-5 text-body-sm text-ink-2 shadow-card sm:p-card">
           <p className="max-w-measure">
             {copy.footer[0]}
-            <a
-              href="https://www.nngroup.com/topic/psychology-and-ux/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-oxblood"
-            >
+            <ExternalLink href="https://www.nngroup.com/topic/psychology-and-ux/" lang={lang} className="font-bold text-oxblood">
               {copy.footer[1]}
-            </a>
+            </ExternalLink>
             {copy.footer[2]}
           </p>
         </div>
