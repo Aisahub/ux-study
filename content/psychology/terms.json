@@ -1,0 +1,652 @@
+{
+  "groups": [
+    {
+      "id": 0,
+      "name": "입문",
+      "numbered": true,
+      "entries": [
+        {
+          "principle": "mental-model",
+          "ko": "멘탈 모델",
+          "en": "mental model",
+          "definition": "사용자가 제품이 어떻게 작동한다고 믿고 있는 내용입니다. 실제 동작도 아니고 문서에 적힌 설명도 아닙니다. 어떤 컨트롤이 무엇을 할 것이라 기대하는지를 좌우하며, 이 모델이 정확하든 아니든 인터페이스가 맞춰야 하는 대상은 바로 이 모델입니다. 믿음이므로 사람마다 다릅니다.",
+          "articles": [
+            2
+          ]
+        },
+        {
+          "principle": "model-inertia",
+          "ko": "멘탈 모델 관성",
+          "en": "mental-model inertia",
+          "definition": "사용자 머릿속에 이미 자리 잡은 모델이 좀처럼 물러서지 않는 성질입니다. 사용자는 자기 믿음과 어긋나는 것을 만나면 믿음이 틀렸다고 여기기보다 인터페이스가 고장 났다고 여기는 경우가 많습니다. 그래서 새로운 상호작용 방식은 기존 방식보다 확실히 나을 때만 들이는 편이 좋습니다.",
+          "articles": [
+            2
+          ]
+        },
+        {
+          "ko": "스큐어모피즘",
+          "en": "skeuomorphism",
+          "definition": "물리 세계의 요소를 디지털 인터페이스에 가져와 사용자가 새로운 상호작용 방식에 익숙해지도록 돕는 디자인 방식을 말합니다.",
+          "articles": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "name": "신뢰와 첫인상 (B2B)",
+      "numbered": true,
+      "entries": [
+        {
+          "ko": "시스템 1",
+          "en": "System 1",
+          "definition": "거의 무의식적으로 작동하며 힘을 적게 들이고 패턴과 단순한 관계를 빠르게 알아차리는 자동적 사고 방식을 말합니다.",
+          "articles": [
+            3
+          ]
+        },
+        {
+          "ko": "시스템 2",
+          "en": "System 2",
+          "definition": "주의를 기울여야 하는 느리고 노력이 드는 사고 방식으로, 암산처럼 복잡한 활동에 쓰입니다. 시스템 1이 제공한 정보를 받아 판단을 내립니다.",
+          "articles": [
+            3
+          ]
+        },
+        {
+          "ko": "현저성 해석 이론",
+          "en": "prominence-interpretation theory",
+          "definition": "사람들이 사이트에서 눈에 띄는 요소를 보고 그것을 어떻게 해석하느냐에 따라 신뢰성을 판단한다는 이론입니다. 두 과정 중 하나라도 일어나지 않으면 신뢰성 판단도 이루어지지 않습니다.",
+          "articles": [
+            4
+          ]
+        },
+        {
+          "ko": "현저성",
+          "en": "prominence",
+          "definition": "사이트에서 두드러져 사용자가 알아차릴 가능성이 큰 요소를 가리킵니다. 사용자의 관여도, 사이트 주제, 과업, 경험 수준, 개인차에 따라 달라집니다.",
+          "articles": [
+            4
+          ]
+        },
+        {
+          "ko": "해석",
+          "en": "interpretation",
+          "definition": "사용자가 눈에 띈 요소를 어떻게 평가하는지를 가리킵니다. 사용자의 가정, 지식 수준, 맥락과 기대에 따라 같은 요소도 긍정적이거나 부정적으로 받아들여집니다.",
+          "articles": [
+            4
+          ]
+        },
+        {
+          "ko": "권위 원칙",
+          "en": "authority principle",
+          "definition": "정부 지도자, 의사, 변호사, 교수처럼 권위 있는 위치에 있다고 여겨지는 사람의 요청에 따르려는 경향을 말합니다. 권위자를 따르면 좋은 결과가 나올 것이라는 판단 지름길에서 비롯됩니다.",
+          "articles": [
+            5
+          ]
+        },
+        {
+          "ko": "상호성 원칙",
+          "en": "reciprocity principle",
+          "definition": "많은 사회적 상황에서 사람들은 남에게 받은 만큼 되갚으려 한다는 사회심리학 법칙입니다. 아티클은 이를 근거로 사용자에게 무언가를 요구하기 전에 먼저 가치를 주라고 권합니다.",
+          "articles": [
+            6
+          ]
+        },
+        {
+          "ko": "전환 비용",
+          "en": "switching costs",
+          "definition": "기존 공급업체에서 새 제품이나 서비스로 옮겨 갈 때 기업이 치러야 하는 부담을 말합니다. 아티클은 계약 해지 위약금, 데이터 접근 권한 상실, 기존 자료와 인력을 옮기는 비용을 예로 듭니다.",
+          "articles": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "지각 (게슈탈트 원리)",
+      "numbered": true,
+      "entries": [
+        {
+          "principle": "proximity",
+          "ko": "근접성 원리",
+          "en": "proximity",
+          "definition": "가까이 놓인 것들은 한 덩어리로 읽히고, 비슷한 기능이나 성격을 지녔다고 여겨집니다. 제목과 그 내용 사이의 간격은 그룹과 그룹 사이의 간격보다 좁아야 합니다.",
+          "articles": [
+            8
+          ]
+        },
+        {
+          "ko": "유사성 원리",
+          "en": "similarity",
+          "definition": "색, 모양, 크기 같은 눈에 보이는 특징을 하나 이상 공유하는 요소를 서로 관련된 것으로 인식하는 경향입니다. 아티클은 이 원리가 떨어져 있는 요소도 하나로 묶을 수 있다고 설명합니다.",
+          "articles": [
+            9
+          ]
+        },
+        {
+          "principle": "common-region",
+          "ko": "공통 영역 원리",
+          "en": "common region",
+          "definition": "같은 테두리나 배경 안에 있으면 그 안의 요소들이 한 그룹으로 읽히고, 공통된 특성이나 기능을 가졌다고 여겨집니다. 간격만으로 부족할 때 쓰되, 시각적 복잡도를 늘리므로 아껴 씁니다.",
+          "articles": [
+            10
+          ]
+        },
+        {
+          "ko": "거짓 바닥",
+          "en": "false floors",
+          "definition": "페이지를 뚜렷한 구획으로 나누거나 끝난 것처럼 보이게 만든 탓에, 아래에 콘텐츠가 더 있는데도 사용자가 내용이 끝났다고 착각해 스크롤을 멈추는 지점입니다. 이런 착각을 완결성 착각(illusion of completeness)이라고도 합니다.",
+          "articles": [
+            10,
+            11
+          ]
+        },
+        {
+          "ko": "폐쇄성 원리",
+          "en": "principle of closure",
+          "definition": "눈앞의 자극이 어떤 대상과 일부만 들어맞아도 사람이 빈 곳을 채워 완전한 형태로 인식하는 경향입니다.",
+          "articles": [
+            11
+          ]
+        },
+        {
+          "principle": "contrast"
+        },
+        {
+          "principle": "scale"
+        },
+        {
+          "principle": "visual-hierarchy"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "주의",
+      "numbered": true,
+      "entries": [
+        {
+          "ko": "터널 시야",
+          "en": "tunnel vision",
+          "definition": "사용자가 지금 작업 중인 화면 영역에만 강하게 집중해 주변을 거의 둘러보지 않는 현상으로, 화면에 분명히 있는 정보도 놓치게 만듭니다.",
+          "articles": [
+            12
+          ]
+        },
+        {
+          "ko": "선택적 주의",
+          "en": "selective attention",
+          "definition": "사람이 관심을 둔 몇 가지에만 집중하고 그 밖의 것은 지나치는 경향입니다. 아티클은 이를 모든 자극을 처리할 수 없기에 생긴 생존 본능으로 설명합니다.",
+          "articles": [
+            12
+          ]
+        },
+        {
+          "ko": "변화맹",
+          "en": "change blindness",
+          "definition": "주의의 초점에서 멀리 떨어진 곳에서 일어난 화면 변화를 사람들이 알아차리지 못하는 경향입니다. 아티클은 주의 용량의 한계와 약한 움직임 단서를 주된 원인으로 듭니다.",
+          "articles": [
+            13
+          ]
+        },
+        {
+          "ko": "배너 맹시",
+          "en": "banner blindness",
+          "definition": "사용자가 광고라고 여기는 페이지 요소를 무시하고 지나치는 경향입니다. 실제로 광고가 아닌 요소라도 광고처럼 보이면 같은 취급을 받습니다.",
+          "articles": [
+            14
+          ]
+        },
+        {
+          "ko": "순차적 작업 전환",
+          "en": "serial task switching",
+          "definition": "여러 작업을 동시에 처리하는 대신 작업 사이를 빠르게 오가는 행동입니다. 아티클은 웹에서 흔히 말하는 멀티태스킹이 실제로는 이런 전환이라고 설명합니다.",
+          "articles": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "기억과 인지 부하",
+      "numbered": true,
+      "entries": [
+        {
+          "principle": "cognitive-load",
+          "ko": "인지 부하",
+          "en": "cognitive load",
+          "definition": "화면을 보고 행동하기까지 필요한 정신적 노력입니다. 선택지 하나, 설명 없는 용어 하나, 기억해 두어야 할 것 하나가 늘어날 때마다 함께 늘어납니다.",
+          "articles": [
+            16
+          ]
+        },
+        {
+          "ko": "내재적 인지 부하",
+          "en": "intrinsic cognitive load",
+          "definition": "새로운 정보를 받아들이고 자기 목표를 계속 기억하는 데 드는 노력입니다. 아티클은 이 부하를 없앨 수도 없고 없애서도 안 된다고 봅니다.",
+          "articles": [
+            16
+          ]
+        },
+        {
+          "ko": "외재적 인지 부하",
+          "en": "extraneous cognitive load",
+          "definition": "정신 자원을 쓰게 하면서도 내용 이해에는 도움이 되지 않는 처리입니다. 의미 없이 꾸민 글꼴이 대표적인 예이며, 디자이너가 줄여야 할 대상입니다.",
+          "articles": [
+            16
+          ]
+        },
+        {
+          "ko": "작업 기억",
+          "en": "working memory",
+          "definition": "지금 하는 과제에 필요한 정보를 잠시 올려 두는 마음속 메모장 같은 공간입니다. 담을 수 있는 칸 수가 적어서 부담이 커지면 과제 수행이 나빠집니다.",
+          "articles": [
+            17
+          ]
+        },
+        {
+          "ko": "외부 기억",
+          "en": "external memory",
+          "definition": "사용자가 정보를 명시적으로 저장해 두었다가 다시 꺼내 볼 수 있게 해 주는 도구나 UI 기능입니다. 비교 표와 장바구니가 대표적인 예입니다.",
+          "articles": [
+            17
+          ]
+        },
+        {
+          "ko": "재인",
+          "en": "recognition",
+          "definition": "어떤 사건이나 정보를 본 적이 있다고 알아보는 능력입니다. 주어지는 단서가 많아서 회상보다 쉽습니다.",
+          "articles": [
+            18
+          ]
+        },
+        {
+          "ko": "회상",
+          "en": "recall",
+          "definition": "관련된 세부 정보를 기억에서 직접 끄집어내는 일입니다. 로그인할 때 아이디와 비밀번호를 떠올리는 것이 대표적인 예입니다.",
+          "articles": [
+            18
+          ]
+        },
+        {
+          "ko": "활성화",
+          "en": "activation",
+          "definition": "기억 속 정보 덩어리를 얼마나 쉽게 꺼낼 수 있는지 나타내는 정도입니다. 연습, 최근성, 맥락에 따라 달라집니다.",
+          "articles": [
+            18
+          ]
+        },
+        {
+          "ko": "청킹",
+          "en": "chunking",
+          "definition": "콘텐츠를 뚜렷하게 구분되는 작은 정보 단위로 나누어 제시하는 방법입니다. 아티클은 이렇게 하면 사용자가 훑어보기 쉽고 내용을 더 잘 이해하고 기억한다고 설명합니다.",
+          "articles": [
+            19
+          ]
+        },
+        {
+          "ko": "매직 넘버 7",
+          "en": "magical number seven",
+          "definition": "사람이 단기 기억에 약 일곱 개의 덩어리를 담을 수 있다는 밀러의 연구 결과입니다. 아티클은 이를 화면 항목을 일곱 개로 제한하라는 뜻으로 오해하면 안 된다고 강조합니다.",
+          "articles": [
+            19
+          ]
+        },
+        {
+          "principle": "control-fit"
+        },
+        {
+          "principle": "smart-defaults"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "학습과 숙련",
+      "numbered": true,
+      "entries": [
+        {
+          "ko": "학습의 거듭제곱 법칙",
+          "en": "power law of learning",
+          "definition": "과제를 반복할수록 수행 시간이 줄어들고, 그 감소가 거듭제곱 함수 모양을 따른다는 법칙입니다.",
+          "articles": [
+            20
+          ]
+        },
+        {
+          "ko": "학습 곡선",
+          "en": "learning curve",
+          "definition": "같은 과제를 반복할 때 작업 시간이나 오류 수 같은 정량 지표가 어떻게 변하는지 나타낸 그래프입니다.",
+          "articles": [
+            20
+          ]
+        },
+        {
+          "ko": "포화점",
+          "en": "saturation point",
+          "definition": "학습 곡선이 평평해져 더 반복해도 수행 속도가 거의 나아지지 않는 지점입니다. 아티클은 이 지점에 일찍 닿을수록 빨리 익힐 수 있는 인터페이스라고 설명합니다.",
+          "articles": [
+            20
+          ]
+        },
+        {
+          "ko": "상호작용 비용",
+          "en": "interaction cost",
+          "definition": "인터페이스를 탐색하고 조작하는 데 드는 수고입니다. 아티클은 새 기능을 배우려면 이 비용을 당장 치러야 해서 사용자가 학습을 꺼린다고 설명합니다.",
+          "articles": [
+            22
+          ]
+        },
+        {
+          "ko": "적시 학습",
+          "en": "just-in-time learning",
+          "definition": "사용자가 필요한 맥락에서 짧은 팁을 보여 주어 그 자리에서 기능을 익히게 하는 방식입니다. 설명서는 읽지 않는 사용자도 이런 팁은 가끔 읽는다고 아티클은 말합니다.",
+          "articles": [
+            22
+          ]
+        },
+        {
+          "ko": "기술 숙련도 수준",
+          "en": "levels of technology proficiency",
+          "definition": "OECD가 사람들이 성공적으로 해낼 수 있는 과제 유형에 따라 기술 능력을 네 단계로 나눈 기준입니다. 아티클은 가장 높은 단계에 드는 성인이 5% 정도라고 전합니다.",
+          "articles": [
+            23
+          ]
+        },
+        {
+          "principle": "consistency"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "정보 탐색과 의사 결정",
+      "numbered": true,
+      "entries": [
+        {
+          "ko": "정보 향기",
+          "en": "information scent",
+          "definition": "링크 같은 표상을 보고 사용자가 그 출처가 줄 가치를 미리 어림하는 불완전한 추정입니다. 같은 링크라도 사용자의 정보 요구에 따라 향기가 강하거나 약할 수 있습니다.",
+          "articles": [
+            24
+          ]
+        },
+        {
+          "ko": "정보 채집 이론",
+          "en": "information-foraging theory",
+          "definition": "사람들이 질문을 해결하려고 웹에서 어떤 정보원으로 이동할지 결정하는 방식을 설명하는 이론입니다. 답을 얻을 가능성과 걸리는 시간을 함께 따져 페이지를 고른다고 봅니다.",
+          "articles": [
+            24
+          ]
+        },
+        {
+          "ko": "사회적 정보 채집",
+          "en": "social foraging",
+          "definition": "여러 사람이 정보를 찾고 다루면서 리뷰나 평점 같은 흔적을 남기고, 그 흔적이 다른 사용자의 정보 향기를 키운다는 이론입니다.",
+          "articles": [
+            24
+          ]
+        },
+        {
+          "ko": "만족화",
+          "en": "satisficing",
+          "definition": "최선의 선택이 아닐 수 있다는 것을 알면서도 핵심 필요를 채우는 선택에 만족하고 넘어가는 행동입니다. 모든 대안을 비교하기 어렵기 때문에 사용자는 대개 이렇게 움직입니다.",
+          "articles": [
+            25
+          ]
+        },
+        {
+          "ko": "손실 회피",
+          "en": "loss aversion",
+          "definition": "같은 크기라도 손실을 이득보다 더 크게 느껴, 사람들이 손실을 줄이는 쪽으로 행동하는 경향입니다.",
+          "articles": [
+            26
+          ]
+        },
+        {
+          "ko": "확실성 효과",
+          "en": "certainty effect",
+          "definition": "사람들이 확실한 결과에 더 큰 비중을 두어, 더 큰 이득의 가능성보다 작지만 확실한 보상을 고르는 경향입니다.",
+          "articles": [
+            26
+          ]
+        },
+        {
+          "ko": "고립 효과",
+          "en": "isolation effect",
+          "definition": "여러 선택지에 공통된 요소는 무시하고 서로 다른 점에만 주목해 비교하는 경향입니다. 공통 요소를 걸러 내면 대안을 비교하는 부담이 줄어듭니다.",
+          "articles": [
+            26
+          ]
+        },
+        {
+          "ko": "앵커링 효과",
+          "en": "anchoring",
+          "definition": "판단할 때 처음 접한 하나의 정보에 지나치게 기대는 경향입니다. 아티클은 이를 잘 활용하면 기본값이나 소요 시간 안내로 사용자의 기대를 정할 수 있다고 설명합니다.",
+          "articles": [
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "감정과 동기",
+      "numbered": true,
+      "entries": [
+        {
+          "ko": "본능적 즐거움",
+          "en": "visceral delight",
+          "definition": "자연 풍경 이미지처럼 생각하기 전에 본능적으로 긍정적인 감정을 불러일으키는 디자인 특성에서 오는 즐거움입니다.",
+          "articles": [
+            28
+          ]
+        },
+        {
+          "ko": "행동적 즐거움",
+          "en": "behavioral delight",
+          "definition": "작업이 예상보다 훨씬 쉽게 끝날 때 제품에 대해 생기는 긍정적인 감정입니다. 아티클은 이를 사용 편의성과 연결합니다.",
+          "articles": [
+            28
+          ]
+        },
+        {
+          "ko": "성찰적 즐거움",
+          "en": "reflective delight",
+          "definition": "제품이 사용자의 자아상, 가치관, 지향하는 모습과 맞아떨어질 때 생기는 즐거움입니다.",
+          "articles": [
+            28
+          ]
+        },
+        {
+          "ko": "심미적 사용성 효과",
+          "en": "aesthetic-usability effect",
+          "definition": "보기 좋은 제품을 실제보다 더 쓰기 쉽다고 느끼는 사용자의 경향입니다. 아티클은 이 효과가 사소한 문제는 너그럽게 넘기게 하지만 심각한 문제까지 가려 주지는 못한다고 설명합니다.",
+          "articles": [
+            29
+          ]
+        },
+        {
+          "ko": "피크엔드 법칙",
+          "en": "peak-end rule",
+          "definition": "경험 전체를 고르게 기억하지 않고 가장 강렬했던 순간과 마지막 순간에 큰 비중을 두어 기억하는 인지 편향입니다.",
+          "articles": [
+            30
+          ]
+        },
+        {
+          "ko": "자기결정이론",
+          "en": "self-determination theory",
+          "definition": "사람에게는 자율성, 관계성, 유능감이라는 세 가지 기본 심리 욕구가 있고, 이 욕구가 채워질 때 동기와 심리적 안녕이 높아진다고 보는 동기 이론입니다.",
+          "articles": [
+            31
+          ]
+        },
+        {
+          "ko": "유능감",
+          "en": "competence",
+          "definition": "사용자가 과업을 잘 해낼 수 있다고 느끼는 감각입니다. 아티클은 시스템에 쉽게 능숙해질 수 있다면 그 시스템은 사용성이 높다고 봅니다.",
+          "articles": [
+            31
+          ]
+        },
+        {
+          "ko": "자율성",
+          "en": "autonomy",
+          "definition": "사용자가 스스로 통제하고 선택한다고 느끼는 감각으로, 인터페이스를 직접 조정하게 하면 주인 의식이 생긴다고 아티클은 설명합니다.",
+          "articles": [
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "디자이너 자신의 편향",
+      "numbered": true,
+      "entries": [
+        {
+          "ko": "허위 합의 효과",
+          "en": "false-consensus effect",
+          "definition": "다른 사람들도 자신의 믿음과 행동을 공유한다고 여기고, 같은 선택을 하는 사람이 실제보다 많다고 과대평가하는 경향입니다.",
+          "articles": [
+            32
+          ]
+        },
+        {
+          "ko": "확증 편향",
+          "en": "confirmation bias",
+          "definition": "이미 가진 믿음이 새 정보를 받아들이고 해석하는 방식을 좌우해, 그 믿음에 맞는 정보를 더 선호하게 되는 경향입니다.",
+          "articles": [
+            33
+          ]
+        },
+        {
+          "ko": "삼각 검증",
+          "en": "triangulation",
+          "definition": "분석 데이터, 설문, 고객 지원 기록처럼 여러 출처의 데이터를 함께 살펴 연구의 신뢰도를 높이고 확증 편향을 막는 방법입니다.",
+          "articles": [
+            33
+          ]
+        },
+        {
+          "ko": "공통 지식 효과",
+          "en": "common-knowledge effect",
+          "definition": "팀이 구성원 모두가 이미 아는 정보를 지나치게 중시하고, 일부만 가진 고유한 정보는 충분히 다루지 않아 결정의 질이 떨어지는 편향입니다.",
+          "articles": [
+            34
+          ]
+        },
+        {
+          "ko": "집단사고",
+          "en": "groupthink",
+          "definition": "결정이 나빠질 수 있는데도 다수의 의견을 따르려는 경향으로, 결속력이 강한 팀이 화합을 위해 반대 의견을 피할 때 자주 나타납니다.",
+          "articles": [
+            35
+          ]
+        },
+        {
+          "ko": "만장일치의 착각",
+          "en": "illusion of unanimity",
+          "definition": "아무도 반대하지 않고 침묵하는 상태를 모두가 동의한 것으로 잘못 받아들이는 집단사고의 증상입니다.",
+          "articles": [
+            35
+          ]
+        },
+        {
+          "ko": "프레임",
+          "en": "frame",
+          "definition": "아이디어, 질문, 결정을 설명할 때 쓰는 맥락으로, 어떤 측면을 강조하거나 빼느냐에 따라 같은 정보에서도 다른 결론에 이르게 합니다.",
+          "articles": [
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "피드백과 제어",
+      "numbered": false,
+      "entries": [
+        {
+          "principle": "appropriate-feedback"
+        },
+        {
+          "principle": "disabled-state"
+        },
+        {
+          "principle": "signifier"
+        },
+        {
+          "principle": "emergency-exit"
+        },
+        {
+          "principle": "error-recovery"
+        },
+        {
+          "principle": "inline-validation"
+        },
+        {
+          "principle": "premature-error"
+        },
+        {
+          "principle": "sense-of-place"
+        },
+        {
+          "principle": "system-status"
+        },
+        {
+          "principle": "undo"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "글과 가독성",
+      "numbered": false,
+      "entries": [
+        {
+          "principle": "expanded-acronym"
+        },
+        {
+          "principle": "legibility"
+        },
+        {
+          "principle": "paired-term"
+        },
+        {
+          "principle": "plain-language"
+        },
+        {
+          "principle": "readability"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "평가와 테스트",
+      "numbered": false,
+      "entries": [
+        {
+          "principle": "facilitator-neutrality"
+        },
+        {
+          "principle": "five-participants"
+        },
+        {
+          "principle": "independent-evaluation"
+        },
+        {
+          "principle": "named-heuristic"
+        },
+        {
+          "principle": "realistic-task"
+        }
+      ]
+    }
+  ]
+}
