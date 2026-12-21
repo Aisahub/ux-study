@@ -10,8 +10,8 @@ definition:
     top, so a single expansion at the top is one most readers never see.
   ko: >-
     약어를 독자가 마주치는 자리에서 온전한 말로 풀어 쓰고, 중간부터 읽기 시작한
-    독자가 마주칠 자리에서 한 번 더 풀어 쓰는 것. 사람들은 맨 위에서부터 읽지
-    않으므로, 맨 위에 한 번만 풀어 두면 대부분의 독자는 그 풀이를 끝내 보지 못한다.
+    독자가 마주칠 자리에서 한 번 더 풀어 쓰는 것입니다. 사람들은 맨 위에서부터 읽지
+    않으므로, 맨 위에 한 번만 풀어 두면 대부분의 독자는 그 풀이를 끝내 보지 못합니다.
 justification:
   en: >-
     [Acronym] appears here with nothing expanding it, so a reader who did not

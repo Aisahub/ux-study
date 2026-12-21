@@ -10,8 +10,8 @@ definition:
     know the term, the technical word first where most of them will.
   ko: >-
     독자가 다른 곳에서 다시 마주칠 전문 용어를 버리지 않고, 쉬운 말과 나란히
-    적는 것. 대부분이 그 용어를 모른다면 쉬운 말을 앞에, 대부분이 안다면 전문
-    용어를 앞에 둔다.
+    적는 것입니다. 대부분이 그 용어를 모른다면 쉬운 말을 앞에, 대부분이 안다면 전문
+    용어를 앞에 둡니다.
 justification:
   en: >-
     [Term] has to stay, because [where they meet it again] uses it. Writing it

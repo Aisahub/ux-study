@@ -9,9 +9,9 @@ definition:
     what the documentation says. It governs what they expect a control to do,
     and it is what an interface has to answer to whether or not it is accurate.
   ko: >-
-    사용자가 제품이 어떻게 작동한다고 믿고 있는 내용. 실제 동작도 아니고 문서에
-    적힌 설명도 아니다. 어떤 컨트롤이 무엇을 할 것이라 기대하는지를 좌우하며,
-    이 모델이 정확하든 아니든, 인터페이스가 맞춰야 하는 대상은 바로 이 모델이다.
+    사용자가 제품이 어떻게 작동한다고 믿고 있는 내용입니다. 실제 동작도 아니고 문서에
+    적힌 설명도 아닙니다. 어떤 컨트롤이 무엇을 할 것이라 기대하는지를 좌우하며,
+    이 모델이 정확하든 아니든, 인터페이스가 맞춰야 하는 대상은 바로 이 모델입니다.
 justification:
   en: >-
     [Control] behaves the way the system thinks about itself, not the way [the

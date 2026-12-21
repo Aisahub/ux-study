@@ -11,8 +11,8 @@ definition:
     after the first round's findings are fixed.
   ko: >-
     한 사용자 집단을 대상으로 한 정성 조사에서 흔한 문제 대부분을 드러내는 데
-    필요한 인원. 조사를 시작하는 데 필요한 최소 인원이지, 알아낼 수 있는
-    것의 상한선이 아니다. 같은 예산이라면 한 번에 많은 인원을 부르기보다, 첫 조사에서 나온 것을 고친 뒤 두 번째 조사를 하는 편이 얻는 것이 더 많다.
+    필요한 인원입니다. 조사를 시작하는 데 필요한 최소 인원이지, 알아낼 수 있는
+    것의 상한선이 아닙니다. 같은 예산이라면 한 번에 많은 인원을 부르기보다, 첫 조사에서 나온 것을 고친 뒤 두 번째 조사를 하는 편이 얻는 것이 더 많습니다.
 justification:
   en: >-
     We have been holding this until we can line up [how many] people. Five from

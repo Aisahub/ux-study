@@ -9,9 +9,9 @@ definition:
     before the click, not after: a user who knows a thing can be undone will try
     it, and a user who does not will stop and ask someone.
   ko: >-
-    이미 일어난 동작을 되돌릴 수 있게 하는 것. 진짜 값어치는 누른 뒤가 아니라
-    누르기 전에 있다. 되돌릴 수 있다는 걸 아는 사용자는 일단 해 보고, 모르는
-    사용자는 멈춰 서서 누군가에게 물어본다.
+    이미 일어난 동작을 되돌릴 수 있게 하는 것입니다. 진짜 값어치는 누른 뒤가 아니라
+    누르기 전에 있습니다. 되돌릴 수 있다는 걸 아는 사용자는 일단 해 보고, 모르는
+    사용자는 멈춰 서서 누군가에게 물어봅니다.
 justification:
   en: >-
     [Action] cannot be taken back, so it is guarded with [a confirmation dialog

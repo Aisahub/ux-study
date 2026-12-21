@@ -10,7 +10,7 @@ definition:
     to press has already answered the thing the session was meant to find out.
   ko: >-
     참가자가 이루어야 할 일을, 참가자 자신의 상황에서 나올 법한 말로 적은
-    것. 그 일을 이루는 절차를 적은 것이 아니다. 누를 컨트롤을 이름으로 짚어 주는 과제는, 세션에서 알아내려던 답을 미리 내준 셈이다.
+    것입니다. 그 일을 이루는 절차를 적은 것이 아닙니다. 누를 컨트롤을 이름으로 짚어 주는 과제는, 세션에서 알아내려던 답을 미리 내준 셈입니다.
 justification:
   en: >-
     This task tells the participant to press [control], so all it can tell us is

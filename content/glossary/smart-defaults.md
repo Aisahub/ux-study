@@ -11,9 +11,9 @@ definition:
     the product's behalf.
   ko: >-
     시스템이 스스로 알아낼 수 있는 값을 미리 채워 둔 채로 폼을 보여 주는
-    것. 오늘 날짜, 사용자가 있는 나라, 지난번에 저장해 둔 주소 같은
-    것. 제품이 이미 아는 것을 다시 묻는 것은 제품이 할 일을 사용자에게
-    떠넘기는 셈이다.
+    것입니다. 오늘 날짜, 사용자가 있는 나라, 지난번에 저장해 둔 주소 같은
+    것입니다. 제품이 이미 아는 것을 다시 묻는 것은 제품이 할 일을 사용자에게
+    떠넘기는 셈입니다.
 justification:
   en: >-
     [Field] starts empty even though the product already knows [what], so every
