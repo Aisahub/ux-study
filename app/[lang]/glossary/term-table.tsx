@@ -25,7 +25,6 @@ export interface TableGroup {
 
 export interface TableCopy {
   heading: string
-  intro: string
   toc: string
   tocLabel: string
   search: string
@@ -91,13 +90,10 @@ export function TermTable({ groups, copy }: { groups: TableGroup[]; copy: TableC
 
       <div className="min-w-0 px-0.5">
         <h1 className="px-1.5 pt-1 font-serif text-headline-lg font-bold text-ink sm:text-display">{copy.heading}</h1>
-        <div className="mt-inset rounded-card bg-surface p-5 shadow-card sm:p-card">
-          <p className="max-w-measure text-body text-ink">{copy.intro}</p>
-        </div>
 
         <div
           ref={bar}
-          className="sticky top-(--hdr) z-10 mt-sibling flex items-center gap-2 bg-white/32 py-2 backdrop-blur-[22px] backdrop-saturate-150"
+          className="sticky top-(--hdr) z-10 mt-sibling flex items-center gap-2 py-2 in-data-scrolled:bg-white/32 in-data-scrolled:backdrop-blur-[22px] in-data-scrolled:backdrop-saturate-150"
         >
           <div className="relative min-w-0 flex-1">
             <label htmlFor="term-search" className="sr-only">

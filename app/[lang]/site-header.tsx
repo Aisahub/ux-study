@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { AccountMenu, type AccountItem } from './account-menu'
+import { HeaderFrost } from './header-frost'
 import { HeaderHeight } from './header-height'
 import { LanguageSwitcher } from './language-switcher'
 import { SiteNav, type SiteLink } from './site-nav'
@@ -66,8 +67,9 @@ const COPY: Record<
  * the account pill: My page, Findings once a report is submitted (#25),
  * Maintain for a Maintainer, and signing out.
  *
- * Sticky, on the board's own frost, with no shadow or rule under it: it is
- * part of the board rather than a bar laid over it. Below `lg` the wordmark
+ * Sticky, with no surface of its own at rest and no shadow or rule under it:
+ * it is the top of the board rather than a bar laid over it. Once the page
+ * scrolls beneath it, it takes the board's frost (header-frost.tsx). Below `lg` the wordmark
  * row keeps the switcher and the pill and the three links take a row of their
  * own; nothing shrinks and there is no hamburger, because three words fit a
  * 320px row and hiding them would cost a tap to learn they exist.
@@ -97,8 +99,12 @@ export async function SiteHeader({ lang }: { lang: Language }) {
   const wordmark = 'shrink-0 whitespace-nowrap font-serif text-title font-bold text-ink sm:text-headline'
 
   return (
-    <header id="site-header" className="sticky top-0 z-30 bg-white/32 backdrop-blur-[22px] backdrop-saturate-150">
+    <header
+      id="site-header"
+      className="sticky top-0 z-30 in-data-scrolled:bg-white/32 in-data-scrolled:backdrop-blur-[22px] in-data-scrolled:backdrop-saturate-150"
+    >
       <HeaderHeight />
+      <HeaderFrost />
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-3 gap-y-1 px-4 sm:gap-x-inset pt-2.5 pb-0.5 sm:px-inset lg:py-2.5">
         {/* A wordmark, and a way home only for someone who has a home: a
             signed-out visitor is offered no navigation at all. */}

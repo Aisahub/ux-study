@@ -74,11 +74,10 @@ test('the term table holds every psychology term, grouped by topic, each related
   expect(rows.length - groupsWithHeaders).toBe(termGroups.reduce((n, group) => n + group.entries.length, 0))
 })
 
-test('an English reader of the term table is told the psychology terms are Korean only for now', async () => {
+test('the Korean-only topic names on the English term table are marked Korean, so a screen reader voices them in Korean', async () => {
   const cookie = await sessionCookieFor(freshLearner())
   const html = await (await fetch(`${BASE_URL}/en/glossary`, { headers: { cookie } })).text()
 
-  expect(visibleText(html)).toContain('in Korean only for now')
   expect(html).toMatch(/<h2[^>]*lang="ko"/)
 })
 
