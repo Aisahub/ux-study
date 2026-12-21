@@ -206,7 +206,7 @@ function collectUxEvidence() {
   }
 
   // --- information-scent: 눌러 보기 전에 도착할 곳을 말하는 링크인지 ---
-  // 근거: UX 심리학 과정 24번 아티클 (Information Scent)
+  // 근거: UX 심리학 과정 27번 아티클 (Information Scent)
   // 측정 대상: 갈 곳을 말하지 않는 링크 글자, 같은 글자에 다른 도착지
   const GENERIC = /^(more|read more|learn more|see more|view more|details|click here|here|link|this|더\s*보기|더보기|자세히(\s*보기)?|여기|바로\s*가기|이동|보기|링크|更多|详情|点击这里|这里)$/i;
   const links = interactive.filter((el) => el.matches('a[href],[role=link]'));
