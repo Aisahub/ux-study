@@ -7,7 +7,7 @@ import type { Language } from '@/lib/language'
 import type { TermType } from '@/lib/psychology'
 
 import { ExternalLink } from '../external-link'
-import { TocAside, TocBar, type TocItem } from '../section-toc'
+import { SideNav, SideNavBar, type SideNavGroup } from '../side-nav'
 
 export interface TableRow {
   /** The row's address on the table, `#<slug>`. */
@@ -113,10 +113,16 @@ export function TermTable({ categories, copy, lang }: { categories: TableCategor
   const emptyCategories = new Set(categories.filter((c) => c.groups.every((g) => emptyGroups.has(g.id))).map((c) => c.id))
   const hiddenIds = new Set([...emptyGroups, ...emptyCategories])
 
-  const toc: TocItem[] = categories.flatMap((c) => [
-    { id: c.id, num: String(c.num), name: c.name },
-    ...c.groups.filter((g) => g.name !== null).map((g) => ({ id: g.id, num: '', name: g.name!, depth: 1 as const })),
-  ])
+  // One sidebar group per class: the class's own row, numbered, then its
+  // named groups indented under it. The group shares the class's id, so a
+  // class the search and filter leave empty drops out whole.
+  const toc: SideNavGroup[] = categories.map((c) => ({
+    id: c.id,
+    items: [
+      { id: c.id, num: String(c.num), label: c.name },
+      ...c.groups.filter((g) => g.name !== null).map((g) => ({ id: g.id, num: '', label: g.name!, depth: 1 as const })),
+    ],
+  }))
   const [term, definition, related, source] = copy.columns
 
   // The search row's height, for the rows' and groups' scroll margin: it is
@@ -170,7 +176,7 @@ export function TermTable({ categories, copy, lang }: { categories: TableCategor
 
   return (
     <main className="mx-auto w-full max-w-[960px] wide:grid wide:max-w-[1240px] wide:grid-cols-[240px_minmax(0,960px)] wide:gap-10">
-      <TocAside items={toc} label={copy.tocLabel} heading={copy.toc} lang={lang} hiddenIds={hiddenIds} offset={130} />
+      <SideNav groups={toc} label={copy.tocLabel} heading={copy.toc} lang={lang} hiddenIds={hiddenIds} offset={130} />
 
       <div className="min-w-0 px-0.5">
         <header className="px-1.5 pt-1">
@@ -208,7 +214,7 @@ export function TermTable({ categories, copy, lang }: { categories: TableCategor
               {copy.count.replace('{n}', String(matches))}
             </output>
           </div>
-          <TocBar items={toc} label={copy.tocLabel} heading={copy.toc} lang={lang} hiddenIds={hiddenIds} offset={130} compact />
+          <SideNavBar groups={toc} label={copy.tocLabel} heading={copy.toc} lang={lang} hiddenIds={hiddenIds} offset={130} compact />
           {/* The type filter, drawn as the language switcher's silhouette: a
               white pill of segments, the chosen one oxblood. One line always;
               where the words outgrow the screen it scrolls sideways rather
