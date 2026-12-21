@@ -203,10 +203,13 @@ test('the Self-Audit Report has no navigation slot of its own', async () => {
 
   const html = await (await fetch(`${BASE_URL}/en/learn`, { headers: { cookie } })).text()
 
-  // Reachable from the bottom of the overview as its capstone (#20) — and
-  // nowhere in the shell, on any page.
-  const navSection = html.slice(0, html.indexOf('<main'))
-  expect(navSection).not.toContain('href="/en/audit')
+  // Reachable from the bottom of the overview as its capstone (#20), and
+  // from each Stage's group in UX 실무's sidebar (ADR-0015) — but nowhere in
+  // the site header, on any page.
+  const header = html.match(/<header id="site-header"[\s\S]*?<\/header>/)?.[0]
+  expect(header).toBeDefined()
+  expect(header).not.toContain('href="/en/audit')
+  expect(html.match(/<aside[\s\S]*?<\/aside>/)?.[0]).toContain('href="/en/audit/1"')
 })
 
 test('the Findings library is offered only after the reader has submitted', async () => {

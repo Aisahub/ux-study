@@ -77,7 +77,9 @@ test('a fresh Learner sees every Competency unstarted and their current progress
 test('the programme contents shows the whole route without inventing a next Competency', async () => {
   const cookie = await sessionCookieFor(freshLearner())
 
-  const html = await (await fetch(`${BASE_URL}/en/learn`, { headers: { cookie } })).text()
+  // The page alone: UX 실무's sidebar ahead of it names every Stage too.
+  const full = await (await fetch(`${BASE_URL}/en/learn`, { headers: { cookie } })).text()
+  const html = full.slice(full.indexOf('<main'))
   const text = visibleText(html)
 
   expect(text).toContain('Programme contents')
@@ -337,7 +339,9 @@ test('the report panel stays locked until every quiz passes and remains revisita
   const locked = await (await fetch(`${BASE_URL}/en/learn`, { headers: { cookie: lockedCookie } })).text()
 
   expect(locked).toContain('data-report-status="locked"')
-  expect(locked).not.toContain('href="/en/audit/1"')
+  // The panel offers no way in while locked. The sidebar ahead of the page
+  // does link it, to the locked screen that says why.
+  expect(locked.slice(locked.indexOf('<main'))).not.toContain('href="/en/audit/1"')
 
   for (const slug of STAGE_ONE_COMPETENCIES) {
     await passQuiz(email, slug)

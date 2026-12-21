@@ -628,7 +628,9 @@ test('a passed attempt advances exactly that one Competency on the overview', as
     submittedAt: new Date(),
   })
 
-  const text = visibleText(await (await fetch(`${BASE_URL}/en/learn`, { headers: { cookie } })).text())
+  // The page alone: UX 실무's sidebar ahead of it repeats each status.
+  const html = await (await fetch(`${BASE_URL}/en/learn`, { headers: { cookie } })).text()
+  const text = visibleText(html.slice(html.indexOf('<main')))
 
   expect(text.match(/Passed/g)).toHaveLength(1)
   // Every other Competency, plus the two Stages nothing has been started in —
