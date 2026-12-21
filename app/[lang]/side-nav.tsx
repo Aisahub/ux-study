@@ -19,6 +19,8 @@ export interface SideNavItem {
   match?: 'exact' | 'prefix'
   /** A quiet word at the row's end; `done` draws a check instead and says the word to a screen reader. */
   status?: { label: string; done?: boolean }
+  /** 1 for a second-level row (the term table's groups under a class), indented at `body-sm`. */
+  depth?: 1
 }
 
 /**
@@ -110,7 +112,9 @@ function SideNavList({
   hiddenIds?: Set<string>
 }) {
   return (
-    <div className="grid gap-inset">
+    // Groups without a heading (the term table's classes) run on at the rows'
+    // own 2px rhythm; a headed group (a Stage) stands off by `inset`.
+    <div className="grid gap-0.5">
       {groups.map((group) => {
         if (hiddenIds?.has(group.id)) return null
         const items = group.items.filter((item) => !hiddenIds?.has(item.id))
@@ -120,7 +124,12 @@ function SideNavList({
           // A labelled group and not a heading or a `section`: headings here
           // would sit before the page's own h1, and a named `section` is a
           // landmark, which would add one per group to the landmark list.
-          <div key={group.id} role={headingId ? 'group' : undefined} aria-labelledby={headingId}>
+          <div
+            key={group.id}
+            role={headingId ? 'group' : undefined}
+            aria-labelledby={headingId}
+            className={headingId ? 'not-first:mt-inset' : undefined}
+          >
             {group.heading && (
               <p id={headingId} className="px-3.5 pb-1.5">
                 <span className="block text-label font-bold text-ink">{group.heading}</span>
@@ -130,7 +139,9 @@ function SideNavList({
             <ul className="grid gap-0.5">
               {items.map((item) => {
                 const on = current === item.id
-                const className = `grid min-h-11 grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-x-0 rounded-full px-3.5 py-2 text-body leading-[1.35] ${
+                const className = `grid min-h-11 grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-x-0 rounded-full py-2 pr-3.5 leading-[1.35] ${
+                  item.depth ? 'pl-9 text-body-sm' : 'pl-3.5 text-body'
+                } ${
                   on ? 'bg-surface font-bold text-ink shadow-pill' : 'text-ink-2 hover:bg-white/60'
                 }`
                 const inner = (

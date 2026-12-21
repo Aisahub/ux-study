@@ -37,8 +37,10 @@ from the account menu, not a step in the programme.
 deleted. The rest of ADR-0014 stands: the header, its three links and the
 account menu are unchanged.
 
-UX 심리학 and 용어표 move from `section-toc.tsx` to this component in a second
-step, after the change that is reshaping those pages lands.
+**UX 심리학 and 용어표** move from `section-toc.tsx` to this component, which is
+deleted. Their rows are in-page anchors; the term table's five classes are
+each a group of the class row and its named groups, indented, so the search
+and type filter drop a class whole. Their own page grids are unchanged.
 
 ## Consequences
 

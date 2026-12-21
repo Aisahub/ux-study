@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { ExternalLink } from '../external-link'
-import { TocAside, TocBar, type TocItem } from '../section-toc'
+import { SideNav, SideNavBar, type SideNavGroup } from '../side-nav'
 import { COPY } from './copy'
 import { QuestionSet, type QuestionLabels, type ShownQuestion } from './question-set'
 import { requireSession } from '@/lib/auth'
@@ -97,15 +97,20 @@ export default async function Psychology({ params }: { params: Promise<{ lang: s
     from,
   })
 
-  const toc: TocItem[] = psychologyCourse.map((section) => ({
-    id: `s${section.id}`,
-    num: String(section.id),
-    name: section.name,
-  }))
+  const toc: SideNavGroup[] = [
+    {
+      id: 'sections',
+      items: psychologyCourse.map((section) => ({
+        id: `s${section.id}`,
+        num: String(section.id),
+        label: section.name,
+      })),
+    },
+  ]
 
   return (
     <main className="mx-auto w-full max-w-[720px] wide:grid wide:max-w-[1000px] wide:grid-cols-[240px_minmax(0,720px)] wide:gap-10">
-      <TocAside items={toc} label={copy.tocLabel} heading={copy.toc} lang="ko" />
+      <SideNav groups={toc} label={copy.tocLabel} heading={copy.toc} lang="ko" />
 
       <div className="min-w-0 px-0.5">
         <h1 className="px-1.5 pt-1 font-serif text-headline-lg font-bold text-ink sm:text-display">{copy.heading}</h1>
@@ -120,7 +125,7 @@ export default async function Psychology({ params }: { params: Promise<{ lang: s
         </div>
 
         <div className="sticky top-[calc(var(--hdr)+8px)] z-10 mt-sibling wide:hidden">
-          <TocBar items={toc} label={copy.tocLabel} heading={copy.toc} lang="ko" offset={100} />
+          <SideNavBar groups={toc} label={copy.tocLabel} heading={copy.toc} lang="ko" offset={100} />
         </div>
 
         {/* `scroll-padding-top` on the root already clears the header and the
