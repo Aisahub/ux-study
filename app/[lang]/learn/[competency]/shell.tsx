@@ -205,7 +205,7 @@ export function CompetencyShell({
       <nav className="px-1.5 pb-sibling">
         <Link
           href={`/${lang}/learn`}
-          className="press chip inline-flex items-center gap-2"
+          className="press chip chip-link gap-2"
         >
           <span aria-hidden>←</span>
           {copy.back}

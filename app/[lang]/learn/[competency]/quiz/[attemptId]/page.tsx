@@ -243,7 +243,7 @@ export default async function AttemptPage({
       <nav className="px-1.5 pb-sibling">
         <Link
           href={`/${lang}/learn`}
-          className="press chip inline-flex items-center gap-2"
+          className="press chip chip-link gap-2"
         >
           <span aria-hidden>←</span>
           {copy.backToLearn}
@@ -640,14 +640,14 @@ export default async function AttemptPage({
           <div className="mt-4.5 flex flex-wrap gap-2.5">
             <Link
               href={`/${lang}/learn/${slug}`}
-              className="press chip inline-flex items-center gap-2"
+              className="press chip chip-link gap-2"
             >
               <span aria-hidden>←</span>
               {copy.backToCompetency}
             </Link>
             <Link
               href={`/${lang}/learn`}
-              className="press chip inline-flex items-center gap-2"
+              className="press chip chip-link gap-2"
             >
               <span aria-hidden>←</span>
               {copy.backToLearn}
