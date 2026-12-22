@@ -230,7 +230,7 @@ export function TermTable({ categories, copy, lang }: { categories: TableCategor
                 type="button"
                 aria-pressed={type === value}
                 onClick={() => onFilter(value)}
-                className={`min-h-10 shrink-0 grow rounded-full px-3 text-label font-bold whitespace-nowrap ${
+                className={`min-h-11 shrink-0 grow rounded-full px-3 text-label font-bold whitespace-nowrap ${
                   type === value ? 'bg-oxblood text-white' : 'text-ink'
                 }`}
               >
@@ -299,14 +299,14 @@ export function TermTable({ categories, copy, lang }: { categories: TableCategor
                             tabIndex={-1}
                             hidden={!shown(row)}
                             style={scrollMargin}
-                            className={`block border-t border-khaki/40 py-[18px] outline-none first:border-t-0 min-[760px]:table-row min-[760px]:py-0 min-[760px]:first:border-t ${
+                            className={`block border-t border-khaki/40 py-3.5 outline-none first:border-t-0 min-[760px]:table-row min-[760px]:py-0 min-[760px]:first:border-t ${
                               target === row.slug ? 'bg-sunk' : ''
                             }`}
                           >
-                            <td className="block align-top min-[760px]:table-cell min-[760px]:border-t min-[760px]:border-khaki/40 min-[760px]:py-[18px] min-[760px]:pr-3.5">
+                            <td className="block align-top min-[760px]:table-cell min-[760px]:border-t min-[760px]:border-khaki/40 min-[760px]:py-3.5 min-[760px]:pr-3.5">
                               <Name row={row} />
                             </td>
-                            <td className="mt-3 block align-top min-[760px]:mt-0 min-[760px]:table-cell min-[760px]:border-t min-[760px]:border-khaki/40 min-[760px]:py-[18px] min-[760px]:pr-3.5">
+                            <td className="mt-3 block align-top min-[760px]:mt-0 min-[760px]:table-cell min-[760px]:border-t min-[760px]:border-khaki/40 min-[760px]:py-3.5 min-[760px]:pr-3.5">
                               <p lang={row.definition.lang} className="text-body text-ink">
                                 {row.definition.text}
                               </p>
@@ -322,10 +322,10 @@ export function TermTable({ categories, copy, lang }: { categories: TableCategor
                                 </div>
                               )}
                             </td>
-                            <td className="mt-3 block align-top min-[760px]:mt-0 min-[760px]:table-cell min-[760px]:border-t min-[760px]:border-khaki/40 min-[760px]:py-[18px] min-[760px]:pr-3.5">
+                            <td className="mt-3 block align-top min-[760px]:mt-0 min-[760px]:table-cell min-[760px]:border-t min-[760px]:border-khaki/40 min-[760px]:py-3.5 min-[760px]:pr-3.5">
                               <Related row={row} copy={copy} go={go} />
                             </td>
-                            <td className="mt-3 block align-top min-[760px]:mt-0 min-[760px]:table-cell min-[760px]:border-t min-[760px]:border-khaki/40 min-[760px]:py-[18px]">
+                            <td className="mt-3 block align-top min-[760px]:mt-0 min-[760px]:table-cell min-[760px]:border-t min-[760px]:border-khaki/40 min-[760px]:py-3.5">
                               <Sources sources={row.sources} lang={lang} />
                             </td>
                           </tr>

@@ -14,19 +14,19 @@ colors:
 typography:
   display:
     fontFamily: "Gowun Batang, Nanum Myeongjo, serif"
-    fontSize: "44px"
+    fontSize: "34px"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.02em"
   headline-lg:
     fontFamily: "Gowun Batang, Nanum Myeongjo, serif"
-    fontSize: "34px"
+    fontSize: "28px"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.02em"
   headline:
     fontFamily: "Gowun Batang, Nanum Myeongjo, serif"
-    fontSize: "25px"
+    fontSize: "21px"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.015em"
@@ -65,16 +65,16 @@ rounded:
   badge: "14px"
   pill: "999px"
 spacing:
-  sibling: "14px"
-  inset: "22px"
-  card: "26px"
-  page: "26px"
+  sibling: "10px"
+  inset: "16px"
+  card: "20px"
+  page: "20px"
 components:
   button-primary:
     backgroundColor: "{colors.oxblood}"
     textColor: "#FFFFFF"
     rounded: "{rounded.pill}"
-    padding: "15px 26px"
+    padding: "11px 20px"
   card-surface:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -89,7 +89,7 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
-    padding: "9px 17px"
+    padding: "6px 14px"
 ---
 
 # Design System: ux-study
@@ -167,13 +167,15 @@ Eight steps, and no ninth. The first draft of this system used thirteen sizes be
 
 (This section said "seven steps, and no eighth" until 2026-07-28 while listing eight. The rule below was named after the miscount, and an audit found the ninth step it was supposed to prevent had already shipped — 11px regular in the standing visibility notice. A rule whose own name cannot count is not a rule; both are corrected here.)
 
-- **Display** (serif, 700, 44px, 1.1, -0.02em): The page title. One per screen.
-- **Headline-lg** (serif, 700, 34px, 1.15, -0.02em): The next-action card's subject. One per screen at most.
-- **Headline** (serif, 700, 25px, 1.2, -0.015em): Card titles.
+- **Display** (serif, 700, 34px, 1.1, -0.02em): The page title. One per screen.
+- **Headline-lg** (serif, 700, 28px, 1.15, -0.02em): The next-action card's subject. One per screen at most.
+- **Headline** (serif, 700, 21px, 1.2, -0.015em): Card titles.
+
+(The three serif steps were 44, 34 and 25px until 2026-12-22. Chloe asked for every screen to be graspable at a glance, and of two measured options she chose the one that changes only tokens: the three headings came down by about a fifth, together with the spacing rhythm below, and nothing else on the scale moved — body stays 16px, the small steps stay 13.5px, the reading measure is unchanged.)
 - **Title** (sans, 700, 16px, 1.4, -0.015em): Row names — a competency inside a list. Same size as body; the weight is the difference.
 - **Body** (sans, 400, 16px, 1.55, -0.008em): Prose. Objectives wrap at the reading measure (see The One Measure Rule).
 - **Body-sm** (sans, 400, 13.5px, 1.55): Supporting lines — a row's one-line objective, a station's label, breadcrumbs, the standing visibility notice.
-- **Label** (sans, 700, 13.5px, 1.4): Status words, counts, chips, station meta. Body-sm's size; the weight and the tighter line box are the difference. (Raised from 12px on 2026-07-29, because 12px was the hardest thing on the platform to read at arm's length and it carried every status word, count and chip — which a platform teaching Readability cannot ship. Raising the step rather than exempting a call site is what kept it one decision: the scale is still eight named steps, now over **five** distinct sizes — 44, 34, 25, 16, 13.5 — and Label pairs with Body-sm exactly as Title pairs with Body. Micro was raised to 13.5 in the same decision, so Body-sm, Label and Micro now share a size and are separated by weight, tracking and case alone.)
+- **Label** (sans, 700, 13.5px, 1.4): Status words, counts, chips, station meta. Body-sm's size; the weight and the tighter line box are the difference. (Raised from 12px on 2026-07-29, because 12px was the hardest thing on the platform to read at arm's length and it carried every status word, count and chip — which a platform teaching Readability cannot ship. Raising the step rather than exempting a call site is what kept it one decision: the scale is still eight named steps, now over **five** distinct sizes — 34, 28, 21, 16, 13.5 since 2026-12-22 (44, 34, 25 before) — and Label pairs with Body-sm exactly as Title pairs with Body. Micro was raised to 13.5 in the same decision, so Body-sm, Label and Micro now share a size and are separated by weight, tracking and case alone.)
 - **Micro** (sans, 700, 13.5px, 0.2em, usually uppercase): Kickers above a card title, English competency names under their Korean name. (Raised from 11px on 2026-07-29, in the same decision as Label. 11px was the platform's actual type floor — smaller than the step raised above it — so leaving it would have moved the complaint rather than answered it. The tracking and the case, not the size, are what set a kicker apart now. This step also had no token users at all until this change: all three call sites wrote `text-[11px]` by hand, so `--text-micro` was declared and unread, which is exactly how a step drifts without anyone deciding to move it.)
 
 ### Named Rules
@@ -196,7 +198,7 @@ Until 2026-07-29 this described an intention rather than the build: 47 type size
 
 ## Layout
 
-A glass stack, outermost first: the colour field (page) → a frosted board filling the viewport (translucent white + `blur(22px)`, no radius, no shadow) → opaque white cards (`22px` radius, `26px` padding) sitting directly on the board. Until 2026-12-21 a brighter frosted bed (`22px` radius, inset `14px` off the board) held each page between the board and its cards; under the website-style header it read as a separate strip, a gap and a slab, and Chloe chose to remove it. The board's translucency is load-bearing — it is what makes the colour read through as glass; do not make it opaque. The page itself carries no padding: the board is the background, so anything outside it would read as a margin around the app rather than as the app.
+A glass stack, outermost first: the colour field (page) → a frosted board filling the viewport (translucent white + `blur(22px)`, no radius, no shadow) → opaque white cards (`22px` radius, `20px` padding) sitting directly on the board. Until 2026-12-21 a brighter frosted bed (`22px` radius, inset `14px` off the board) held each page between the board and its cards; under the website-style header it read as a separate strip, a gap and a slab, and Chloe chose to remove it. The board's translucency is load-bearing — it is what makes the colour read through as glass; do not make it opaque. The page itself carries no padding: the board is the background, so anything outside it would read as a margin around the app rather than as the app.
 
 A working stack is never split into two columns of unlike cards. Cards may share a row only when they are peers of one kind and carry no order between them — the three Stage cards on the Learn overview are the case that qualifies, and a row is right for them precisely because Stage 1, 2 and 3 are being compared rather than stepped through. Everything else reads down one column. Two side-by-side arrangements survive that rule, and neither is a sequence laid out sideways: the Self-Audit Report's, which is two *surfaces* — the Practice Page and the report drawer — rather than two columns of one page (last paragraph of this section), and the Gate Quiz item card, which is one card holding the drawn screen beside the question about it. Both are the same relationship: something being examined, and what the Learner does about it, kept in view at once. Neither has an order a row could get wrong, because the eye is meant to cross between them continuously rather than finish one and start the other.
 
@@ -338,7 +340,7 @@ words. Progress describes completion, not sequence.
 reasons, and the difference is what keeps them from contradicting each other.
 
 On the **Competency page** the numerals say *do this, then this*: the order is
-the information. They are set in the display face at `25px`, sit in a fixed
+the information. They are set in the display face at the `headline` step (`21px`; `25px` before 2026-12-22), sit in a fixed
 `34px` gutter (`26px` below `sm`) so the four of them line up down the left
 edge of the column, and are `aria-hidden` — reading order already carries the
 sequence to a screen reader, and speaking "01" before every heading would say
@@ -373,9 +375,11 @@ appears nowhere but the Competency page, while the Learn overview had carried
 its `01`–`04` since #43. The overview keeps them; the rule is what was
 incomplete.)
 
-One spacing rhythm throughout: `14px` between siblings, `22px` content inset off the board, `26px` inside a card. More space above a heading than below it.
+One spacing rhythm throughout: `10px` between siblings, `16px` content inset off the board, `20px` inside a card. More space above a heading than below it.
 
-The three intervals are tokens, declared once in `app/globals.css` and reached as `sibling`, `inset` and `card` on any spacing utility (`gap-sibling`, `mt-inset`, `p-card`). Until 2026-11-19 they were typed as bare px at ~140 call sites, and `14px` was spelled two ways, `[14px]` and Tailwind's `3.5`, which are not even the same unit. `` grep -rnE "[ \"'`:](p[xytblr]?|m[xytblr]?|gap(-[xy])?|space-[xy])-\[(14|22|26)px\]" app lib `` returning nothing is the check that keeps it that way. A value that is not one of the three is not a fourth interval; it is component-internal geometry (a button's `15px`, a chip's `9px 17px`) and belongs inside that component's class.
+**The compact rhythm** (decided 2026-12-22). The three intervals were `14`, `22` and `26px` until this date. Chloe asked for each screen to be graspable at a glance; an audit measured the Learn overview at 3.6 screens on a desktop and 7.5 on a phone, with none of its twelve quiz actions on a phone's first screen. Of two options — tokens only, or tokens plus new layouts — she chose tokens only, so the rhythm, the three serif steps, the button's and the chip's padding moved and no layout did. What did not move is the floor this platform keeps: every control stays `44px` tall (the button by `min-h-11`, not by its padding), body text stays `16px`, and the reading measure is unchanged. The back links drawn as chips measured `37px` before this pass; they now carry `chip-link`, which holds them at `44px`.
+
+The three intervals are tokens, declared once in `app/globals.css` and reached as `sibling`, `inset` and `card` on any spacing utility (`gap-sibling`, `mt-inset`, `p-card`). Until 2026-11-19 they were typed as bare px at ~140 call sites, and `14px` was spelled two ways, `[14px]` and Tailwind's `3.5`, which are not even the same unit. `` grep -rnE "[ \"'`:](p[xytblr]?|m[xytblr]?|gap(-[xy])?|space-[xy])-\[(10|16|20)px\]" app lib `` returning nothing is the check that keeps it that way (the numbers were `14|22|26` before 2026-12-22). A value that is not one of the three is not a fourth interval; it is component-internal geometry (a button's `11px`, a chip's `6px 14px`) and belongs inside that component's class.
 
 Desktop and mobile are equally primary. On narrow screens the site header's three links take a row of their own under the wordmark; there is no bottom bar. In the Learn directory, each Gate Quiz action drops below its Competency description and keeps a `44px` minimum touch height; the programme order itself does not change.
 
@@ -454,7 +458,7 @@ The Learn badge carried a `6px` dot in its lower-right corner for this until 202
 
 ### Buttons
 - **Shape:** Fully round (`999px`).
-- **Primary:** Oxblood ground, white label at the `title` step, `15px 26px`, no lift, full width inside its card. A trailing `small` carries a quiet detail ("5문항") at 72% opacity. Drawn by one class, `button-primary`, in `app/globals.css`; the call site adds only layout (display, width, margins). (Unified 2026-11-19: the Learn directory's row buttons and two form buttons had drifted to the `label` step with a pill lift, which this line never gave a button.)
+- **Primary:** Oxblood ground, white label at the `title` step, `11px 20px` (still `44px` tall by `min-h-11`), no lift, full width inside its card. A trailing `small` carries a quiet detail ("5문항") at 72% opacity. Drawn by one class, `button-primary`, in `app/globals.css`; the call site adds only layout (display, width, margins). (Unified 2026-11-19: the Learn directory's row buttons and two form buttons had drifted to the `label` step with a pill lift, which this line never gave a button.)
 - **Hover / Focus:** Oxblood deepens; focus shows a visible ring — never removed, this platform teaches keyboard operability.
 
 **The Answering Control Rule** (decided 2026-08-05, widened 2026-08-06). Every control deepens on hover and deepens again while pressed, and it gets that by *being* a control rather than by declaring itself one. The rule in `globals.css` reaches `button`, `summary`, `[role='button']` and the `<input>` button spellings; `.press` remains the opt-in for an `<a>` drawn as a pill, because nothing in the markup separates that from three words in a sentence. Inline text links and `<label>` are deliberately outside it.
@@ -467,7 +471,7 @@ The widening is the rule's own history and worth keeping: it shipped as `button`
 The exception is narrow. It applies only to a list of peers, only to the identical action repeated, and never alongside a second differently-weighted button on the same screen. Everywhere else, one action per screen still holds. (Recorded 2026-07-28: the Layout section had described this per-row action since the Studio Board was built, while this section still said one action per screen. The build followed Layout; the rule had simply never been written down.)
 
 ### Chips
-- **Style:** Drawn by the `chip` class (`chip-sunk` for the same pill sunk into a card: sunk fill, no lift). White pill, `9px 17px`, pill lift, a `label`-step word with a `15px` khaki-stroked icon. (Corrected 2026-07-29: this line read `12.5px/600` and had never matched the build. 12.5px is not a step on the scale, and 600 is a weight the Two Weights Rule says does not exist here — the code has always shipped a label-step word at 700. Naming the step instead of a number is also what stops the two drifting again.) Numerals inside a chip go bold and oxblood.
+- **Style:** Drawn by the `chip` class (`chip-sunk` for the same pill sunk into a card: sunk fill, no lift). White pill, `6px 14px`, pill lift, a `label`-step word with a `15px` khaki-stroked icon. (Corrected 2026-07-29: this line read `12.5px/600` and had never matched the build. 12.5px is not a step on the scale, and 600 is a weight the Two Weights Rule says does not exist here — the code has always shipped a label-step word at 700. Naming the step instead of a number is also what stops the two drifting again.) Numerals inside a chip go bold and oxblood.
 - **Use:** Read-only facts about the page — competency count, last activity, steps complete. Chips are never controls.
 
 ### Cards / Containers
@@ -475,7 +479,7 @@ The exception is narrow. It applies only to a list of peers, only to the identic
 - **Background:** White by default; sand only when a screen has one unambiguous next action. What is real but not yet open is a white card whose marks and words say so.
 - **Shadow Strategy:** See Elevation. Tinted cards take the warmer/stronger stack.
 - **Border:** None. Ever.
-- **Internal Padding:** `26px`.
+- **Internal Padding:** `20px`.
 
 ### Navigation
 - **Site header** (decided 2026-12-20, ADR-0014; it replaced the five-mark rail of 2026-12-18 because Chloe chose the website-style header her two artifact pages carried). Sticky at the top of the viewport, with no shadow and no rule under it. At rest it has no surface of its own — it is the top of the board, and a second frost there read as a separate whiter strip. Once the page scrolls beneath it, it takes the board's frost (`bg-white/32`, `blur(22px)`) so content does not run under the links unblurred. Left to right: the wordmark `UX Study` (serif, `title` step below `sm`, `headline` from `sm`), linking to UX 실무; three text links; the language switcher; the account pill. Its height is measured into `--hdr`, which the root's `scroll-padding-top` and every sticky offset below it read.
