@@ -57,7 +57,7 @@ ux-study 과정이 가르치는 내용을 그대로 옮겼습니다. 과정에 �
 - evidence: `scale[0..3]`, `desktop-squint.png`, `offscreen.offscreenActions`
 - 불통과 조건
   - 흐림 이미지에서 살아남는 것이 이 페이지가 있는 이유와 다름
-  - `offscreenActions` 가운데 `reason: "inside-horizontal-scroller"` 항목에 주요 동작 포함 [스킬 측정 기준]. 화면에 나오지 않는 컨트롤은 아무리 중요해도 시각적 비중이 0입니다. `reason: "off-canvas"` 는 대개 drawer(드로어) 내비게이션이므로 제외합니다.
+  - `offscreenActions` 가운데 `reason: "inside-horizontal-scroller"` 항목에 주요 동작 포함 [스킬 측정 기준]. 화면에 나오지 않는 컨트롤은 아무리 중요해도 시각적 비중이 0입니다. `reason: "off-canvas"` 는 대개 드로어(drawer) 내비게이션이므로 제외합니다.
 - 근거 문장: 이 화면에서 시선이 먼저 가는 곳은 [요소]인데, 여기서 가장 중요한 건 [요소]입니다. 시각적 위계가 실제 우선순위와 어긋나 있습니다.
 
 ### 2. contrast · 대비(Contrast)
