@@ -204,7 +204,7 @@ interface SideNavProps {
 export function SideNav({ groups, label, heading, offset = 40, hiddenIds, lang }: SideNavProps) {
   const current = useCurrent(groups, offset)
   return (
-    <aside className="hidden wide:sticky wide:top-(--hdr) wide:block wide:max-h-[calc(100dvh-var(--hdr))] wide:self-start wide:overflow-auto wide:py-inset">
+    <aside className="hidden wide:sticky wide:top-(--hdr) wide:block wide:max-h-[calc(100dvh-var(--hdr))] wide:self-start wide:overflow-auto wide:py-inset wide:pr-2 wide:[scrollbar-gutter:stable]">
       <nav aria-label={label}>
         <span className="block px-3.5 pb-2.5 text-label font-bold text-ink-2">{heading}</span>
         <div lang={lang}>

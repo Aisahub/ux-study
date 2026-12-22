@@ -354,3 +354,50 @@ body {
 @utility chip-sunk {
   @apply rounded-full bg-sunk px-[17px] py-[9px] text-label font-bold text-ink;
 }
+
+/* ── scrollbars ────────────────────────────────────────────
+   Every scroll area draws the same scrollbar: thin, no track, a rounded
+   khaki thumb. The browser's own gray track and thumb were the one
+   undesigned surface left, and in the sidebar they sat as a wide gray band
+   right beside the white active pill. Khaki because DESIGN.md already gives
+   it to hairlines and small marks, which is what a scrollbar is. It rests
+   at 60% and goes full khaki while the pointer is over the scroll area.
+   It is never hidden: a sideways pan (the Gate Quiz screen, the term-table
+   filter) has to be noticeable, and the thumb is the only sign there is
+   more to the right.
+
+   Two spellings, one look. `scrollbar-color` and `scrollbar-width` are the
+   standard (Firefox, Chromium 121+); a browser that supports them ignores
+   `::-webkit-scrollbar`. Safari does not support `scrollbar-color` yet, so
+   it gets the pseudo-elements, which also let the width be exactly 6px. */
+@supports (scrollbar-color: auto) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--khaki) 60%, transparent) transparent;
+  }
+
+  *:hover {
+    scrollbar-color: var(--khaki) transparent;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--khaki) 60%, transparent);
+  }
+
+  :hover::-webkit-scrollbar-thumb {
+    background: var(--khaki);
+  }
+}
